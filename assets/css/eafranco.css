@@ -980,8 +980,240 @@ body #skills .cv-skill:hover {
 }
 
 .stores-grid {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+}
+
+.store-preview {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f1a24;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.store-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.store-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000000;
+    display: block;
+}
+
+.store-play-btn {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 26, 36, 0.72);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    color: #ffffff;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ea-ease), background 0.2s var(--ea-ease), border-color 0.2s var(--ea-ease);
+}
+
+.store-play-btn:hover {
+    background: var(--ea-accent);
+    border-color: var(--ea-accent);
+    transform: scale(1.05);
+}
+
+.store-thumbs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.store-thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: 56px;
+    height: 38px;
+    padding: 0;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 2px solid var(--ea-line);
+    background: #0f1a24;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.18s var(--ea-ease), transform 0.18s var(--ea-ease), background 0.18s var(--ea-ease), color 0.18s var(--ea-ease);
+}
+
+.store-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.store-thumb.active,
+.store-thumb:hover {
+    border-color: var(--ea-accent);
+}
+
+.store-thumb-video {
+    width: auto;
+    padding: 0 9px;
+    gap: 5px;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-color: rgba(22, 163, 74, 0.3);
+}
+
+.store-thumb-video.active,
+.store-thumb-video:hover {
+    background: var(--ea-accent);
+    color: #ffffff;
+    border-color: var(--ea-accent);
+}
+
+/* ===== Vista previa de aportes estudiantiles (README principal) ===== */
+.course-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 22px;
+    margin-top: 1.5rem;
+}
+
+.course-preview-card {
+    background: #ffffff;
+    border: 1px solid var(--ea-line);
+    border-radius: var(--ea-radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+    transition: transform 0.22s var(--ea-ease), box-shadow 0.22s var(--ea-ease), border-color 0.22s var(--ea-ease);
+}
+
+.course-preview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ea-shadow-hover);
+    border-color: #cde6d6;
+}
+
+.course-preview-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.course-preview-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.course-preview-head h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ea-ink);
+}
+
+.course-preview-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ea-accent-dark);
+}
+
+.course-preview-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ea-muted);
+}
+
+.course-preview-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    text-decoration: none;
+}
+
+.course-preview-strip img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--ea-line);
+    background: #0f1a24;
+    display: block;
+    transition: transform 0.2s var(--ea-ease), border-color 0.2s var(--ea-ease);
+}
+
+.course-preview-strip:hover img {
+    border-color: var(--ea-accent);
+    transform: translateY(-2px);
+}
+
+.course-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.course-preview-actions .a-btn,
+.course-preview-actions .btn {
+    padding: 0.56rem 1rem;
+    font-size: 0.86rem;
+    border-radius: 10px;
+}
+
+.course-preview-actions .btn-outline-primary {
+    background: #ffffff;
+    color: var(--ea-ink);
+    border: 1.5px solid var(--ea-line);
+    font-weight: 700;
+}
+
+.course-preview-actions .btn-outline-primary:hover {
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    border-color: var(--ea-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .course-preview-card:hover,
+    .course-preview-strip:hover img,
+    .store-play-btn:hover {
+        transform: none !important;
+    }
 }
 
 .store-badges {

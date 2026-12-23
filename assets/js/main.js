@@ -611,3 +611,71 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// ===== Store cards: interactive screenshot thumbnails + lazy video preview =====
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.store-card').forEach(function (card) {
+        var stage = card.querySelector('.store-preview');
+        if (!stage) return;
+        var videoSrc = stage.getAttribute('data-video-src') || '';
+        var posterSrc = stage.getAttribute('data-poster') || '';
+        var playLabel = stage.getAttribute('data-play-label') || 'Preview';
+        var thumbs = card.querySelectorAll('.store-thumb');
+
+        function renderImage(src, alt, withPlayOverlay) {
+            stage.innerHTML = '';
+            var img = document.createElement('img');
+            img.className = 'store-preview-img';
+            img.loading = 'lazy';
+            img.src = src;
+            img.alt = alt || '';
+            stage.appendChild(img);
+            if (withPlayOverlay && videoSrc) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'store-play-btn';
+                btn.setAttribute('aria-label', playLabel);
+                btn.innerHTML = '<i class="fas fa-play"></i> <span>' + playLabel + '</span>';
+                btn.addEventListener('click', mountVideo);
+                stage.appendChild(btn);
+            }
+        }
+
+        function mountVideo() {
+            if (!videoSrc) return;
+            stage.innerHTML = '';
+            var v = document.createElement('video');
+            v.className = 'store-video';
+            v.controls = true;
+            v.autoplay = true;
+            v.playsInline = true;
+            v.preload = 'none';
+            if (posterSrc) v.poster = posterSrc;
+            var s = document.createElement('source');
+            s.src = videoSrc;
+            s.type = 'video/mp4';
+            v.appendChild(s);
+            stage.appendChild(v);
+            v.play().catch(function () {});
+        }
+
+        var initialPlayBtn = stage.querySelector('.store-play-btn');
+        if (initialPlayBtn) {
+            initialPlayBtn.addEventListener('click', mountVideo);
+        }
+
+        thumbs.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                thumbs.forEach(function (t) { t.classList.remove('active'); });
+                btn.classList.add('active');
+                if (btn.hasAttribute('data-video-trigger')) {
+                    mountVideo();
+                } else {
+                    var full = btn.getAttribute('data-full');
+                    var alt = btn.getAttribute('data-alt') || '';
+                    if (full) renderImage(full, alt, false);
+                }
+            });
+        });
+    });
+});
