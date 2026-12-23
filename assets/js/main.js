@@ -1,16 +1,21 @@
 // Main JavaScript file for Portfolio
 
 // Initialize AOS (Animate On Scroll)
-AOS.init({
-    duration: 1000,
-    easing: 'ease-in-out',
-    once: true,
-    mirror: false
-});
+const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.AOS) {
+    AOS.init({
+        disable: prefersReducedMotion,
+        duration: 600,
+        easing: 'ease-out',
+        once: true,
+        mirror: false
+    });
+}
 
 // Navbar scroll effect
 window.addEventListener('scroll', function() {
     const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
@@ -35,7 +40,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Active navigation link highlighting
 window.addEventListener('scroll', function() {
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .a-nav a[href^="#"]');
     
     let current = '';
     sections.forEach(section => {
@@ -262,19 +267,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Parallax effect for hero content (translates content elements to avoid white background gaps)
 window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
     const heroContent = document.querySelector('.hero-content');
     const heroImage = document.querySelector('.hero-image');
+    if (prefersReducedMotion || window.innerWidth < 992) {
+        if (heroContent) heroContent.style.transform = '';
+        if (heroImage) heroImage.style.transform = '';
+        return;
+    }
+    const scrolled = window.pageYOffset;
+    if (scrolled > 700) return;
     if (heroContent) {
-        heroContent.style.transform = `translateY(${scrolled * 0.25}px)`;
+        heroContent.style.transform = `translateY(${scrolled * 0.18}px)`;
     }
     if (heroImage) {
-        heroImage.style.transform = `translateY(${scrolled * 0.15}px)`;
+        heroImage.style.transform = `translateY(${scrolled * 0.10}px)`;
     }
 });
 
 // Project card hover effects
 document.addEventListener('DOMContentLoaded', function() {
+    if (prefersReducedMotion) return;
     const projectCards = document.querySelectorAll('.project-card');
     
     projectCards.forEach(card => {
@@ -345,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const backToTopBtn = document.createElement('button');
     backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     backToTopBtn.className = 'btn btn-primary back-to-top';
+    backToTopBtn.setAttribute('aria-label', 'Subir');
     backToTopBtn.style.cssText = `
         position: fixed;
         bottom: 20px;
@@ -354,6 +367,8 @@ document.addEventListener('DOMContentLoaded', function() {
         width: 50px;
         height: 50px;
         display: none;
+        align-items: center;
+        justify-content: center;
         transition: all 0.3s ease;
     `;
     
@@ -362,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Show/hide button based on scroll position
     window.addEventListener('scroll', function() {
         if (window.pageYOffset > 300) {
-            backToTopBtn.style.display = 'block';
+            backToTopBtn.style.display = 'flex';
         } else {
             backToTopBtn.style.display = 'none';
         }
@@ -531,7 +546,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 b.classList.toggle('active', k === pi);
             });
             var active = pills.children[pi];
-            if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+            if (active && pills.scrollWidth > pills.clientWidth) {
+                pills.scrollLeft = Math.max(0, active.offsetLeft - (pills.clientWidth - active.offsetWidth) / 2);
+            }
             restart();
         }
         function nextImg() { var p = projects[pi]; ii = (ii + 1) % p.images.length; renderImage(); }
@@ -567,6 +584,30 @@ document.addEventListener('DOMContentLoaded', function () {
             if (willOpen) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
             btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
             btn.classList.toggle('open', willOpen);
+        });
+    });
+});
+
+// ===== Mobile hamburger menu toggle (Android / Mobile views) =====
+document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('.a-nav-toggle');
+    var menu = document.getElementById('a-nav-menu');
+    if (!toggle || !menu) return;
+    function setOpen(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var icon = toggle.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-times', open);
+        }
+    }
+    toggle.addEventListener('click', function () {
+        setOpen(!menu.classList.contains('open'));
+    });
+    menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            setOpen(false);
         });
     });
 });
