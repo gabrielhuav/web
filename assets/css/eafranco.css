@@ -564,6 +564,7 @@ a.a-stat:hover {
     height: 224px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center top;
     border: 5px solid var(--ea-accent);
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
     display: block;
@@ -733,6 +734,7 @@ a.a-stat:hover {
     height: 224px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center top;
     border: 5px solid var(--ea-accent);
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
     margin: 0;
@@ -980,6 +982,16 @@ body #skills .cv-skill:hover {
 .stores-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 18px;
+}
+
+.store-badges {
+    gap: 10px;
+}
+
+.store-as img {
+    height: 40px;
+    width: auto;
+    display: block;
 }
 
 .store-card {
@@ -1835,6 +1847,34 @@ body #extra .cv-item ul {
 
 #contact.a-section.a-contact {
     text-align: left;
+}
+
+#contact.a-contact .a-btn {
+    margin: 0 8px 8px 0;
+}
+
+.store-dev-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+.store-dev-links .btn-outline-primary {
+    background: #ffffff;
+    color: var(--ea-accent-dark);
+    border: 1.5px solid var(--ea-accent);
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 0.62rem 1.15rem;
+    transition: all 0.2s var(--ea-ease);
+}
+
+.store-dev-links .btn-outline-primary:hover {
+    background: var(--ea-accent);
+    color: #ffffff;
+    border-color: var(--ea-accent);
+    transform: translateY(-2px);
 }
 
 #contact.a-contact .a-section-sub {
