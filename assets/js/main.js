@@ -612,12 +612,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-// ===== Store cards: interactive screenshot thumbnails + lazy video preview =====
+// ===== Store cards: interactive screenshot thumbnails + lazy video/YouTube preview =====
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.store-card').forEach(function (card) {
         var stage = card.querySelector('.store-preview');
         if (!stage) return;
         var videoSrc = stage.getAttribute('data-video-src') || '';
+        var ytId = stage.getAttribute('data-yt-id') || '';
         var posterSrc = stage.getAttribute('data-poster') || '';
         var playLabel = stage.getAttribute('data-play-label') || 'Preview';
         var thumbs = card.querySelectorAll('.store-thumb');
@@ -630,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
             img.src = src;
             img.alt = alt || '';
             stage.appendChild(img);
-            if (withPlayOverlay && videoSrc) {
+            if (withPlayOverlay && (videoSrc || ytId)) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'store-play-btn';
@@ -642,6 +643,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function mountVideo() {
+            if (ytId) {
+                stage.innerHTML = '';
+                var iframe = document.createElement('iframe');
+                iframe.className = 'store-iframe';
+                iframe.loading = 'lazy';
+                iframe.title = playLabel;
+                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                stage.appendChild(iframe);
+                return;
+            }
             if (!videoSrc) return;
             stage.innerHTML = '';
             var v = document.createElement('video');
@@ -678,4 +691,104 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
+});
+
+// ===== Interactive Student Contributions: tabs, pagination, broken-image fallback =====
+document.addEventListener('DOMContentLoaded', function () {
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+    // 1. iOS segmented tabs
+    document.querySelectorAll('.contrib-tabs').forEach(function (tablist) {
+        var tabs = tablist.querySelectorAll('.contrib-tab');
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var targetId = tab.getAttribute('data-target');
+                tabs.forEach(function (t) {
+                    var isActive = (t === tab);
+                    t.classList.toggle('active', isActive);
+                    t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    var pid = t.getAttribute('data-target');
+                    var panel = pid ? document.getElementById(pid) : null;
+                    if (panel) panel.hidden = !isActive;
+                });
+                if (window.AOS && AOS.refresh) AOS.refresh();
+            });
+        });
+    });
+
+    // 2. Graceful fallback for dead external images inside student contribution grids
+    function guardImages(grid) {
+        if (!grid) return;
+        grid.querySelectorAll('img').forEach(function (img) {
+            function replaceWithPlaceholder() {
+                var media = img.parentElement;
+                if (!media || media.querySelector('.damn-ph')) return;
+                img.remove();
+                var icon = document.createElement('i');
+                icon.className = 'fas fa-image damn-ph';
+                icon.setAttribute('aria-hidden', 'true');
+                media.appendChild(icon);
+            }
+            img.addEventListener('error', replaceWithPlaceholder);
+            if (img.complete && img.naturalWidth === 0) replaceWithPlaceholder();
+        });
+    }
+
+    // 3. Clean 6-card initial pagination + Show all / Show less toggle
+    function setupPagination(gridId, filtersId, moreBtnId, nounES, nounEN) {
+        var grid = document.getElementById(gridId);
+        var filters = document.getElementById(filtersId);
+        var moreBtn = document.getElementById(moreBtnId);
+        if (!grid) return;
+        if (gridId === 'damn-grid') guardImages(grid);
+        if (!moreBtn) return;
+
+        var LIMIT = 6;
+        var expanded = false;
+
+        function update() {
+            var visible = Array.prototype.filter.call(grid.children, function (cd) { return !cd.hidden; });
+            var total = visible.length;
+            visible.forEach(function (cd, idx) {
+                cd.classList.toggle('is-collapsed', !expanded && idx >= LIMIT);
+            });
+            Array.prototype.forEach.call(grid.children, function (cd) {
+                if (cd.hidden) cd.classList.remove('is-collapsed');
+            });
+            if (total <= LIMIT) {
+                moreBtn.hidden = true;
+            } else {
+                moreBtn.hidden = false;
+                if (expanded) {
+                    moreBtn.innerHTML = '<i class="fas fa-chevron-up"></i> ' + (isES ? 'Mostrar menos' : 'Show less');
+                } else {
+                    moreBtn.innerHTML = '<i class="fas fa-chevron-down"></i> ' + (isES ? 'Ver todos (' + total + ' ' + nounES + ')' : 'Show all (' + total + ' ' + nounEN + ')');
+                }
+            }
+        }
+
+        moreBtn.addEventListener('click', function () {
+            expanded = !expanded;
+            update();
+        });
+
+        if (filters) {
+            filters.addEventListener('click', function (e) {
+                var btn = e.target.closest('.damn-filter');
+                if (!btn) return;
+                // Wait for grid renderer's own click handler to set card.hidden
+                setTimeout(function () {
+                    var visibleCount = Array.prototype.filter.call(grid.children, function (cd) { return !cd.hidden; }).length;
+                    var isAll = (visibleCount === grid.children.length);
+                    expanded = !isAll;
+                    update();
+                }, 0);
+            });
+        }
+
+        update();
+    }
+
+    setupPagination('damn-grid', 'damn-filters', 'damn-more', 'proyectos', 'projects');
+    setupPagination('db-grid', 'db-filters', 'db-more', 'equipos', 'teams');
 });

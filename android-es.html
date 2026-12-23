@@ -12,7 +12,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/android.css">
     <link rel="stylesheet" href="assets/css/stores-research.css">
-    <link rel="stylesheet" href="assets/css/eafranco.css?v=3">
+    <link rel="stylesheet" href="assets/css/eafranco.css?v=4">
 </head>
 <body>
     <nav class="a-navbar navbar">
@@ -94,13 +94,9 @@
                         <div class="store-badges"><a href="https://play.google.com/store/apps/details?id=ovh.gabrielhuav.autech" target="_blank" rel="noopener" class="store-badge store-gp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play" loading="lazy"></a><a href="https://apps.apple.com/app/id6848864057" target="_blank" rel="noopener" class="store-badge store-as"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="Descargar en el App Store" loading="lazy"></a></div>
                     </div>
                     <div class="store-card">
-                        <div class="store-preview store-preview-video" data-video-src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/evidencia/entrega-1/06-apagon-screamer-gameover.mp4" data-poster="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" data-play-label="Ver preview">
-                            <img class="store-preview-img" loading="lazy" src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" alt="Five Nights at ESCOM">
-                            <button type="button" class="store-play-btn" aria-label="Ver preview en video"><i class="fas fa-play"></i> <span>Ver preview</span></button>
-                        </div>
+                        <div class="store-preview"><img class="store-preview-img" loading="lazy" src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" alt="Five Nights at ESCOM"></div>
                         <div class="store-thumbs">
-                            <button type="button" class="store-thumb store-thumb-video active" data-video-trigger="1" aria-label="Reproducir preview en video"><i class="fas fa-play"></i> Video</button>
-                            <button type="button" class="store-thumb" data-full="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" data-alt="Five Nights at ESCOM — Oficina Noche 1" aria-label="Captura 1 de Five Nights at ESCOM"><img src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" alt="" loading="lazy"></button>
+                            <button type="button" class="store-thumb active" data-full="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" data-alt="Five Nights at ESCOM — Oficina Noche 1" aria-label="Captura 1 de Five Nights at ESCOM"><img src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/03-oficina-noche1.png" alt="" loading="lazy"></button>
                             <button type="button" class="store-thumb" data-full="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/04-laser-noche1.png" data-alt="Five Nights at ESCOM — Láser Noche 1" aria-label="Captura 2 de Five Nights at ESCOM"><img src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/04-laser-noche1.png" alt="" loading="lazy"></button>
                             <button type="button" class="store-thumb" data-full="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/05-camaras.png" data-alt="Five Nights at ESCOM — Cámaras" aria-label="Captura 3 de Five Nights at ESCOM"><img src="https://raw.githubusercontent.com/gabrielhuav/Five-Nights-at-ESCOM/main/docs/capturas/readme/05-camaras.png" alt="" loading="lazy"></button>
                         </div>
@@ -179,48 +175,47 @@
         <div class="container">
             <div class="a-section-head" data-aos="fade-up">
                 <h2 class="a-section-title"><i class="fas fa-graduation-cap"></i> Aportes de estudiantes</h2>
-                <p class="a-section-sub">Muestra breve de proyectos y entregas en GitHub; consulta el README principal de cada repositorio para ver los aportes de cada estudiante</p>
+                <p class="a-section-sub">Explora los proyectos entregados por mis alumnos con filtros y capturas interactivas, o abre el README principal de cada repositorio</p>
             </div>
-            <div class="course-preview-grid">
-                <article class="course-preview-card" data-aos="fade-up">
-                    <div class="course-preview-head">
-                        <div class="course-preview-icon"><i class="fab fa-android"></i></div>
-                        <div>
-                            <h3>Apps Móviles Nativas · 2027-1</h3>
-                            <div class="course-preview-meta">32 proyectos · 21 estudiantes · ESCOM, IPN</div>
-                        </div>
+            <div class="contrib-tabs" role="tablist" aria-label="Cursos de estudiantes">
+                <button type="button" class="contrib-tab active" role="tab" aria-selected="true" data-target="panel-damn"><i class="fab fa-android"></i> Apps Móviles · 2027-1 <span class="tab-count">32</span></button>
+                <button type="button" class="contrib-tab" role="tab" aria-selected="false" data-target="panel-db"><i class="fas fa-database"></i> Bases de Datos · 2027-1 <span class="tab-count">31</span></button>
+            </div>
+            <div class="contrib-panel" id="panel-damn" role="tabpanel">
+                <div class="contrib-bar">
+                    <div class="contrib-bar-info">
+                        <h3>Apps Móviles Nativas · 2027-1</h3>
+                        <p>32 proyectos · 21 estudiantes · ESCOM, IPN — apps propias y mejoras por fork y PR.</p>
                     </div>
-                    <p class="course-preview-desc">Apps y videojuegos móviles propios, además de mejoras con fork y pull request a Politécnico Open World, Freedom Knight, EduTycoon, Five Nights at ESCOM y Agenda IA.</p>
-                    <a class="course-preview-strip" href="https://github.com/gabrielhuav/MobileApp-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener" aria-label="Ver catálogo de Apps Móviles 2027-1 en GitHub">
-                        <img src="https://raw.githubusercontent.com/gabrielhuav/MobileApp-Coursework-2027-1/f56921b224f6ca3fc6a0f65057d3b69446189c85/proyectos/Gera120312/torre-pixel/docs/img/02_tienda.jpg" alt="Torre Pixel" loading="lazy">
-                        <img src="https://raw.githubusercontent.com/gabrielhuav/MobileApp-Coursework-2027-1/f56921b224f6ca3fc6a0f65057d3b69446189c85/proyectos/GoldPanter21/lexi/docs/img/01_tutorial.jpeg" alt="Lexi" loading="lazy">
-                        <img src="https://raw.githubusercontent.com/gabrielhuav/MobileApp-Coursework-2027-1/f56921b224f6ca3fc6a0f65057d3b69446189c85/proyectos/jesusGoliat/agenda-ia/docs/img/agenda-plan.png" alt="Agenda IA" loading="lazy">
-                    </a>
-                    <div class="course-preview-actions">
-                        <a class="a-btn a-btn-primary" href="https://github.com/gabrielhuav/MobileApp-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener"><i class="fab fa-github"></i> Ver aportes en README</a>
+                    <div class="contrib-bar-actions">
+                        <a class="a-btn a-btn-primary" href="https://github.com/gabrielhuav/MobileApp-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener"><i class="fab fa-github"></i> README principal</a>
                         <a class="a-btn a-btn-ghost" href="https://github.com/gabrielhuav/MobileApp-Coursework-2026-1#readme" target="_blank" rel="noopener"><i class="fas fa-clock-rotate-left"></i> 2026-1</a>
                     </div>
-                </article>
-                <article class="course-preview-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="course-preview-head">
-                        <div class="course-preview-icon"><i class="fas fa-database"></i></div>
-                        <div>
-                            <h3>Bases de Datos · 2027-1 y 2026-2</h3>
-                            <div class="course-preview-meta">31 equipos · 69 estudiantes · 908 capturas (2027-1)</div>
-                        </div>
-                    </div>
-                    <p class="course-preview-desc">Proyectos web y de bases de datos entregados por equipo con modelos ER/EER, esquema relacional, consultas SQL y demos públicos.</p>
-                    <a class="course-preview-strip" href="https://github.com/gabrielhuav/DB-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener" aria-label="Ver catálogo de Bases de Datos 2027-1 en GitHub">
-                        <img src="https://raw.githubusercontent.com/gabrielhuav/DB-Coursework-2027-1/main/proyectos/3BV1/EcoData/propio/docs/img/parcial-1/04-landing-publica.png" alt="Proyecto web de Bases de Datos 2027-1" loading="lazy">
-                        <img src="https://raw.githubusercontent.com/gabrielhuav/DB-Coursework-2027-1/main/proyectos/3BV1/EcoData/propio/docs/img/parcial-2/01-app-entrada.png" alt="Aplicación conectada a BD 2027-1" loading="lazy">
-                        <img src="assets/images/projects/vinylvibes_screenshot1.png" alt="VinylVibes — Bases de Datos 2026-2" loading="lazy">
-                    </a>
-                    <div class="course-preview-actions">
-                        <a class="a-btn a-btn-primary" href="https://github.com/gabrielhuav/DB-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener"><i class="fab fa-github"></i> Ver aportes BD 2027-1</a>
-                        <a class="a-btn a-btn-ghost" href="https://github.com/gabrielhuav/DB-Coursework-2026-2#readme" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> README 2026-2</a>
-                    </div>
-                </article>
+                </div>
+                <div class="damn-filters" id="damn-filters"></div>
+                <div class="damn-grid" id="damn-grid"></div>
+                <div class="contrib-more-wrap">
+                    <button type="button" class="contrib-more-btn" id="damn-more"></button>
+                </div>
             </div>
+            <div class="contrib-panel" id="panel-db" role="tabpanel" hidden>
+                <div class="contrib-bar">
+                    <div class="contrib-bar-info">
+                        <h3>Bases de Datos · 2027-1</h3>
+                        <p>31 equipos · 69 estudiantes · 908 capturas — proyectos web, ER/EER, SQL y demos públicos.</p>
+                    </div>
+                    <div class="contrib-bar-actions">
+                        <a class="a-btn a-btn-primary" href="https://github.com/gabrielhuav/DB-Coursework-2027-1/blob/main/README.es.md#cat%C3%A1logo-del-semestre" target="_blank" rel="noopener"><i class="fab fa-github"></i> README principal</a>
+                        <a class="a-btn a-btn-ghost" href="https://github.com/gabrielhuav/DB-Coursework-2026-2#readme" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> BD 2026-2</a>
+                    </div>
+                </div>
+                <div class="damn-filters" id="db-filters"></div>
+                <div class="damn-grid" id="db-grid"></div>
+                <div class="contrib-more-wrap">
+                    <button type="button" class="contrib-more-btn" id="db-more"></button>
+                </div>
+            </div>
+            <p class="damn-credit">Los proyectos, capturas y videos pertenecen a mis estudiantes y provienen de los README principales de cada repositorio en GitHub.</p>
         </div>
     </section>
 
@@ -586,6 +581,8 @@
     window.SC_LABELS = {"badge": "Curso"};
     </script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="assets/js/main.js?v=3"></script>
+    <script src="assets/js/main.js?v=4"></script>
+    <script src="assets/js/damn-2027-1.js"></script>
+    <script src="assets/js/db-2027-1.js"></script>
 </body>
 </html>
