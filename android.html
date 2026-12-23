@@ -7,17 +7,19 @@
     <meta name="description" content="Gabriel Hurtado Avilés — Android & mobile developer. Native Kotlin apps, published on Google Play.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/android.css">
     <link rel="stylesheet" href="assets/css/stores-research.css">
+    <link rel="stylesheet" href="assets/css/eafranco.css">
 </head>
 <body>
     <nav class="a-navbar navbar">
         <div class="container">
-            <a class="a-brand" href="#top"><i class="fab fa-android"></i> Gabriel Hurtado</a>
-            <div class="a-nav">
+            <a class="a-brand" href="#top"><i class="fab fa-android"></i><i class="fab fa-apple ea-ios-icon" aria-hidden="true"></i> Gabriel Hurtado</a>
+            <button class="a-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="a-nav-menu"><i class="fas fa-bars"></i></button>
+            <div class="a-nav" id="a-nav-menu">
                 <a href="#apps">Android Apps</a>
                 <a href="#stores">My apps on the stores</a> · <a href="#course">Course 2027-1</a>
                 <a href="#web">Web</a>
@@ -34,7 +36,7 @@
     <header id="top" class="a-hero">
         <div class="container">
             <div data-aos="fade-right">
-                <span class="a-chip"><i class="fab fa-android"></i> Android & Mobile Developer</span>
+                <span class="a-chip"><i class="fab fa-android"></i><i class="fab fa-apple ea-ios-icon" aria-hidden="true"></i> Android & Mobile Developer</span>
                 <h1 class="a-hero-title">Hi, I'm Gabriel — I build <span class="hl">Android</span> apps</h1>
                 <p class="a-hero-sub">I'm a Computer Engineer and a professor at IPN ESCOM. I build native Android apps with Kotlin and Jetpack — and I also do full-stack web. Five of my apps are already live on Google Play.</p>
                 <div class="a-hero-btns">
@@ -51,7 +53,7 @@
                     <div class="a-stat"><div class="num">25</div><div class="lbl">Web projects</div></div>
                 </div>
             </div>
-            <div class="a-hero-art" data-aos="fade-left"><i class="fab fa-android"></i></div>
+            <div class="a-hero-art" data-aos="fade-left"><img src="assets/images/gabriel-profile.png" alt="Gabriel Hurtado Avilés"></div>
         </div>
     </header>
 
@@ -511,7 +513,7 @@
     window.SC_LABELS = {"badge": "Course"};
     </script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=2"></script>
     <script src="assets/js/damn-2027-1.js"></script>
 </body>
 </html>
