@@ -1,0 +1,121 @@
+# README_IA — Guía de contexto y migración del sitio personal de Gabriel Hurtado Avilés
+
+Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus reglas estrictas, arquitectura, inventario de apps y cursos, y los pasos para migrar a otra PC o continuar trabajando con cualquier asistente de IA.
+
+> **Fecha de actualización:** 28 de diciembre de 2026  
+> **Rama de trabajo activa:** `rediseno-eafranco`  
+> **Rama de producción (GitHub Pages):** `version2` (**auto-publica** todo lo que se sube o une a ella — **nunca** hacer commit, merge ni push a `version2` sin aprobación explícita de Gabriel).
+
+---
+
+## 1. Reglas críticas (no romper)
+
+1. **No borrar, resumir ni reescribir** proyectos, publicaciones (`8`), ponencias (`8`), experiencia (`4`), educación (`3`), enlaces ni `window.PROJECT_DATA` (`34` Android y `29` web).
+2. **Paridad ES / EN:** todo cambio visual o estructural en español debe replicarse en su espejo en inglés (`android-es.html` ↔ `android.html`, `index-es-fullstack.html` ↔ `index-fullstack.html`, `index-es.html` ↔ `index.html`).
+3. **Respetar los hooks de JavaScript y los `id` de secciones:** `.sc-*`, `.showcase-media`, `.navbar`, `.navbar-nav .nav-link`, `.project-card`, `.filter-btn`, `.course-repo-toggle`, `.counter`, `.progress-bar`, `#showcase-android`, `#showcase-web`, `#damn-grid`, `#damn-filters`, `#db-grid`, `#db-filters`, `#db262-grid`, `#db261-grid`, `#damn261-grid`, `[data-open-tab]`.
+4. **No modificar `assets/js/damn-2027-1.js` ni `window.PROJECT_DATA`** (la línea JSON con todos los proyectos).
+5. **No agregar datos sensibles:** nunca incluir cédula, RFC, CURP, NSS, teléfono ni domicilio.
+6. **`gabriel.html` es solo un borrador local no rastreado:** no copiar sus datos antiguos, no enlazarlo, no subirlo a git y **no eliminarlo** hasta que Gabriel apruebe la versión final.
+7. **Sin frameworks ni build:** HTML, CSS y JS puros, listos para GitHub Pages.
+
+---
+
+## 2. Mapa de archivos
+
+| Archivo | Propósito |
+|---|---|
+| `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
+| `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
+| `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
+| `assets/css/eafranco.css` (`?v=4`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
+| `assets/js/main.js` (`?v=7`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
+| `assets/js/db-2027-1.js` | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
+| `assets/js/courses-archive.js` (`?v=2`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
+| `assets/images/gabriel-profile.png` (`?v=2`) | Foto de perfil actual (`768×768`, `object-position: center top`). |
+| `assets/images/PLAYDEVELOPER.png` | Vista previa del perfil de desarrollador en Google Play. |
+
+---
+
+## 3. Estilo visual (inspirado en eafranco.com + pulido iOS)
+
+- **Fondos alternados:** `#ffffff` y `#f3f7f5`, padding vertical ~`76 px`, contenedor máximo `1100 px`.
+- **Paleta:** acento verde `#16a34a`, texto/enlaces sobre blanco `#0f7f3b`, fondo suave `#e7f6ee`, texto principal `#16202b`, secundario `#5c6773`, bordes `#e4eae7`.
+- **Portada oscura:** degradado `#0f1a24` → `#16202b`, resplandor verde, foto circular con borde verde de `4 px`.
+- **Tipografía:** `Poppins` 700–800 para títulos (punto verde `::after`) e `Inter` para cuerpo; cifras tabulares en contadores.
+- **Toques iOS:** navbar fija/sticky con efecto frosted-glass, iconos Android + Apple emparejados, pestañas segmentadas `.contrib-tabs`, esquinas de `14 px` y `prefers-reduced-motion` respetado.
+- **Nota técnica:** se usa `overflow-x: clip` en `body` para no romper `position: sticky` de `.a-navbar`.
+
+---
+
+## 4. Inventario de apps publicadas (`#stores`, 7 tarjetas)
+
+| # | App | Google Play | App Store | Video / notas |
+|---|---|---|---|---|
+| 1 | POW: Titulación por Combate | `ovh.gabrielhuav.pow` | `id6840441613` | Capturas locales + App Store; falta link de YouTube si se desea. |
+| 2 | AUTECH | `ovh.gabrielhuav.autech` | `id6848864057` | Preview *lazy* de YouTube: `XQe3yH5ynp4` (`https://youtu.be/XQe3yH5ynp4`). |
+| 3 | Salones UAM | `ovh.gabrielhuav.salones` | `id6851437845` | 3 capturas oficiales de App Store (Azcapotzalco 3D, Edificio T 2D, Xochimilco 3D). |
+| 4 | Five Nights at ESCOM | `ovh.gabrielhuav.fivenightsatescom` | `id6848873532` (en revisión) | Video `.mp4` anterior eliminado; pendiente link de YouTube y confirmar URL final de App Store. |
+| 5 | EDU Tycoon | `io.moviles.IPN_Tycoon` | — | Solo Google Play + código. |
+| 6 | Freedom Knight | `com.richycm.freedomknight` | — | Solo Google Play + código. |
+| 7 | BitBattles | `ovh.gabrielhuav.battlenaval_v2` | — | Solo Google Play + código. |
+
+- **Perfiles de desarrollador:**
+  - Google Play: `https://play.google.com/store/apps/developer?id=gabrielhuav`
+  - App Store: `https://apps.apple.com/developer/gabriel-hurtado-aviles/id6840441615`
+- **Badges oficiales de App Store (HTTP 200):**
+  - ES: `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx`
+  - EN: `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us`
+  *(No usar `tools.applemarketingtools.com`, no resuelve DNS.)*
+
+---
+
+## 5. Repositorios de cursos integrados
+
+### 5 catálogos interactivos (157 proyectos totales en pestañas)
+| Pestaña | Repositorio | Proyectos | Datos |
+|---|---|---|---|
+| Apps Móviles · 2027-1 | `MobileApp-Coursework-2027-1` | 32 | `assets/js/damn-2027-1.js` |
+| Bases de Datos · 2027-1 | `DB-Coursework-2027-1` | 31 | `assets/js/db-2027-1.js` |
+| Bases de Datos · 2026-2 | `DB-Coursework-2026-2` | 26 | `assets/js/courses-archive.js` (`db262`) |
+| Bases de Datos · 2026-1 | `DB-Coursework-2026-1` | 37 | `assets/js/courses-archive.js` (`db261`) |
+| Apps Móviles · 2026-1 | `MobileApp-Coursework-2026-1` | 31 | `assets/js/courses-archive.js` (`damn261`) |
+
+### 3 repositorios de curso adicionales (enlazados sin tarjetas falsas)
+- `https://github.com/gabrielhuav/TC-Coursework-2027-1-` — Teoría de la Computación · 2027-1 (IPN ESCOM)
+- `https://github.com/gabrielhuav/MetodosNumericosUAMAzc26O` — Métodos Numéricos · 26-O (UAM Azcapotzalco, `1151039`)
+- `https://github.com/gabrielhuav/AdministracionProyectosSoftwareUAMAzc` — Administración de Proyectos de Software · 26-O (UAM Azcapotzalco, `1151055`)
+
+---
+
+## 6. Migración a otra PC y comandos de verificación
+
+```bash
+git clone https://github.com/gabrielhuav/web.git
+cd web
+git checkout rediseno-eafranco
+python -m http.server 8000
+```
+
+**URLs locales de prueba:**
+- http://localhost:8000/android-es.html
+- http://localhost:8000/android.html
+- http://localhost:8000/index-es-fullstack.html
+- http://localhost:8000/index-fullstack.html
+- http://localhost:8000/index-es.html
+
+**Verificación rápida de caché e integridad:**
+- Si cambias `assets/css/eafranco.css` o `assets/js/*.js`, incrementa `?v=N` en los `<link>` / `<script>` de las 4 páginas principales para evitar caché del navegador.
+- Valida sintaxis JS con `node --check assets/js/main.js` y `node --check assets/js/courses-archive.js`.
+- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `8` publicaciones, `8` ponencias, `4` experiencia, `3` educación y `157` proyectos entre las 5 pestañas (`32+31+26+37+31`).
+
+---
+
+## 7. Pendientes conocidos
+
+- **Videos de YouTube faltantes:** *Five Nights at ESCOM* y *POW: Titulación por Combate* (agregar `data-yt-id` igual que en AUTECH cuando Gabriel proporcione los enlaces).
+- **Five Nights at ESCOM en App Store:** confirmar la URL final si cambia de `id6848873532` al publicarse.
+- **Miniatura externa rota en `damn-2027-1.js`:** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` con una imagen gris de `120×90`.
+- **Pulido CSS menor pendiente:** revisar el ligero desbordamiento horizontal (`~44 px`) en `index-es-fullstack.html` en anchos de escritorio ajustados (`~1080–1190 px`) y la animación `fade-right` de AOS en el hero móvil (`390×844`).
+- **Al aprobar todo:** unir `rediseno-eafranco` → `version2` (solo cuando Gabriel lo indique) y borrar `gabriel.html`.

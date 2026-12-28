@@ -27,6 +27,10 @@ window.addEventListener('scroll', function() {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
+        var tabTarget = this.getAttribute('data-open-tab');
+        if (tabTarget && window.activateContribTab) {
+            window.activateContribTab(tabTarget);
+        }
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
             target.scrollIntoView({
@@ -698,20 +702,30 @@ document.addEventListener('DOMContentLoaded', function () {
     var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
 
     // 1. iOS segmented tabs
+    function activateContribTab(targetId) {
+        if (!targetId) return;
+        document.querySelectorAll('.contrib-tabs').forEach(function (tablist) {
+            var tabs = tablist.querySelectorAll('.contrib-tab');
+            var hasMatch = Array.prototype.some.call(tabs, function (t) { return t.getAttribute('data-target') === targetId; });
+            if (!hasMatch) return;
+            tabs.forEach(function (t) {
+                var isActive = (t.getAttribute('data-target') === targetId);
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                var pid = t.getAttribute('data-target');
+                var panel = pid ? document.getElementById(pid) : null;
+                if (panel) panel.hidden = !isActive;
+            });
+        });
+        if (window.AOS && AOS.refresh) AOS.refresh();
+    }
+    window.activateContribTab = activateContribTab;
+
     document.querySelectorAll('.contrib-tabs').forEach(function (tablist) {
         var tabs = tablist.querySelectorAll('.contrib-tab');
         tabs.forEach(function (tab) {
             tab.addEventListener('click', function () {
-                var targetId = tab.getAttribute('data-target');
-                tabs.forEach(function (t) {
-                    var isActive = (t === tab);
-                    t.classList.toggle('active', isActive);
-                    t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-                    var pid = t.getAttribute('data-target');
-                    var panel = pid ? document.getElementById(pid) : null;
-                    if (panel) panel.hidden = !isActive;
-                });
-                if (window.AOS && AOS.refresh) AOS.refresh();
+                activateContribTab(tab.getAttribute('data-target'));
             });
         });
     });
@@ -791,4 +805,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setupPagination('damn-grid', 'damn-filters', 'damn-more', 'proyectos', 'projects');
     setupPagination('db-grid', 'db-filters', 'db-more', 'equipos', 'teams');
+    setupPagination('db262-grid', 'db262-filters', 'db262-more', 'proyectos', 'projects');
+    setupPagination('db261-grid', 'db261-filters', 'db261-more', 'proyectos', 'projects');
+    setupPagination('damn261-grid', 'damn261-filters', 'damn261-more', 'proyectos', 'projects');
+
+    // 4. Shortcuts (e.g. from #web) that open a specific student-course tab
+    document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
+        if (!link) return;
+        activateContribTab(link.getAttribute('data-open-tab'));
+    });
 });
