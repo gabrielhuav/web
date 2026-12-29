@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var pills = root.querySelector('.sc-pills');
         var imgPrev = root.querySelector('.sc-img-prev');
         var imgNext = root.querySelector('.sc-img-next');
-        var pi = 0, ii = 0, timer = null;
+        var pi = 0, ii = 0, timer = null, hasMountedImg = false;
 
         var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
         function getPlay(p) {
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 b.textContent = p.name;
             }
-            b.addEventListener('click', function () { pi = idx; renderProject(); });
+            b.addEventListener('click', function () { pi = idx; hasMountedImg = true; renderProject(); });
             pills.appendChild(b);
         });
 
@@ -539,12 +539,20 @@ document.addEventListener('DOMContentLoaded', function () {
         mediaCheck.innerHTML = '<i class="fas fa-circle-check"></i>';
         media.appendChild(mediaCheck);
 
+        function ensureImgMounted() {
+            if (!hasMountedImg) {
+                hasMountedImg = true;
+                renderImage();
+            }
+        }
         function renderImage() {
             var p = projects[pi];
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.src = p.images[ii] || '';
             img.alt = p.name;
+            if (hasMountedImg) {
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.src = p.images[ii] || '';
+            }
             Array.prototype.forEach.call(dots.children, function (d, k) {
                 d.classList.toggle('active', k === ii);
             });
@@ -554,7 +562,7 @@ document.addEventListener('DOMContentLoaded', function () {
             p.images.forEach(function (_, k) {
                 var d = document.createElement('span');
                 d.className = 'sc-dot' + (k === 0 ? ' active' : '');
-                d.addEventListener('click', function () { ii = k; renderImage(); restart(); });
+                d.addEventListener('click', function () { ii = k; hasMountedImg = true; renderImage(); restart(); });
                 dots.appendChild(d);
             });
             var single = p.images.length <= 1;
@@ -612,31 +620,39 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         function nextImg() { var p = projects[pi]; ii = (ii + 1) % p.images.length; renderImage(); }
         function prevImg() { var p = projects[pi]; ii = (ii - 1 + p.images.length) % p.images.length; renderImage(); }
-        var isOnScreen = true;
+        var isOnScreen = false;
         var isHovered = false;
         function stopTimer() {
             if (timer) { clearInterval(timer); timer = null; }
         }
         function restart() {
             stopTimer();
-            if (isOnScreen && !isHovered && !document.hidden && projects[pi].images.length > 1) {
+            if (hasMountedImg && isOnScreen && !isHovered && !document.hidden && projects[pi].images.length > 1) {
                 timer = setInterval(nextImg, 4000);
             }
         }
         if ('IntersectionObserver' in window) {
             var scObs = new IntersectionObserver(function (entries) {
                 isOnScreen = entries[0].isIntersecting;
-                if (isOnScreen) restart(); else stopTimer();
-            }, { threshold: 0.05 });
+                if (isOnScreen) {
+                    ensureImgMounted();
+                    restart();
+                } else {
+                    stopTimer();
+                }
+            }, { rootMargin: '250px 0px', threshold: 0.01 });
             scObs.observe(root);
+        } else {
+            isOnScreen = true;
+            ensureImgMounted();
         }
         document.addEventListener('visibilitychange', function () {
             if (document.hidden) stopTimer(); else restart();
         });
-        root.querySelector('.sc-next').addEventListener('click', function () { pi = (pi + 1) % projects.length; renderProject(); });
-        root.querySelector('.sc-prev').addEventListener('click', function () { pi = (pi - 1 + projects.length) % projects.length; renderProject(); });
-        imgNext.addEventListener('click', function () { nextImg(); restart(); });
-        imgPrev.addEventListener('click', function () { prevImg(); restart(); });
+        root.querySelector('.sc-next').addEventListener('click', function () { pi = (pi + 1) % projects.length; hasMountedImg = true; renderProject(); });
+        root.querySelector('.sc-prev').addEventListener('click', function () { pi = (pi - 1 + projects.length) % projects.length; hasMountedImg = true; renderProject(); });
+        imgNext.addEventListener('click', function () { hasMountedImg = true; nextImg(); restart(); });
+        imgPrev.addEventListener('click', function () { hasMountedImg = true; prevImg(); restart(); });
         media.addEventListener('mouseenter', function () { isHovered = true; stopTimer(); });
         media.addEventListener('mouseleave', function () { isHovered = false; restart(); });
 
