@@ -2916,7 +2916,9 @@ section {
     touch-action: pan-y;
 }
 
-.student-photo-card.is-collapsed {
+.student-photo-card[hidden],
+.student-photo-card.is-collapsed,
+.publication-card[hidden] {
     display: none !important;
 }
 
