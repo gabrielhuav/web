@@ -1334,7 +1334,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var PALETTE_ORDER = ['escom', 'ipn', 'uam', 'android'];
     var PALETTES = {
         escom:   { es: 'Azul ESCOM',    en: 'ESCOM Blue',    dot: '#006699' },
-        ipn:     { es: 'Guinda IPN',    en: 'IPN Burgundy',  dot: '#7a1c4b' },
+        ipn:     { es: 'Guinda IPN',    en: 'IPN Burgundy',  dot: '#6c1d45' },
         uam:     { es: 'Rojo UAM AZC',  en: 'UAM AZC Red',   dot: '#cd032e' },
         android: { es: 'Verde Android', en: 'Android Green', dot: '#16a34a' }
     };

@@ -27,9 +27,9 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=16`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=17`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=16`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=17`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=3`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -107,7 +107,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
   *(Nota honesta: en la web ningún bloqueo del navegador puede impedir capturas de pantalla del SO o herramientas de desarrollador, pero la marca de agua incrustada en el `<canvas>` permanece visible.)*
 - **Cómo agregar fotos reales después:**
   1. Guarda las fotos en `assets/images/students/`.
-  2. Define `window.STUDENT_PHOTOS = [{ src: 'assets/images/students/foto1.jpg', captionES: 'Grupo ESCOM', captionEN: 'ESCOM group' }];` antes de cargar `assets/js/main.js?v=16` (el script las dibuja automáticamente en `<canvas>` con la marca de agua).
+  2. Define `window.STUDENT_PHOTOS = [{ src: 'assets/images/students/foto1.jpg', captionES: 'Grupo ESCOM', captionEN: 'ESCOM group' }];` antes de cargar `assets/js/main.js?v=17` (el script las dibuja automáticamente en `<canvas>` con la marca de agua).
 
 ## 5.7. Mejoras visuales, UX y descargas de publicaciones
 
@@ -116,7 +116,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 - **Publicaciones filtrables** (`.pub-filters`: Todas / Revistas / Congresos / Capítulos) con enlaces verificados de descarga PDF y código (`.pub-actions` / `.pub-doi.pub-pdf`), más **tesis/ICR de Maestría en `#education`**.
 - **Videos *lazy* de robótica en el capítulo SCARA:** `ZHOoTL_wMwc` (*Robot SCARA UAM AZC*) y `YDwFMn0UsAs` (*Robot Antropomórfico UAM AZC*).
 - **Flagship Polish v2:** portada aurora-esmeralda con tarjeta de perfil **Bento Glass** (`.ea-profile-card`), franja flotante de **4 métricas Bento** (`.ea-bento-strip`), encuadre **Ambient Blur** estilo Apple en `.store-preview`, badges automáticos **`iOS & Android` / `Android`**, banda oscura para **`#web-research`**, **línea de tiempo vertical** en `.cv-list`, marco tipo navegador en `PLAYDEVELOPER.png`, **visor Lightbox fullscreen** (excluye `#student-photos`) y selector compacto de **modo claro / oscuro** (`.ea-theme-toggle`).
-- **Selector de paleta institucional (clic en el ícono de Android):** cicla todo el acento del sitio en orden **Azul ESCOM** (`#006699`, default) → **Guinda IPN** (`#7a1c4b`) → **Rojo UAM AZC** (`#cd032e`) → **Verde Android** (`#16a34a`), guardado en `localStorage` (`ea-palette`), con toast interactivo de 4 puntos de color y compatible con modo claro y oscuro.
+- **Selector de paleta institucional (clic en el ícono de Android):** cicla todo el acento del sitio en orden **Azul ESCOM** (`#006699`, default) → **Guinda IPN** (`#6c1d45`) → **Rojo UAM AZC** (`#cd032e`) → **Verde Android** (`#16a34a`), guardado en `localStorage` (`ea-palette`), con toast interactivo de 4 puntos de color y compatible con modo claro y oscuro.
 - **Buscador en vivo** en los 5 paneles de cursos (sincronizado con filtros y paginación), **detección de miniaturas muertas 120×90 de YouTube**, **navegación por teclado** (`←`/`→`) en carruseles `.project-showcase` y botón **Copiar correo** junto al CTA de email.
 
 ## 6. Migración a otra PC y comandos de verificación

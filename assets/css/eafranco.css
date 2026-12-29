@@ -81,25 +81,25 @@
 /* Paletas institucionales extra (clic en ícono de Android)
    Orden: Azul ESCOM (default) → Guinda IPN → Rojo UAM AZC → Verde Android */
 html[data-palette="ipn"] {
-    --ea-accent: #7a1c4b;
-    --ea-accent-rgb: 122, 28, 75;
-    --ea-accent-dark: #5e1439;
-    --ea-accent-deep: #460d2a;
-    --ea-accent-mid: #9d2861;
-    --ea-accent-mid-rgb: 157, 40, 97;
-    --ea-accent-bright: #f472b6;
-    --ea-accent-bright-rgb: 244, 114, 182;
-    --ea-accent-grad-end: #fb7185;
-    --ea-accent-light: #f9a8d4;
-    --ea-accent-light-rgb: 249, 168, 212;
-    --ea-accent-pale: #fbcfe8;
-    --ea-accent-tint: #fce7f3;
-    --ea-accent-soft: #f8eaf1;
-    --ea-accent-border: #e8c6d8;
-    --ea-chip-dark: #f2d2e2;
-    --ea-surface-tint: #fcf8fa;
-    --ea-bg-alt: #faf4f7;
-    --ea-line: #eee2e8;
+    --ea-accent: #6c1d45;
+    --ea-accent-rgb: 108, 29, 69;
+    --ea-accent-dark: #541535;
+    --ea-accent-deep: #3d0e26;
+    --ea-accent-mid: #852455;
+    --ea-accent-mid-rgb: 133, 36, 85;
+    --ea-accent-bright: #c24b7d;
+    --ea-accent-bright-rgb: 194, 75, 125;
+    --ea-accent-grad-end: #9e2a5b;
+    --ea-accent-light: #d67a9f;
+    --ea-accent-light-rgb: 214, 122, 159;
+    --ea-accent-pale: #e5a9c1;
+    --ea-accent-tint: #f3dce5;
+    --ea-accent-soft: #f5e8ee;
+    --ea-accent-border: #dfbfd0;
+    --ea-chip-dark: #e8c7d6;
+    --ea-surface-tint: #fbf7f9;
+    --ea-bg-alt: #f8f2f5;
+    --ea-line: #eadce3;
 }
 
 html[data-palette="uam"] {
