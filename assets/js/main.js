@@ -816,3 +816,189 @@ document.addEventListener('DOMContentLoaded', function () {
         activateContribTab(link.getAttribute('data-open-tab'));
     });
 });
+
+// ===== Protected watermarked <canvas> gallery: Fotos con mis estudiantes =====
+document.addEventListener('DOMContentLoaded', function () {
+    var block = document.getElementById('student-photos');
+    var grid = document.getElementById('student-photos-grid');
+    if (!block || !grid) return;
+
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+    var watermarkText = '© Gabriel Hurtado Avilés · UAM / IPN';
+    var W = 640;
+    var H = 480;
+
+    // Populate this array with { src: 'assets/images/students/foto1.jpg', captionES: '...', captionEN: '...' }
+    // when adding real photos. Images are drawn straight onto <canvas> pixels with a baked-in watermark.
+    window.STUDENT_PHOTOS = window.STUDENT_PHOTOS || [];
+
+    var placeholders = isES
+        ? [
+            { title: 'ESCOM · Apps Móviles', sub: 'Próximamente' },
+            { title: 'ESCOM · Bases de Datos', sub: 'Próximamente' },
+            { title: 'UAM Azcapotzalco', sub: 'Próximamente' },
+            { title: 'Congresos y coloquios', sub: 'Próximamente' }
+        ]
+        : [
+            { title: 'ESCOM · Mobile Apps', sub: 'Coming soon' },
+            { title: 'ESCOM · Databases', sub: 'Coming soon' },
+            { title: 'UAM Azcapotzalco', sub: 'Coming soon' },
+            { title: 'Conferences & talks', sub: 'Coming soon' }
+        ];
+
+    function drawTiledWatermark(ctx, alpha) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-28 * Math.PI / 180);
+        ctx.font = '700 18px Inter, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
+        for (var y = -H; y <= H; y += 78) {
+            for (var x = -W; x <= W; x += 330) {
+                ctx.fillText(watermarkText, x + (Math.round(y / 78) % 2 ? 120 : 0), y);
+            }
+        }
+        ctx.restore();
+    }
+
+    function drawPlaceholder(canvas, title, sub) {
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0f1a24');
+        grad.addColorStop(1, '#1b2a36');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle green radial accent
+        var glow = ctx.createRadialGradient(W * 0.85, H * 0.15, 10, W * 0.85, H * 0.15, 240);
+        glow.addColorStop(0, 'rgba(22, 163, 74, 0.30)');
+        glow.addColorStop(1, 'rgba(22, 163, 74, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        drawTiledWatermark(ctx, 0.13);
+
+        // Center badge icon (camera silhouette)
+        ctx.save();
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.88)';
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.16)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2 - 46, 38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#86efac';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(W / 2 - 18, H / 2 - 56, 36, 24);
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2 - 44, 7, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 24px Poppins, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(title, W / 2, H / 2 + 34);
+
+        ctx.fillStyle = '#86efac';
+        ctx.font = '600 16px Inter, sans-serif';
+        ctx.fillText(sub.toUpperCase(), W / 2, H / 2 + 68);
+
+        // Corner attribution stamp
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('© Gabriel Hurtado', W - 16, H - 16);
+    }
+
+    function drawPhotoOnCanvas(canvas, item) {
+        drawPlaceholder(canvas, isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo'), isES ? 'Cargando...' : 'Loading...');
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            var scale = Math.max(W / img.width, H / img.height);
+            var dw = img.width * scale;
+            var dh = img.height * scale;
+            var dx = (W - dw) / 2;
+            var dy = (H - dh) / 2;
+            ctx.clearRect(0, 0, W, H);
+            ctx.drawImage(img, dx, dy, dw, dh);
+            drawTiledWatermark(ctx, 0.24);
+            ctx.fillStyle = 'rgba(15, 26, 36, 0.55)';
+            ctx.fillRect(W - 164, H - 30, 152, 22);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 11px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('© Gabriel Hurtado Avilés', W - 16, H - 19);
+        };
+        img.src = item.src;
+    }
+
+    function makeCard(canvas, caption) {
+        var card = document.createElement('div');
+        card.className = 'student-photo-card';
+        var frame = document.createElement('div');
+        frame.className = 'student-photo-frame';
+        frame.appendChild(canvas);
+        var shield = document.createElement('div');
+        shield.className = 'photo-shield';
+        shield.setAttribute('aria-hidden', 'true');
+        frame.appendChild(shield);
+        card.appendChild(frame);
+        var cap = document.createElement('div');
+        cap.className = 'student-photo-cap';
+        cap.textContent = caption;
+        card.appendChild(cap);
+        return card;
+    }
+
+    grid.innerHTML = '';
+    if (window.STUDENT_PHOTOS.length > 0) {
+        window.STUDENT_PHOTOS.forEach(function (item) {
+            var canvas = document.createElement('canvas');
+            canvas.className = 'student-photo-canvas';
+            canvas.setAttribute('aria-label', isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo'));
+            drawPhotoOnCanvas(canvas, item);
+            grid.appendChild(makeCard(canvas, isES ? (item.captionES || '') : (item.captionEN || '')));
+        });
+    } else {
+        placeholders.forEach(function (ph) {
+            var canvas = document.createElement('canvas');
+            canvas.className = 'student-photo-canvas';
+            canvas.setAttribute('aria-label', ph.title + ' — ' + ph.sub);
+            drawPlaceholder(canvas, ph.title, ph.sub);
+            grid.appendChild(makeCard(canvas, ph.title));
+        });
+    }
+
+    // Deterrents against right-click, drag, copy, save shortcuts inside this block
+    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(function (evt) {
+        block.addEventListener(evt, function (e) {
+            e.preventDefault();
+            return false;
+        }, true);
+    });
+    block.addEventListener('mousedown', function (e) {
+        if (e.button === 2) {
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+    block.addEventListener('keydown', function (e) {
+        var k = (e.key || '').toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'c' || k === 'u' || k === 'p')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+});
