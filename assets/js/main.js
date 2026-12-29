@@ -1,5 +1,19 @@
 // Main JavaScript file for Portfolio
 
+// Apply saved institutional palette immediately to avoid flash of default color
+(function () {
+    try {
+        var savedPalette = localStorage.getItem('ea-palette');
+        if (savedPalette && /^(android|escom|ipn|uam)$/.test(savedPalette)) {
+            if (savedPalette === 'android') {
+                document.documentElement.removeAttribute('data-palette');
+            } else {
+                document.documentElement.setAttribute('data-palette', savedPalette);
+            }
+        }
+    } catch (e) {}
+})();
+
 // Initialize AOS (Animate On Scroll)
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (window.AOS) {
@@ -979,11 +993,22 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.restore();
     }
 
+    function getPaletteCanvasColors() {
+        var cs = getComputedStyle(document.documentElement);
+        return {
+            accentRgb: (cs.getPropertyValue('--ea-accent-rgb') || '').trim() || '22, 163, 74',
+            brightRgb: (cs.getPropertyValue('--ea-accent-bright-rgb') || '').trim() || '74, 222, 128',
+            lightHex: (cs.getPropertyValue('--ea-accent-light') || '').trim() || '#86efac'
+        };
+    }
+
     function drawPlaceholder(canvas, title, sub) {
         canvas.width = W;
         canvas.height = H;
         var ctx = canvas.getContext('2d');
         if (!ctx) return;
+
+        var pal = getPaletteCanvasColors();
 
         var grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, '#0f1a24');
@@ -991,10 +1016,10 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle green radial accent
+        // Subtle palette-aware radial accent
         var glow = ctx.createRadialGradient(W * 0.85, H * 0.15, 10, W * 0.85, H * 0.15, 240);
-        glow.addColorStop(0, 'rgba(22, 163, 74, 0.30)');
-        glow.addColorStop(1, 'rgba(22, 163, 74, 0)');
+        glow.addColorStop(0, 'rgba(' + pal.accentRgb + ', 0.32)');
+        glow.addColorStop(1, 'rgba(' + pal.accentRgb + ', 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, W, H);
 
@@ -1002,15 +1027,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Center badge icon (camera silhouette)
         ctx.save();
-        ctx.strokeStyle = 'rgba(74, 222, 128, 0.88)';
-        ctx.fillStyle = 'rgba(22, 163, 74, 0.16)';
+        ctx.strokeStyle = 'rgba(' + pal.brightRgb + ', 0.88)';
+        ctx.fillStyle = 'rgba(' + pal.accentRgb + ', 0.18)';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(W / 2, H / 2 - 46, 38, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = '#86efac';
+        ctx.strokeStyle = pal.lightHex;
         ctx.lineWidth = 3;
         ctx.strokeRect(W / 2 - 18, H / 2 - 56, 36, 24);
         ctx.beginPath();
@@ -1024,7 +1049,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.textBaseline = 'middle';
         ctx.fillText(title, W / 2, H / 2 + 34);
 
-        ctx.fillStyle = '#86efac';
+        ctx.fillStyle = pal.lightHex;
         ctx.font = '600 16px Inter, sans-serif';
         ctx.fillText(sub.toUpperCase(), W / 2, H / 2 + 68);
 
@@ -1089,12 +1114,19 @@ document.addEventListener('DOMContentLoaded', function () {
             grid.appendChild(makeCard(canvas, isES ? (item.captionES || '') : (item.captionEN || '')));
         });
     } else {
+        var placeholderCanvases = [];
         placeholders.forEach(function (ph) {
             var canvas = document.createElement('canvas');
             canvas.className = 'student-photo-canvas';
             canvas.setAttribute('aria-label', ph.title + ' — ' + ph.sub);
             drawPlaceholder(canvas, ph.title, ph.sub);
+            placeholderCanvases.push({ canvas: canvas, ph: ph });
             grid.appendChild(makeCard(canvas, ph.title));
+        });
+        window.addEventListener('ea-palette-change', function () {
+            placeholderCanvases.forEach(function (entry) {
+                drawPlaceholder(entry.canvas, entry.ph.title, entry.ph.sub);
+            });
         });
     }
 
@@ -1297,6 +1329,151 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         navHost.appendChild(tbtn);
     }
+
+    // 1b. Institutional 4-Palette Switcher (Verde Android · Azul ESCOM · Guinda IPN · Rojo UAM AZC)
+    var PALETTE_ORDER = ['android', 'escom', 'ipn', 'uam'];
+    var PALETTES = {
+        android: { es: 'Verde Android', en: 'Android Green', dot: '#16a34a' },
+        escom:   { es: 'Azul ESCOM',    en: 'ESCOM Blue',    dot: '#006699' },
+        ipn:     { es: 'Guinda IPN',    en: 'IPN Burgundy',  dot: '#7a1c4b' },
+        uam:     { es: 'Rojo UAM AZC',  en: 'UAM AZC Red',   dot: '#cd032e' }
+    };
+    var currentPalette = 'android';
+    try {
+        var sp = localStorage.getItem('ea-palette');
+        if (sp && PALETTES[sp]) currentPalette = sp;
+    } catch (e) {}
+
+    var paletteToast = document.createElement('div');
+    paletteToast.className = 'ea-palette-toast';
+    paletteToast.setAttribute('role', 'status');
+    paletteToast.setAttribute('aria-live', 'polite');
+    var ptLabel = document.createElement('span');
+    ptLabel.className = 'ea-pt-label';
+    var ptSwatches = document.createElement('span');
+    ptSwatches.className = 'ea-pt-swatches';
+    PALETTE_ORDER.forEach(function (key) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'ea-pt-dot';
+        dot.setAttribute('data-palette-opt', key);
+        dot.style.setProperty('--dot-c', PALETTES[key].dot);
+        var nm = isES ? PALETTES[key].es : PALETTES[key].en;
+        dot.title = nm;
+        dot.setAttribute('aria-label', nm);
+        dot.addEventListener('click', function () {
+            applyPalette(key, true);
+            popTriggers();
+        });
+        ptSwatches.appendChild(dot);
+    });
+    paletteToast.appendChild(ptLabel);
+    paletteToast.appendChild(ptSwatches);
+    document.body.appendChild(paletteToast);
+
+    var toastTimer = null;
+    var toastHovered = false;
+    function scheduleToastHide() {
+        if (toastTimer) clearTimeout(toastTimer);
+        if (toastHovered) return;
+        toastTimer = setTimeout(function () {
+            paletteToast.classList.remove('show');
+        }, 2800);
+    }
+    paletteToast.addEventListener('mouseenter', function () {
+        toastHovered = true;
+        if (toastTimer) clearTimeout(toastTimer);
+    });
+    paletteToast.addEventListener('mouseleave', function () {
+        toastHovered = false;
+        scheduleToastHide();
+    });
+
+    var paletteTriggers = [];
+    function popTriggers() {
+        paletteTriggers.forEach(function (el) {
+            el.classList.remove('is-popping');
+            void el.offsetWidth;
+            el.classList.add('is-popping');
+        });
+    }
+
+    function applyPalette(key, showToast) {
+        if (!PALETTES[key]) key = 'android';
+        currentPalette = key;
+        if (key === 'android') {
+            document.documentElement.removeAttribute('data-palette');
+        } else {
+            document.documentElement.setAttribute('data-palette', key);
+        }
+        try { localStorage.setItem('ea-palette', key); } catch (e) {}
+
+        var meta = PALETTES[key];
+        var nextKey = PALETTE_ORDER[(PALETTE_ORDER.indexOf(key) + 1) % PALETTE_ORDER.length];
+        var nextName = isES ? PALETTES[nextKey].es : PALETTES[nextKey].en;
+        var tip = (isES ? 'Tema: ' + meta.es + ' · Clic para cambiar a ' : 'Theme: ' + meta.en + ' · Click for ') + nextName;
+
+        paletteTriggers.forEach(function (el) {
+            el.title = tip;
+            el.setAttribute('aria-label', tip);
+        });
+        ptLabel.textContent = isES ? meta.es : meta.en;
+        ptSwatches.querySelectorAll('.ea-pt-dot').forEach(function (d) {
+            var active = d.getAttribute('data-palette-opt') === key;
+            d.classList.toggle('active', active);
+            d.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        try {
+            window.dispatchEvent(new CustomEvent('ea-palette-change', { detail: { palette: key } }));
+        } catch (e) {}
+
+        if (showToast) {
+            paletteToast.classList.add('show');
+            scheduleToastHide();
+        }
+    }
+
+    function cyclePalette() {
+        var next = PALETTE_ORDER[(PALETTE_ORDER.indexOf(currentPalette) + 1) % PALETTE_ORDER.length];
+        applyPalette(next, true);
+        popTriggers();
+    }
+
+    var brandAndroid = document.querySelector('.a-brand i.fa-android');
+    if (brandAndroid) {
+        brandAndroid.classList.add('ea-palette-trigger');
+        brandAndroid.setAttribute('role', 'button');
+        brandAndroid.setAttribute('tabindex', '0');
+        brandAndroid.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            cyclePalette();
+        });
+        brandAndroid.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                cyclePalette();
+            }
+        });
+        paletteTriggers.push(brandAndroid);
+    } else if (navHost && !document.querySelector('.ea-palette-btn')) {
+        var pbtn = document.createElement('button');
+        pbtn.type = 'button';
+        pbtn.className = 'ea-palette-btn';
+        pbtn.innerHTML = '<i class="fab fa-android" aria-hidden="true"></i>';
+        pbtn.addEventListener('click', cyclePalette);
+        var themeToggleBtn = navHost.querySelector('.ea-theme-toggle');
+        if (themeToggleBtn) {
+            navHost.insertBefore(pbtn, themeToggleBtn);
+        } else {
+            navHost.appendChild(pbtn);
+        }
+        paletteTriggers.push(pbtn);
+    }
+
+    applyPalette(currentPalette, false);
 
     // 2. Bento Glass Profile Spotlight Card in Hero
     var portraitHost = document.querySelector('.a-hero-art') || document.querySelector('.hero-image .image-container');
