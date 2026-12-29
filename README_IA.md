@@ -2,9 +2,9 @@
 
 Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus reglas estrictas, arquitectura, inventario de apps y cursos, y los pasos para migrar a otra PC o continuar trabajando con cualquier asistente de IA.
 
-> **Fecha de actualización:** 28 de diciembre de 2026  
-> **Rama de trabajo activa:** `rediseno-eafranco`  
-> **Rama de producción (GitHub Pages):** `version2` (**auto-publica** todo lo que se sube o une a ella — **nunca** hacer commit, merge ni push a `version2` sin aprobación explícita de Gabriel).
+> **Fecha de actualización:** 29 de diciembre de 2026  
+> **Rama de trabajo:** `rediseno-eafranco` (unida a `version2`)  
+> **Rama de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — ya incluye todo el rediseño `eafranco` + selector de 4 paletas).
 
 ---
 
@@ -15,7 +15,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 3. **Respetar los hooks de JavaScript y los `id` de secciones:** `.sc-*`, `.showcase-media`, `.navbar`, `.navbar-nav .nav-link`, `.project-card`, `.filter-btn`, `.course-repo-toggle`, `.counter`, `.progress-bar`, `#showcase-android`, `#showcase-web`, `#damn-grid`, `#damn-filters`, `#db-grid`, `#db-filters`, `#db262-grid`, `#db261-grid`, `#damn261-grid`, `[data-open-tab]`.
 4. **No modificar `assets/js/damn-2027-1.js` ni `window.PROJECT_DATA`** (la línea JSON con todos los proyectos).
 5. **No agregar datos sensibles:** nunca incluir cédula, RFC, CURP, NSS, teléfono ni domicilio.
-6. **`gabriel.html` es solo un borrador local no rastreado:** no copiar sus datos antiguos, no enlazarlo, no subirlo a git y **no eliminarlo** hasta que Gabriel apruebe la versión final.
+6. **`gabriel.html`:** borrador local ya eliminado tras aprobar y publicar el sitio final en `version2`.
 7. **Sin frameworks ni build:** HTML, CSS y JS puros, listos para GitHub Pages.
 
 ---
@@ -124,7 +124,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 ```bash
 git clone https://github.com/gabrielhuav/web.git
 cd web
-git checkout rediseno-eafranco
+git checkout version2
 python -m http.server 8000
 ```
 
@@ -146,7 +146,8 @@ python -m http.server 8000
 
 - **Videos de YouTube faltantes:** *Five Nights at ESCOM* y *POW: Titulación por Combate* (agregar `data-yt-id` igual que en AUTECH cuando Gabriel proporcione los enlaces).
 - **Five Nights at ESCOM en App Store:** confirmar la URL final si cambia de `id6848873532` al publicarse.
-- **Miniatura externa rota en `damn-2027-1.js`:** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` con una imagen gris de `120×90`.
-- **Pulido CSS menor pendiente:** revisar el ligero desbordamiento horizontal (`~44 px`) en `index-es-fullstack.html` en anchos de escritorio ajustados (`~1080–1190 px`) y la animación `fade-right` de AOS en el hero móvil (`390×844`).
+- **Miniatura externa rota en `damn-2027-1.js` (resuelto visualmente):** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` porque el video fue puesto en privado o eliminado; `guardImages()` en `main.js` la reemplaza automáticamente por una portada `.damn-cover` (igual que las URLs muertas en `damn261`).
+- **Desbordamiento horizontal (`~44 px`) y AOS móvil (resuelto):** corregido en `eafranco.css` (`0px` overflow en escritorio y `390×844`).
 - **Enlaces entre vistas e idioma corregidos:** `Sitio clásico` / `Classic site` enlazan directo a `index-es-fullstack.html` / `index-fullstack.html`, y el botón de idioma en las páginas Full-Stack enlaza directo a su contraparte (`index-fullstack.html` ↔ `index-es-fullstack.html`) sin pasar por la pantalla de redirección de `3 s`.
-- **Al aprobar todo:** unir `rediseno-eafranco` → `version2` (solo cuando Gabriel lo indique) y borrar `gabriel.html`.
+- **Papers pendientes:** integrar **ICOKG 2024** cuando Gabriel los comparta y confirmar si enlazar `ProyectoCapstone.pdf` para la tesis de licenciatura.
+- **Publicación:** `rediseno-eafranco` ya fue unido (fast-forward) a `version2` para GitHub Pages y `gabriel.html` fue eliminado.
