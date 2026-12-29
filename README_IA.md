@@ -27,9 +27,9 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=4`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=5`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=7`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=8`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=2`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -89,6 +89,16 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 ---
 
+## 5.5. Sistemas web e investigación (`#web-research`, 3 tarjetas)
+
+| Sistema | Repositorio actualizado | Demo en vivo | Recursos extra |
+|---|---|---|---|
+| Agua en la ZMVM (Data Warehouse, IJCOPI) | `gabrielhuav/Data_Warehouse_IJCOPI` | `https://gabrielhuav.github.io/Data_Warehouse_IJCOPI/ijcopi/mapa-zm.html` | Grafo de conocimiento + capturas `Mapa1`/`Mapa2` de `Data_Warehouse_static` y figuras ML/corpus |
+| Obras Públicas Federales (Lakehouse, IJCOPI) | `gabrielhuav/PublicMunicipalWorks_IJCOPI` | `https://gabrielhuav.github.io/PublicMunicipalWorks_IJCOPI/` | Portal de consultas + capturas `national`, `state_of_mexico`, validación satelital y figura 5 |
+| Observatorio Sísmico (`Seismic_Data_Geosciences`) | `gabrielhuav/Seismic_Data_Geosciences` | `https://gabrielhuav.github.io/Seismic_Data_Geosciences/` | Zenodo DOI `10.5281/zenodo.25699670` + capturas `world`, `ridgecrest`, `cloud`, `histogram` |
+
+---
+
 ## 6. Migración a otra PC y comandos de verificación
 
 ```bash
@@ -108,7 +118,7 @@ python -m http.server 8000
 **Verificación rápida de caché e integridad:**
 - Si cambias `assets/css/eafranco.css` o `assets/js/*.js`, incrementa `?v=N` en los `<link>` / `<script>` de las 4 páginas principales para evitar caché del navegador.
 - Valida sintaxis JS con `node --check assets/js/main.js` y `node --check assets/js/courses-archive.js`.
-- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `8` publicaciones, `8` ponencias, `4` experiencia, `3` educación y `157` proyectos entre las 5 pestañas (`32+31+26+37+31`).
+- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `3` `.web-paper-card`, `8` publicaciones, `8` ponencias, `4` experiencia, `3` educación y `157` proyectos entre las 5 pestañas (`32+31+26+37+31`).
 
 ---
 

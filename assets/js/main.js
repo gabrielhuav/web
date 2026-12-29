@@ -618,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ===== Store cards: interactive screenshot thumbnails + lazy video/YouTube preview =====
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.store-card').forEach(function (card) {
+    document.querySelectorAll('.store-card, .web-paper-card').forEach(function (card) {
         var stage = card.querySelector('.store-preview');
         if (!stage) return;
         var videoSrc = stage.getAttribute('data-video-src') || '';
