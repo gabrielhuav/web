@@ -27,7 +27,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=12`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=13`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
 | `assets/js/main.js` (`?v=13`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
@@ -102,7 +102,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 ## 5.6. Galería protegida de fotos con estudiantes (`#student-photos`)
 
-- **Ubicación:** dentro de `#course` (páginas móviles) y `#teaching` (páginas Full-Stack), sin agregar `<section>` extra (se mantiene en `9`).
+- **Ubicación:** sexta pestaña (`panel-photos`, *Fotos con alumnos* / *Student Photos*) dentro de `.contrib-tabs` en `#course` (páginas móviles) y `#teaching` (páginas Full-Stack), sin agregar `<section>` extra (se mantiene en `9`).
 - **Protección aplicada en cliente:** renderizado directo en `<canvas>` (`640×480`, sin `<img>` expuestos en el DOM), **marca de agua diagonal incrustada en los píxeles** (`© Gabriel Hurtado Avilés · UAM / IPN`), capa transparente `.photo-shield`, bloqueo de `contextmenu` / `dragstart` / `selectstart` / `copy` / `cut` / clic derecho / atajos `Ctrl/Cmd+S/C/U/P`, y oculta al imprimir (`@media print`).
   *(Nota honesta: en la web ningún bloqueo del navegador puede impedir capturas de pantalla del SO o herramientas de desarrollador, pero la marca de agua incrustada en el `<canvas>` permanece visible.)*
 - **Cómo agregar fotos reales después:**

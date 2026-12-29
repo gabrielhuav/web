@@ -2676,6 +2676,10 @@ section {
     -webkit-touch-callout: none;
 }
 
+.contrib-panel .student-photos-block {
+    margin-top: 0;
+}
+
 .student-photos-head {
     display: flex;
     flex-wrap: wrap;
