@@ -743,8 +743,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 icon.setAttribute('aria-hidden', 'true');
                 media.appendChild(icon);
             }
+            function checkBrokenYtThumb() {
+                if (img.naturalWidth === 0) {
+                    replaceWithPlaceholder();
+                } else if (img.naturalWidth === 120 && img.naturalHeight === 90 && (img.src || '').indexOf('img.youtube.com') !== -1) {
+                    replaceWithPlaceholder();
+                }
+            }
             img.addEventListener('error', replaceWithPlaceholder);
-            if (img.complete && img.naturalWidth === 0) replaceWithPlaceholder();
+            img.addEventListener('load', checkBrokenYtThumb);
+            if (img.complete) checkBrokenYtThumb();
         });
     }
 
@@ -759,6 +767,47 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var LIMIT = 6;
         var expanded = false;
+        var activeQuery = '';
+
+        // Add live search input above filters inside each panel
+        if (filters && filters.parentNode && !filters.parentNode.querySelector('.contrib-search-wrap[data-for="' + gridId + '"]')) {
+            var sw = document.createElement('div');
+            sw.className = 'contrib-search-wrap';
+            sw.setAttribute('data-for', gridId);
+            var si = document.createElement('i');
+            si.className = 'fas fa-search';
+            si.setAttribute('aria-hidden', 'true');
+            var inp = document.createElement('input');
+            inp.type = 'search';
+            inp.className = 'contrib-search';
+            inp.setAttribute('aria-label', isES ? 'Buscar proyecto, @autor o tecnología' : 'Search project, @author, or tech');
+            inp.placeholder = isES ? 'Buscar proyecto, @autor o tecnología…' : 'Search project, @author, or tech…';
+            sw.appendChild(si);
+            sw.appendChild(inp);
+            filters.parentNode.insertBefore(sw, filters);
+            inp.addEventListener('input', function () {
+                activeQuery = (inp.value || '').trim().toLowerCase();
+                expanded = Boolean(activeQuery);
+                applySearch();
+                update();
+            });
+        }
+
+        function applySearch() {
+            Array.prototype.forEach.call(grid.children, function (cd) {
+                var catHidden = cd.getAttribute('data-cat-hidden') === '1';
+                if (catHidden) {
+                    cd.hidden = true;
+                    return;
+                }
+                if (!activeQuery) {
+                    cd.hidden = false;
+                    return;
+                }
+                var txt = (cd.textContent || '').toLowerCase();
+                cd.hidden = txt.indexOf(activeQuery) === -1;
+            });
+        }
 
         function update() {
             var visible = Array.prototype.filter.call(grid.children, function (cd) { return !cd.hidden; });
@@ -792,9 +841,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!btn) return;
                 // Wait for grid renderer's own click handler to set card.hidden
                 setTimeout(function () {
-                    var visibleCount = Array.prototype.filter.call(grid.children, function (cd) { return !cd.hidden; }).length;
+                    var visibleCount = 0;
+                    Array.prototype.forEach.call(grid.children, function (cd) {
+                        cd.setAttribute('data-cat-hidden', cd.hidden ? '1' : '0');
+                        if (!cd.hidden) visibleCount++;
+                    });
                     var isAll = (visibleCount === grid.children.length);
-                    expanded = !isAll;
+                    expanded = !isAll || Boolean(activeQuery);
+                    applySearch();
                     update();
                 }, 0);
             });
@@ -1000,5 +1054,151 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             return false;
         }
+    });
+});
+
+// ===== Visual & UX upgrades: scroll progress bar, pub filters, SCARA lazy videos, copy-email, keyboard showcase =====
+document.addEventListener('DOMContentLoaded', function () {
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+    // 1. Scroll progress bar
+    if (!document.querySelector('.ea-scroll-progress')) {
+        var bar = document.createElement('div');
+        bar.className = 'ea-scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+        var ticking = false;
+        function updateProgress() {
+            var docH = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+            bar.style.width = pct.toFixed(2) + '%';
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateProgress);
+            }
+        }, { passive: true });
+        updateProgress();
+    }
+
+    // 2. Publication category filters
+    var pubCards = Array.prototype.slice.call(document.querySelectorAll('.publication-card'));
+    if (pubCards.length > 0) {
+        var pubGridHost = document.querySelector('.pub-grid') || (pubCards[0].closest('.row'));
+        if (pubGridHost && pubGridHost.parentNode) {
+            var isRow = pubGridHost.classList.contains('row');
+            var entries = pubCards.map(function (card) {
+                var typeTxt = ((card.querySelector('.pub-type') || {}).textContent || '').toLowerCase();
+                var cat = 'journal';
+                if (typeTxt.indexOf('memorias') !== -1 || typeTxt.indexOf('proceedings') !== -1 || typeTxt.indexOf('congreso') !== -1) {
+                    cat = 'proceedings';
+                } else if (typeTxt.indexOf('capítulo de libro') !== -1 || typeTxt.indexOf('book chapter') !== -1) {
+                    cat = 'chapter';
+                }
+                return { card: card, wrap: isRow ? card.parentElement : card, cat: cat };
+            });
+
+            var labels = isES
+                ? { all: 'Todas', journal: 'Revistas', proceedings: 'Congresos', chapter: 'Capítulos' }
+                : { all: 'All', journal: 'Journals', proceedings: 'Proceedings', chapter: 'Book Chapters' };
+            var order = ['all', 'journal', 'proceedings', 'chapter'];
+            var fbar = document.createElement('div');
+            fbar.className = 'pub-filters';
+            fbar.setAttribute('role', 'group');
+            fbar.setAttribute('aria-label', isES ? 'Filtrar publicaciones' : 'Filter publications');
+
+            order.forEach(function (cat) {
+                var count = cat === 'all' ? entries.length : entries.filter(function (x) { return x.cat === cat; }).length;
+                if (cat !== 'all' && count === 0) return;
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pub-filter' + (cat === 'all' ? ' active' : '');
+                b.appendChild(document.createTextNode(labels[cat] + ' '));
+                var n = document.createElement('span');
+                n.className = 'n';
+                n.textContent = count;
+                b.appendChild(n);
+                b.addEventListener('click', function () {
+                    fbar.querySelectorAll('.pub-filter').forEach(function (x) { x.classList.remove('active'); });
+                    b.classList.add('active');
+                    entries.forEach(function (x) {
+                        x.wrap.hidden = (cat !== 'all' && x.cat !== cat);
+                    });
+                    if (window.AOS && AOS.refresh) AOS.refresh();
+                });
+                fbar.appendChild(b);
+            });
+            pubGridHost.parentNode.insertBefore(fbar, pubGridHost);
+        }
+    }
+
+    // 3. Lazy YouTube click-to-play for publication videos (SCARA / Antropomórfico)
+    document.querySelectorAll('.pub-video-card[data-yt-id]').forEach(function (card) {
+        var stage = card.querySelector('.pub-video-stage');
+        var ytId = card.getAttribute('data-yt-id');
+        var title = card.getAttribute('data-yt-title') || 'YouTube video';
+        if (!stage || !ytId) return;
+        stage.addEventListener('click', function () {
+            if (stage.querySelector('iframe')) return;
+            stage.innerHTML = '';
+            var iframe = document.createElement('iframe');
+            iframe.className = 'pub-video-iframe';
+            iframe.loading = 'lazy';
+            iframe.title = title;
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            stage.appendChild(iframe);
+        });
+    });
+
+    // 4. One-click copy email button next to mailto CTA in #contact
+    var mailCta = document.querySelector('#contact a[href^="mailto:gabrielhuav@gmail.com"]');
+    if (mailCta && mailCta.parentNode && !document.querySelector('.copy-email-btn')) {
+        var cbtn = document.createElement('button');
+        cbtn.type = 'button';
+        cbtn.className = 'copy-email-btn';
+        cbtn.innerHTML = '<i class="fas fa-copy"></i> <span>' + (isES ? 'Copiar correo' : 'Copy email') + '</span>';
+        cbtn.addEventListener('click', function () {
+            var email = 'gabrielhuav@gmail.com';
+            function showCopied() {
+                cbtn.classList.add('copied');
+                cbtn.innerHTML = '<i class="fas fa-check"></i> <span>' + (isES ? '¡Copiado!' : 'Copied!') + '</span>';
+                setTimeout(function () {
+                    cbtn.classList.remove('copied');
+                    cbtn.innerHTML = '<i class="fas fa-copy"></i> <span>' + (isES ? 'Copiar correo' : 'Copy email') + '</span>';
+                }, 1800);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(showCopied).catch(showCopied);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = email;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(ta);
+                showCopied();
+            }
+        });
+        mailCta.parentNode.insertBefore(cbtn, mailCta.nextSibling);
+    }
+
+    // 5. Keyboard arrows inside project showcases
+    document.querySelectorAll('.project-showcase').forEach(function (sc) {
+        sc.setAttribute('tabindex', '0');
+        sc.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+                var prev = sc.querySelector('.sc-prev');
+                if (prev) prev.click();
+            } else if (e.key === 'ArrowRight') {
+                var next = sc.querySelector('.sc-next');
+                if (next) next.click();
+            }
+        });
     });
 });
