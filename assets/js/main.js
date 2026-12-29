@@ -5,7 +5,7 @@
     try {
         var savedPalette = localStorage.getItem('ea-palette');
         if (savedPalette && /^(android|escom|ipn|uam)$/.test(savedPalette)) {
-            if (savedPalette === 'android') {
+            if (savedPalette === 'escom') {
                 document.documentElement.removeAttribute('data-palette');
             } else {
                 document.documentElement.setAttribute('data-palette', savedPalette);
@@ -996,9 +996,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function getPaletteCanvasColors() {
         var cs = getComputedStyle(document.documentElement);
         return {
-            accentRgb: (cs.getPropertyValue('--ea-accent-rgb') || '').trim() || '22, 163, 74',
-            brightRgb: (cs.getPropertyValue('--ea-accent-bright-rgb') || '').trim() || '74, 222, 128',
-            lightHex: (cs.getPropertyValue('--ea-accent-light') || '').trim() || '#86efac'
+            accentRgb: (cs.getPropertyValue('--ea-accent-rgb') || '').trim() || '0, 102, 153',
+            brightRgb: (cs.getPropertyValue('--ea-accent-bright-rgb') || '').trim() || '56, 189, 248',
+            lightHex: (cs.getPropertyValue('--ea-accent-light') || '').trim() || '#7dd3fc'
         };
     }
 
@@ -1330,15 +1330,15 @@ document.addEventListener('DOMContentLoaded', function () {
         navHost.appendChild(tbtn);
     }
 
-    // 1b. Institutional 4-Palette Switcher (Verde Android · Azul ESCOM · Guinda IPN · Rojo UAM AZC)
-    var PALETTE_ORDER = ['android', 'escom', 'ipn', 'uam'];
+    // 1b. Institutional 4-Palette Switcher (Azul ESCOM → Guinda IPN → Rojo UAM AZC → Verde Android)
+    var PALETTE_ORDER = ['escom', 'ipn', 'uam', 'android'];
     var PALETTES = {
-        android: { es: 'Verde Android', en: 'Android Green', dot: '#16a34a' },
         escom:   { es: 'Azul ESCOM',    en: 'ESCOM Blue',    dot: '#006699' },
         ipn:     { es: 'Guinda IPN',    en: 'IPN Burgundy',  dot: '#7a1c4b' },
-        uam:     { es: 'Rojo UAM AZC',  en: 'UAM AZC Red',   dot: '#cd032e' }
+        uam:     { es: 'Rojo UAM AZC',  en: 'UAM AZC Red',   dot: '#cd032e' },
+        android: { es: 'Verde Android', en: 'Android Green', dot: '#16a34a' }
     };
-    var currentPalette = 'android';
+    var currentPalette = 'escom';
     try {
         var sp = localStorage.getItem('ea-palette');
         if (sp && PALETTES[sp]) currentPalette = sp;
@@ -1399,9 +1399,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function applyPalette(key, showToast) {
-        if (!PALETTES[key]) key = 'android';
+        if (!PALETTES[key]) key = 'escom';
         currentPalette = key;
-        if (key === 'android') {
+        if (key === 'escom') {
             document.documentElement.removeAttribute('data-palette');
         } else {
             document.documentElement.setAttribute('data-palette', key);

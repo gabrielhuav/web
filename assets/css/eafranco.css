@@ -5,30 +5,30 @@
    ===================================================================== */
 
 :root {
-    /* Paleta principal (default: Verde Android) */
+    /* Paleta principal (default: Azul ESCOM) */
     --ea-ink: #16202b;
     --ea-ink-2: #243444;
     --ea-muted: #5c6773;
-    --ea-accent: #16a34a;
-    --ea-accent-rgb: 22, 163, 74;
-    --ea-accent-dark: #0f7f3b;
-    --ea-accent-deep: #0b612d;
-    --ea-accent-mid: #22c55e;
-    --ea-accent-mid-rgb: 34, 197, 94;
-    --ea-accent-bright: #4ade80;
-    --ea-accent-bright-rgb: 74, 222, 128;
-    --ea-accent-grad-end: #2dd4bf;
-    --ea-accent-light: #86efac;
-    --ea-accent-light-rgb: 134, 239, 172;
-    --ea-accent-pale: #a7f3d0;
-    --ea-accent-tint: #dcfce7;
-    --ea-accent-soft: #e7f6ee;
-    --ea-accent-border: #cde6d6;
-    --ea-chip-dark: #cfe8da;
-    --ea-surface-tint: #f8faf9;
+    --ea-accent: #006699;
+    --ea-accent-rgb: 0, 102, 153;
+    --ea-accent-dark: #004d73;
+    --ea-accent-deep: #003a57;
+    --ea-accent-mid: #0284c7;
+    --ea-accent-mid-rgb: 2, 132, 199;
+    --ea-accent-bright: #38bdf8;
+    --ea-accent-bright-rgb: 56, 189, 248;
+    --ea-accent-grad-end: #60a5fa;
+    --ea-accent-light: #7dd3fc;
+    --ea-accent-light-rgb: 125, 211, 252;
+    --ea-accent-pale: #bae6fd;
+    --ea-accent-tint: #e0f2fe;
+    --ea-accent-soft: #e6f4fb;
+    --ea-accent-border: #bdddf0;
+    --ea-chip-dark: #cde5f5;
+    --ea-surface-tint: #f7fafc;
     --ea-bg: #ffffff;
-    --ea-bg-alt: #f3f7f5;
-    --ea-line: #e4eae7;
+    --ea-bg-alt: #f2f7fb;
+    --ea-line: #dfe8ef;
     --ea-hero-1: #0f1a24;
     --ea-hero-2: #16202b;
     --ea-radius: 14px;
@@ -78,29 +78,8 @@
     --bs-body-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Paletas institucionales extra (clic en ícono de Android) */
-html[data-palette="escom"] {
-    --ea-accent: #006699;
-    --ea-accent-rgb: 0, 102, 153;
-    --ea-accent-dark: #004d73;
-    --ea-accent-deep: #003a57;
-    --ea-accent-mid: #0284c7;
-    --ea-accent-mid-rgb: 2, 132, 199;
-    --ea-accent-bright: #38bdf8;
-    --ea-accent-bright-rgb: 56, 189, 248;
-    --ea-accent-grad-end: #60a5fa;
-    --ea-accent-light: #7dd3fc;
-    --ea-accent-light-rgb: 125, 211, 252;
-    --ea-accent-pale: #bae6fd;
-    --ea-accent-tint: #e0f2fe;
-    --ea-accent-soft: #e6f4fb;
-    --ea-accent-border: #bdddf0;
-    --ea-chip-dark: #cde5f5;
-    --ea-surface-tint: #f7fafc;
-    --ea-bg-alt: #f2f7fb;
-    --ea-line: #dfe8ef;
-}
-
+/* Paletas institucionales extra (clic en ícono de Android)
+   Orden: Azul ESCOM (default) → Guinda IPN → Rojo UAM AZC → Verde Android */
 html[data-palette="ipn"] {
     --ea-accent: #7a1c4b;
     --ea-accent-rgb: 122, 28, 75;
@@ -143,6 +122,28 @@ html[data-palette="uam"] {
     --ea-surface-tint: #fcf8f8;
     --ea-bg-alt: #fbf4f5;
     --ea-line: #efe2e4;
+}
+
+html[data-palette="android"] {
+    --ea-accent: #16a34a;
+    --ea-accent-rgb: 22, 163, 74;
+    --ea-accent-dark: #0f7f3b;
+    --ea-accent-deep: #0b612d;
+    --ea-accent-mid: #22c55e;
+    --ea-accent-mid-rgb: 34, 197, 94;
+    --ea-accent-bright: #4ade80;
+    --ea-accent-bright-rgb: 74, 222, 128;
+    --ea-accent-grad-end: #2dd4bf;
+    --ea-accent-light: #86efac;
+    --ea-accent-light-rgb: 134, 239, 172;
+    --ea-accent-pale: #a7f3d0;
+    --ea-accent-tint: #dcfce7;
+    --ea-accent-soft: #e7f6ee;
+    --ea-accent-border: #cde6d6;
+    --ea-chip-dark: #cfe8da;
+    --ea-surface-tint: #f8faf9;
+    --ea-bg-alt: #f3f7f5;
+    --ea-line: #e4eae7;
 }
 
 /* ===== Base, tipografía y contenedor ===== */
@@ -4066,6 +4067,12 @@ html[data-theme="dark"] .ea-theme-toggle {
     background: #15222e !important;
     border-color: #283c4e !important;
     color: #e8eff6 !important;
+}
+
+html[data-theme="dark"] .a-nav .a-switch {
+    background: #15222e !important;
+    border-color: var(--ea-accent-bright) !important;
+    color: var(--ea-accent-bright) !important;
 }
 
 html[data-theme="dark"] .a-section,
