@@ -27,12 +27,12 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=17`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=19`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=17`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=18`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
-| `assets/js/db-2027-1.js` | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
-| `assets/js/courses-archive.js` (`?v=3`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
+| `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
+| `assets/js/courses-archive.js` (`?v=4`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
 | `assets/images/gabriel-profile.png` (`?v=2`) | Foto de perfil actual (`768×768`, `object-position: center top`). |
 | `assets/images/PLAYDEVELOPER.png` | Vista previa del perfil de desarrollador en Google Play. |
 
@@ -77,7 +77,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | Pestaña | Repositorio | Proyectos | Datos |
 |---|---|---|---|
 | Apps Móviles · 2027-1 | `MobileApp-Coursework-2027-1` | 32 | `assets/js/damn-2027-1.js` |
-| Bases de Datos · 2027-1 | `DB-Coursework-2027-1` | 31 | `assets/js/db-2027-1.js` |
+| Bases de Datos · 2027-1 | `DB-Coursework-2027-1` | 31 | `assets/js/db-2027-1.js` (`?v=2`) |
 | Bases de Datos · 2026-2 | `DB-Coursework-2026-2` | 26 | `assets/js/courses-archive.js` (`db262`) |
 | Bases de Datos · 2026-1 | `DB-Coursework-2026-1` | 37 | `assets/js/courses-archive.js` (`db261`) |
 | Apps Móviles · 2026-1 | `MobileApp-Coursework-2026-1` | 31 | `assets/js/courses-archive.js` (`damn261`) |
@@ -107,7 +107,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
   *(Nota honesta: en la web ningún bloqueo del navegador puede impedir capturas de pantalla del SO o herramientas de desarrollador, pero la marca de agua incrustada en el `<canvas>` permanece visible.)*
 - **Cómo agregar fotos reales después:**
   1. Guarda las fotos en `assets/images/students/`.
-  2. Define `window.STUDENT_PHOTOS = [{ src: 'assets/images/students/foto1.jpg', captionES: 'Grupo ESCOM', captionEN: 'ESCOM group' }];` antes de cargar `assets/js/main.js?v=17` (el script las dibuja automáticamente en `<canvas>` con la marca de agua).
+  2. Define `window.STUDENT_PHOTOS = [{ src: 'assets/images/students/foto1.jpg', captionES: 'Grupo ESCOM', captionEN: 'ESCOM group' }];` antes de cargar `assets/js/main.js?v=18` (el script las dibuja automáticamente en `<canvas>` con la marca de agua).
 
 ## 5.7. Mejoras visuales, UX y descargas de publicaciones
 

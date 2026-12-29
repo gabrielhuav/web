@@ -53,9 +53,10 @@ window.COURSES_ARCHIVE = {"db262": [{"t": "VinylVibes — Tienda de Vinilos con 
             var m = el('div', 'damn-media');
             if (p.i && p.i.length) {
                 var img = el('img');
+                img.loading = 'lazy';
+                img.decoding = 'async';
                 img.src = p.i[0];
                 img.alt = p.t;
-                img.loading = 'lazy';
                 img.addEventListener('error', function () {
                     var cur = img.getAttribute('src');
                     var idx = p.i.indexOf(cur);
@@ -135,7 +136,25 @@ window.COURSES_ARCHIVE = {"db262": [{"t": "VinylVibes — Tienda de Vinilos con 
         ? { all: 'Todos', games: 'Juegos', kotlin: 'Kotlin', flutter: 'Flutter', other: 'Otros' }
         : { all: 'All', games: 'Games', kotlin: 'Kotlin', flutter: 'Flutter', other: 'Other' };
 
-    renderArchive('db262', 'db262-grid', 'db262-filters', dbLabels, ['all', 'node', 'python', 'php', 'other'], 'fas fa-database');
-    renderArchive('db261', 'db261-grid', 'db261-filters', dbLabels, ['all', 'node', 'python', 'php', 'other'], 'fas fa-database');
-    renderArchive('damn261', 'damn261-grid', 'damn261-filters', mobLabels, ['all', 'games', 'kotlin', 'flutter', 'other'], 'fab fa-android');
+    var mounted = {};
+    var specs = {
+        'panel-db262':   ['db262', 'db262-grid', 'db262-filters', dbLabels, ['all', 'node', 'python', 'php', 'other'], 'fas fa-database'],
+        'panel-db261':   ['db261', 'db261-grid', 'db261-filters', dbLabels, ['all', 'node', 'python', 'php', 'other'], 'fas fa-database'],
+        'panel-damn261': ['damn261', 'damn261-grid', 'damn261-filters', mobLabels, ['all', 'games', 'kotlin', 'flutter', 'other'], 'fab fa-android']
+    };
+    function mountArchivePanel(panelId) {
+        if (!specs[panelId] || mounted[panelId]) return false;
+        mounted[panelId] = true;
+        var s = specs[panelId];
+        renderArchive(s[0], s[1], s[2], s[3], s[4], s[5]);
+        return true;
+    }
+    window.mountArchivePanel = mountArchivePanel;
+
+    Object.keys(specs).forEach(function (pid) {
+        var panel = document.getElementById(pid);
+        if (panel && !panel.hasAttribute('hidden')) {
+            mountArchivePanel(pid);
+        }
+    });
 })();

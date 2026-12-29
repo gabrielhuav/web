@@ -3829,6 +3829,12 @@ section {
     background: #f1f5f9;
 }
 
+.ea-browser-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
 .ea-browser-bar {
     display: flex;
     align-items: center;
@@ -4340,6 +4346,22 @@ html[data-theme="dark"] .ea-pt-dot.active {
     .ea-pt-label {
         min-width: 0;
     }
+}
+
+/* Offscreen rendering optimization (zero visual change) */
+#course,
+#web,
+#experience,
+#education,
+#pubs,
+#contact,
+#about,
+#projects,
+#skills,
+#publications,
+#teaching {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
 }
 
 /* ===== Preferencia de movimiento reducido ===== */
