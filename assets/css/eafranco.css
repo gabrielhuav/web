@@ -2906,12 +2906,43 @@ section {
 
 .student-photo-frame {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     background: linear-gradient(135deg, #0f1a24, #1b2a36);
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-user-drag: none;
     -webkit-touch-callout: none;
+    touch-action: pan-y;
+}
+
+.student-photo-card.is-collapsed {
+    display: none !important;
+}
+
+.student-photos-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 0.9rem;
+}
+
+.student-photos-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.student-photos-copyright {
+    margin: 0.85rem 0 0;
+    font-size: 0.78rem;
+    color: var(--ea-muted);
+    text-align: center;
+}
+
+.student-photos-copyright i {
+    color: var(--ea-accent);
+    margin-right: 0.25rem;
 }
 
 .student-photo-canvas {

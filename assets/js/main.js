@@ -1174,35 +1174,99 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fillText('© Gabriel Hurtado', W - 16, H - 16);
     }
 
-    function drawPhotoOnCanvas(canvas, item) {
-        drawPlaceholder(canvas, isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo'), isES ? 'Cargando...' : 'Loading...');
-        var img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = function () {
-            var ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            var scale = Math.max(W / img.width, H / img.height);
-            var dw = img.width * scale;
-            var dh = img.height * scale;
-            var dx = (W - dw) / 2;
-            var dy = (H - dh) / 2;
-            ctx.clearRect(0, 0, W, H);
-            ctx.drawImage(img, dx, dy, dw, dh);
-            drawTiledWatermark(ctx, 0.24);
-            ctx.fillStyle = 'rgba(15, 26, 36, 0.55)';
-            ctx.fillRect(W - 164, H - 30, 152, 22);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '700 11px Inter, sans-serif';
-            ctx.textAlign = 'right';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('© Gabriel Hurtado Avilés', W - 16, H - 19);
-        };
-        img.src = item.src;
+    function paintBitmapOnCanvas(canvas, bmp) {
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        // Dark slate background + fit (contain) so no student on the edges and no bottom copyright bar is ever cropped
+        var grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0f1a24');
+        grad.addColorStop(1, '#1b2a36');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        var scale = Math.min(W / bmp.width, H / bmp.height);
+        var dw = bmp.width * scale;
+        var dh = bmp.height * scale;
+        var dx = (W - dw) / 2;
+        var dy = (H - dh) / 2;
+        ctx.drawImage(bmp, dx, dy, dw, dh);
     }
 
-    function makeCard(canvas, caption) {
+    function hardenCanvas(canvas) {
+        try {
+            Object.defineProperty(canvas, 'toDataURL', {
+                value: function () { return ''; },
+                configurable: false,
+                writable: false
+            });
+            Object.defineProperty(canvas, 'toBlob', {
+                value: function (cb) { if (typeof cb === 'function') cb(null); },
+                configurable: false,
+                writable: false
+            });
+        } catch (e) {
+            canvas.toDataURL = function () { return ''; };
+            canvas.toBlob = function (cb) { if (typeof cb === 'function') cb(null); };
+        }
+    }
+
+    function loadAndPaintPhoto(canvas, item) {
+        if (canvas.dataset.loaded === '1' || canvas.dataset.loading === '1') return;
+        canvas.dataset.loading = '1';
+        function onFail() {
+            canvas.dataset.loading = '0';
+            drawPlaceholder(canvas, isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo'), isES ? 'No disponible' : 'Unavailable');
+        }
+        function renderFromBlob(blob) {
+            if (window.createImageBitmap) {
+                createImageBitmap(blob).then(function (bmp) {
+                    paintBitmapOnCanvas(canvas, bmp);
+                    if (bmp.close) bmp.close();
+                    canvas.dataset.loaded = '1';
+                    canvas.dataset.loading = '0';
+                }).catch(fallbackImgBlob);
+            } else {
+                fallbackImgBlob();
+            }
+            function fallbackImgBlob() {
+                var objUrl = URL.createObjectURL(blob);
+                var img = new Image();
+                img.onload = function () {
+                    paintBitmapOnCanvas(canvas, img);
+                    URL.revokeObjectURL(objUrl);
+                    canvas.dataset.loaded = '1';
+                    canvas.dataset.loading = '0';
+                };
+                img.onerror = function () {
+                    URL.revokeObjectURL(objUrl);
+                    onFail();
+                };
+                img.src = objUrl;
+            }
+        }
+        if (window.fetch) {
+            fetch(item.src, { credentials: 'same-origin' })
+                .then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.blob();
+                })
+                .then(renderFromBlob)
+                .catch(onFail);
+        } else {
+            var img = new Image();
+            img.onload = function () {
+                paintBitmapOnCanvas(canvas, img);
+                canvas.dataset.loaded = '1';
+                canvas.dataset.loading = '0';
+            };
+            img.onerror = onFail;
+            img.src = item.src;
+        }
+    }
+
+    function makeCard(canvas, caption, cat) {
         var card = document.createElement('div');
         card.className = 'student-photo-card';
+        if (cat) card.setAttribute('data-photo-cat', cat);
         var frame = document.createElement('div');
         frame.className = 'student-photo-frame';
         frame.appendChild(canvas);
@@ -1223,14 +1287,143 @@ document.addEventListener('DOMContentLoaded', function () {
         if (photosMounted) return;
         photosMounted = true;
         grid.innerHTML = '';
-        if (window.STUDENT_PHOTOS.length > 0) {
-            window.STUDENT_PHOTOS.forEach(function (item) {
+
+        var list = Array.isArray(window.STUDENT_PHOTOS) ? window.STUDENT_PHOTOS : [];
+        if (list.length > 0) {
+            var LIMIT = 8;
+            var activeCat = 'all';
+            var expanded = false;
+            var photoItems = [];
+
+            var catDefs = isES
+                ? [
+                    { id: 'all', label: 'Todas' },
+                    { id: 'bd', label: 'Bases de Datos' },
+                    { id: 'tc', label: 'Teoría de la Comp.' },
+                    { id: 'mob', label: 'Apps Móviles' },
+                    { id: 'is', label: 'Ing. de Software' },
+                    { id: 'other', label: 'Otros' }
+                ]
+                : [
+                    { id: 'all', label: 'All' },
+                    { id: 'bd', label: 'Databases' },
+                    { id: 'tc', label: 'Theory of Comp.' },
+                    { id: 'mob', label: 'Mobile Apps' },
+                    { id: 'is', label: 'Software Eng.' },
+                    { id: 'other', label: 'Other' }
+                ];
+
+            var fbar = document.createElement('div');
+            fbar.className = 'student-photos-filters';
+            fbar.setAttribute('role', 'group');
+            fbar.setAttribute('aria-label', isES ? 'Filtrar fotos por materia' : 'Filter photos by course');
+
+            var moreWrap = document.createElement('div');
+            moreWrap.className = 'student-photos-more-wrap';
+            var moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'contrib-more-btn student-photos-more';
+            moreWrap.appendChild(moreBtn);
+
+            var copyNote = document.createElement('p');
+            copyNote.className = 'student-photos-copyright';
+            copyNote.innerHTML = isES
+                ? '<i class="fas fa-copyright"></i> Gabriel Hurtado Avilés · IPN ESCOM — Fotos con marca de agua incrustada y metadatos EXIF eliminados. Uso exclusivo de visualización.'
+                : '<i class="fas fa-copyright"></i> Gabriel Hurtado Avilés · IPN ESCOM — Photos carry a baked-in watermark with EXIF metadata stripped. View-only gallery.';
+
+            var photoQueue = new WeakMap();
+            var photoObs = ('IntersectionObserver' in window)
+                ? new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        var rec = photoQueue.get(entry.target);
+                        if (rec) {
+                            loadAndPaintPhoto(rec.canvas, rec.item);
+                            photoQueue.delete(entry.target);
+                        }
+                        photoObs.unobserve(entry.target);
+                    });
+                }, { rootMargin: '150px 0px' })
+                : null;
+
+            list.forEach(function (item) {
+                var capText = isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo');
                 var canvas = document.createElement('canvas');
                 canvas.className = 'student-photo-canvas';
-                canvas.setAttribute('aria-label', isES ? (item.captionES || 'Foto con estudiantes') : (item.captionEN || 'Student photo'));
-                drawPhotoOnCanvas(canvas, item);
-                grid.appendChild(makeCard(canvas, isES ? (item.captionES || '') : (item.captionEN || '')));
+                canvas.setAttribute('aria-label', capText);
+                drawPlaceholder(canvas, capText, isES ? 'Cargando...' : 'Loading...');
+                hardenCanvas(canvas);
+                var card = makeCard(canvas, capText, item.cat || 'other');
+                grid.appendChild(card);
+                photoItems.push({ card: card, canvas: canvas, item: item, cat: item.cat || 'other' });
             });
+
+            function scheduleVisibleLoads() {
+                photoItems.forEach(function (rec) {
+                    if (rec.card.hidden || rec.card.classList.contains('is-collapsed')) return;
+                    if (rec.canvas.dataset.loaded === '1' || rec.canvas.dataset.loading === '1') return;
+                    if (photoObs) {
+                        photoQueue.set(rec.card, rec);
+                        photoObs.observe(rec.card);
+                    } else {
+                        loadAndPaintPhoto(rec.canvas, rec.item);
+                    }
+                });
+            }
+
+            function applyView() {
+                var matching = photoItems.filter(function (rec) {
+                    return activeCat === 'all' || rec.cat === activeCat;
+                });
+                photoItems.forEach(function (rec) {
+                    var ok = (activeCat === 'all' || rec.cat === activeCat);
+                    rec.card.hidden = !ok;
+                    if (!ok) rec.card.classList.remove('is-collapsed');
+                });
+                matching.forEach(function (rec, idx) {
+                    rec.card.classList.toggle('is-collapsed', !expanded && idx >= LIMIT);
+                });
+                if (matching.length <= LIMIT) {
+                    moreBtn.hidden = true;
+                } else {
+                    moreBtn.hidden = false;
+                    moreBtn.innerHTML = expanded
+                        ? '<i class="fas fa-chevron-up"></i> ' + (isES ? 'Mostrar menos' : 'Show less')
+                        : '<i class="fas fa-chevron-down"></i> ' + (isES ? 'Ver todas (' + matching.length + ' fotos)' : 'Show all (' + matching.length + ' photos)');
+                }
+                scheduleVisibleLoads();
+            }
+
+            catDefs.forEach(function (cd) {
+                var count = cd.id === 'all' ? list.length : list.filter(function (x) { return (x.cat || 'other') === cd.id; }).length;
+                if (cd.id !== 'all' && !count) return;
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'damn-filter' + (cd.id === 'all' ? ' active' : '');
+                b.appendChild(document.createTextNode(cd.label + ' '));
+                var sp = document.createElement('span');
+                sp.className = 'n';
+                sp.textContent = count;
+                b.appendChild(sp);
+                b.addEventListener('click', function () {
+                    fbar.querySelectorAll('.damn-filter').forEach(function (x) { x.classList.remove('active'); });
+                    b.classList.add('active');
+                    activeCat = cd.id;
+                    expanded = (cd.id !== 'all');
+                    applyView();
+                });
+                fbar.appendChild(b);
+            });
+
+            moreBtn.addEventListener('click', function () {
+                expanded = !expanded;
+                applyView();
+            });
+
+            grid.parentNode.insertBefore(fbar, grid);
+            grid.parentNode.appendChild(moreWrap);
+            grid.parentNode.appendChild(copyNote);
+            applyView();
         } else {
             var placeholderCanvases = [];
             placeholders.forEach(function (ph) {
@@ -1238,6 +1431,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 canvas.className = 'student-photo-canvas';
                 canvas.setAttribute('aria-label', ph.title + ' — ' + ph.sub);
                 drawPlaceholder(canvas, ph.title, ph.sub);
+                hardenCanvas(canvas);
                 placeholderCanvases.push({ canvas: canvas, ph: ph });
                 grid.appendChild(makeCard(canvas, ph.title));
             });
@@ -1254,7 +1448,7 @@ document.addEventListener('DOMContentLoaded', function () {
         mountStudentPhotos();
     }
 
-    // Deterrents against right-click, drag, copy, save shortcuts inside this block
+    // Deterrents against right-click, drag, copy, save & print-screen shortcuts inside this block
     ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(function (evt) {
         block.addEventListener(evt, function (e) {
             e.preventDefault();
@@ -1269,7 +1463,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, true);
     block.addEventListener('keydown', function (e) {
         var k = (e.key || '').toLowerCase();
-        if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'c' || k === 'u' || k === 'p')) {
+        if (k === 'printscreen' || ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'c' || k === 'u' || k === 'p'))) {
             e.preventDefault();
             return false;
         }
