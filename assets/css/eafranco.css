@@ -2527,6 +2527,12 @@ body #extra .cv-item ul {
     margin-bottom: 2.5rem;
 }
 
+@media (min-width: 768px) {
+    .web-research-block .stores-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .web-paper-card {
     background: #ffffff;
     border: 1px solid var(--ea-line);
