@@ -1299,7 +1299,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? [
                     { id: 'all', label: 'Todas' },
                     { id: 'bd', label: 'Bases de Datos' },
-                    { id: 'tc', label: 'Teoría de la Comp.' },
+                    { id: 'tc', label: 'Teoría de la Computación' },
                     { id: 'mob', label: 'Apps Móviles' },
                     { id: 'is', label: 'Ing. de Software' },
                     { id: 'other', label: 'Otros' }
@@ -1307,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 : [
                     { id: 'all', label: 'All' },
                     { id: 'bd', label: 'Databases' },
-                    { id: 'tc', label: 'Theory of Comp.' },
+                    { id: 'tc', label: 'Theory of Computation' },
                     { id: 'mob', label: 'Mobile Apps' },
                     { id: 'is', label: 'Software Eng.' },
                     { id: 'other', label: 'Other' }

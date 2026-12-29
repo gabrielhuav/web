@@ -29,7 +29,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
 | `assets/css/eafranco.css` (`?v=21`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=20`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=21`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -103,7 +103,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 ## 5.6. Galería protegida de fotos con estudiantes (`#student-photos`)
 
 - **Ubicación:** sexta pestaña (`panel-photos`, *Fotos con alumnos 36* / *Student Photos 36*) dentro de `.contrib-tabs` en `#course` (páginas móviles) y `#teaching` (páginas Full-Stack), sin agregar `<section>` extra (se mantiene en `9`).
-- **Contenido:** **36 fotos reales** de grupos en IPN ESCOM (2025–2027), convertidas a WebP (`assets/images/students/`, máx. `760 px`, `1.45 MB` total vs `29.76 MB` originales) con metadatos EXIF/GPS eliminados y **marca de agua diagonal + barra de copyright `© Gabriel Hurtado Avilés · IPN ESCOM` incrustadas permanentemente en los píxeles**. Catálogo en `assets/js/student-photos-data.js` (`?v=1`).
+- **Contenido:** **36 fotos reales** de grupos en IPN ESCOM (2025–2027), convertidas a WebP (`assets/images/students/`, máx. `760 px`, `1.45 MB` total vs `29.76 MB` originales) con metadatos EXIF/GPS eliminados y **marca de agua diagonal + barra de copyright `© Gabriel Hurtado Avilés · IPN ESCOM` incrustadas permanentemente en los píxeles**. Catálogo en `assets/js/student-photos-data.js` (`?v=2`).
 - **Protección y rendimiento:** renderizado *lazy* exclusivo en `<canvas>` vía `fetch()` → `blob()` → `createImageBitmap()` (cero `<img>` en el DOM, **0 descargas** hasta abrir la pestaña), `toDataURL()` / `toBlob()` neutralizados, capa `.photo-shield`, bloqueo de `contextmenu` / `dragstart` / `selectstart` / `copy` / `cut` / clic derecho / `Ctrl+S/C/U/P` / `PrintScreen`, exclusión del Lightbox y oculta al imprimir (`@media print`). Incluye filtros por materia y paginación inicial de `8` fotos (`Ver todas (36 fotos)`).
   *(Nota honesta: en la web ningún bloqueo del navegador puede impedir capturas de pantalla del SO o DevTools, pero la marca de agua incrustada en el archivo WebP permanece siempre visible.)*
 

@@ -164,17 +164,17 @@ window.STUDENT_PHOTOS = [
   },
   {
     "src": "assets/images/students/4cv3-26-1-1.webp",
-    "cat": "other",
+    "cat": "tc",
     "sem": "26-1",
-    "captionES": "ESCOM · 4CV3 (26-1) · #1",
-    "captionEN": "ESCOM · 4CV3 (26-1) · #1"
+    "captionES": "Teoría de la Computación · 4CV3 (26-1) · #1",
+    "captionEN": "Theory of Computation · 4CV3 (26-1) · #1"
   },
   {
     "src": "assets/images/students/4cv3-26-1-2.webp",
-    "cat": "other",
+    "cat": "tc",
     "sem": "26-1",
-    "captionES": "ESCOM · 4CV3 (26-1) · #2",
-    "captionEN": "ESCOM · 4CV3 (26-1) · #2"
+    "captionES": "Teoría de la Computación · 4CV3 (26-1) · #2",
+    "captionEN": "Theory of Computation · 4CV3 (26-1) · #2"
   },
   {
     "src": "assets/images/students/bda-4av1-25-2.webp",
