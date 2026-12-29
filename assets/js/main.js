@@ -764,18 +764,47 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 2. Graceful fallback for dead external images inside student contribution grids
+    // 2. Graceful branded fallback for dead external images inside student contribution grids
     function guardImages(grid) {
         if (!grid) return;
         grid.querySelectorAll('img').forEach(function (img) {
             function replaceWithPlaceholder() {
                 var media = img.parentElement;
-                if (!media || media.querySelector('.damn-ph')) return;
-                img.remove();
-                var icon = document.createElement('i');
-                icon.className = 'fas fa-image damn-ph';
-                icon.setAttribute('aria-hidden', 'true');
-                media.appendChild(icon);
+                if (!media || media.querySelector('.damn-cover, .damn-ph')) return;
+                var card = media.closest('.damn-card');
+                var h4 = card ? card.querySelector('h4') : null;
+                var title = (h4 && h4.textContent.trim()) ? h4.textContent.trim() : (isES ? 'Proyecto de alumno' : 'Student project');
+                var techEl = card ? card.querySelector('.damn-tech span') : null;
+                var tech = (techEl && techEl.textContent.trim()) ? techEl.textContent.trim() : '';
+                var hay = (title + ' ' + tech).toLowerCase();
+                var isGame = /(godot|juego|game|arcade|ritmo|knight|chess|buscaminas|memorama|blackjack|tiro|tron|pixel|dojo)/.test(hay);
+
+                media.innerHTML = '';
+                var cover = document.createElement('div');
+                cover.className = 'damn-cover';
+                cover.setAttribute('aria-label', title);
+
+                var icoWrap = document.createElement('span');
+                icoWrap.className = 'damn-cover-ico';
+                icoWrap.setAttribute('aria-hidden', 'true');
+                var ico = document.createElement('i');
+                ico.className = isGame ? 'fas fa-gamepad' : 'fab fa-android';
+                icoWrap.appendChild(ico);
+
+                var tEl = document.createElement('span');
+                tEl.className = 'damn-cover-title';
+                tEl.textContent = title;
+
+                var pill = document.createElement('span');
+                pill.className = 'damn-cover-pill';
+                pill.textContent = tech
+                    ? (tech + (isES ? ' · Ver ficha' : ' · View details'))
+                    : (isES ? 'Ver ficha en GitHub' : 'View on GitHub');
+
+                cover.appendChild(icoWrap);
+                cover.appendChild(tEl);
+                cover.appendChild(pill);
+                media.appendChild(cover);
             }
             function checkBrokenYtThumb() {
                 if (img.naturalWidth === 0) {

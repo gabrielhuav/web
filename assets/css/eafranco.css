@@ -1563,6 +1563,78 @@ body #skills .cv-skill:hover {
     color: rgba(255, 255, 255, 0.35);
 }
 
+.damn-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(22, 163, 74, 0.34), transparent 56%),
+        radial-gradient(circle at 16% 86%, rgba(56, 189, 248, 0.16), transparent 54%),
+        linear-gradient(145deg, #0b1620 0%, #11222e 55%, #0e1d26 100%);
+    overflow: hidden;
+}
+
+.damn-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(134, 239, 172, 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.damn-cover > * {
+    position: relative;
+    z-index: 1;
+}
+
+.damn-cover-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(22, 163, 74, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #86efac;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.damn-cover-title {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.24;
+    color: #f8fafc;
+    max-width: 92%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+}
+
+.damn-cover-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #a7f3d0;
+    background: rgba(22, 163, 74, 0.16);
+    border: 1px solid rgba(134, 239, 172, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+}
+
 .damn-next {
     position: absolute;
     right: 8px;
