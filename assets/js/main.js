@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-// ===== Store cards: interactive screenshot thumbnails + lazy video/YouTube preview =====
+// ===== Store & web-research cards: interactive screenshot thumbnails + ambient blur + platform pill + lazy video/YouTube =====
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.store-card, .web-paper-card').forEach(function (card) {
         var stage = card.querySelector('.store-preview');
@@ -627,8 +627,41 @@ document.addEventListener('DOMContentLoaded', function () {
         var playLabel = stage.getAttribute('data-play-label') || 'Preview';
         var thumbs = card.querySelectorAll('.store-thumb');
 
+        function setAmbient(src) {
+            if (!src) return;
+            var absUrl = src;
+            try { absUrl = new URL(src, window.location.href).href; } catch (e) {}
+            stage.style.setProperty('--preview-bg', 'url("' + String(absUrl).replace(/"/g, '\\"') + '")');
+        }
+
+        function ensureOverlays() {
+            if (card.classList.contains('store-card') && !stage.querySelector('.store-platform-pill')) {
+                var isDual = Boolean(card.querySelector('.store-as'));
+                var pill = document.createElement('span');
+                pill.className = 'store-platform-pill' + (isDual ? ' dual' : '');
+                pill.innerHTML = isDual
+                    ? '<i class="fab fa-android"></i><i class="fab fa-apple"></i> iOS &amp; Android'
+                    : '<i class="fab fa-android"></i> Android';
+                stage.appendChild(pill);
+            }
+            if (!stage.classList.contains('store-preview-video') && !stage.querySelector('.preview-zoom-hint')) {
+                var zh = document.createElement('span');
+                zh.className = 'preview-zoom-hint';
+                zh.setAttribute('aria-hidden', 'true');
+                zh.innerHTML = '<i class="fas fa-expand"></i>';
+                stage.appendChild(zh);
+            }
+        }
+
+        var initialImg = stage.querySelector('.store-preview-img');
+        if (initialImg && initialImg.getAttribute('src')) {
+            setAmbient(initialImg.getAttribute('src'));
+        }
+        ensureOverlays();
+
         function renderImage(src, alt, withPlayOverlay) {
             stage.innerHTML = '';
+            setAmbient(src);
             var img = document.createElement('img');
             img.className = 'store-preview-img';
             img.loading = 'lazy';
@@ -644,6 +677,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 btn.addEventListener('click', mountVideo);
                 stage.appendChild(btn);
             }
+            ensureOverlays();
         }
 
         function mountVideo() {
@@ -1200,5 +1234,224 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (next) next.click();
             }
         });
+    });
+});
+
+// ===== Flagship Polish v2: Bento Hero Card, Impact Strip, Browser Frame, Lightbox & Theme Toggle =====
+document.addEventListener('DOMContentLoaded', function () {
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+    // 1. iOS Light / Dark Theme Toggle
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('ea-theme'); } catch (e) {}
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    var navHost = document.querySelector('.a-nav') || document.querySelector('.language-switch');
+    if (navHost && !document.querySelector('.ea-theme-toggle')) {
+        var tbtn = document.createElement('button');
+        tbtn.type = 'button';
+        tbtn.className = 'ea-theme-toggle';
+        function syncThemeIcon() {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            tbtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            tbtn.setAttribute('aria-label', isDark ? (isES ? 'Cambiar a modo claro' : 'Switch to light mode') : (isES ? 'Cambiar a modo oscuro' : 'Switch to dark mode'));
+            tbtn.title = tbtn.getAttribute('aria-label');
+        }
+        syncThemeIcon();
+        tbtn.addEventListener('click', function () {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var next = isDark ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('ea-theme', next); } catch (e) {}
+            syncThemeIcon();
+        });
+        navHost.appendChild(tbtn);
+    }
+
+    // 2. Bento Glass Profile Spotlight Card in Hero
+    var portraitHost = document.querySelector('.a-hero-art') || document.querySelector('.hero-image .image-container');
+    if (portraitHost && !portraitHost.querySelector('.ea-profile-card')) {
+        var pImg = portraitHost.querySelector('img');
+        if (pImg) {
+            var pc = document.createElement('div');
+            pc.className = 'ea-profile-card';
+            pImg.classList.add('ea-pc-avatar');
+            pc.appendChild(pImg);
+
+            var nm = document.createElement('p');
+            nm.className = 'ea-pc-name';
+            nm.textContent = 'Gabriel Hurtado Avilés';
+            pc.appendChild(nm);
+
+            var loc = document.createElement('p');
+            loc.className = 'ea-pc-loc';
+            loc.innerHTML = '<i class="fas fa-location-dot"></i> ' + (isES ? 'Ciudad de México, MX' : 'Mexico City, MX');
+            pc.appendChild(loc);
+
+            var chips = document.createElement('div');
+            chips.className = 'ea-pc-chips';
+            chips.innerHTML = '<span>UAM Azcapotzalco</span><span>IPN ESCOM</span>';
+            pc.appendChild(chips);
+
+            var ql = document.createElement('div');
+            ql.className = 'ea-pc-links';
+            ql.innerHTML =
+                '<a href="https://play.google.com/store/apps/developer?id=gabrielhuav" target="_blank" rel="noopener" aria-label="Google Play"><i class="fab fa-google-play"></i></a>' +
+                '<a href="https://apps.apple.com/developer/gabriel-hurtado-aviles/id6840441615" target="_blank" rel="noopener" aria-label="App Store"><i class="fab fa-app-store-ios"></i></a>' +
+                '<a href="https://github.com/gabrielhuav" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>' +
+                '<a href="https://orcid.org/0009-0002-5686-1822" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>';
+            pc.appendChild(ql);
+
+            portraitHost.appendChild(pc);
+        }
+    }
+
+    // 3. 4-Tile Floating Bento Quick-Impact Strip directly under hero
+    var heroEl = document.querySelector('header.a-hero') || document.getElementById('home');
+    if (heroEl && heroEl.parentNode && !document.querySelector('.ea-bento-strip')) {
+        var strip = document.createElement('div');
+        strip.className = 'ea-bento-strip';
+        var isAndroidPage = heroEl.classList.contains('a-hero');
+        var tiles = isES
+            ? [
+                { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Apps Android & iOS' },
+                { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Sistemas de investigación' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '8 + 8', lbl: 'Artículos y ponencias' },
+                { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Proyectos en 5 cursos' }
+            ]
+            : [
+                { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Android & iOS Apps' },
+                { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Research Systems' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '8 + 8', lbl: 'Papers & Talks' },
+                { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Projects · 5 Courses' }
+            ];
+        var bg = document.createElement('div');
+        bg.className = 'ea-bento-grid';
+        tiles.forEach(function (t) {
+            var a = document.createElement('a');
+            a.className = 'ea-bento-tile';
+            a.href = t.href;
+            a.innerHTML =
+                '<span class="ea-bento-ico"><i class="' + t.icon + '"></i></span>' +
+                '<span class="ea-bento-meta"><span class="ea-bento-num">' + t.num + '</span><span class="ea-bento-lbl">' + t.lbl + '</span></span>';
+            a.addEventListener('click', function (e) {
+                var dest = document.querySelector(t.href);
+                if (dest) {
+                    e.preventDefault();
+                    dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+            bg.appendChild(a);
+        });
+        strip.appendChild(bg);
+        heroEl.parentNode.insertBefore(strip, heroEl.nextSibling);
+    }
+
+    // 4. Browser-Chrome Frame around PLAYDEVELOPER.png
+    document.querySelectorAll('.developer-profile-preview').forEach(function (box) {
+        if (box.querySelector('.ea-browser-bar')) return;
+        box.classList.add('ea-browser-frame');
+        var bar = document.createElement('div');
+        bar.className = 'ea-browser-bar';
+        bar.innerHTML =
+            '<span class="ea-browser-dots"><span></span><span></span><span></span></span>' +
+            '<span class="ea-browser-url"><i class="fas fa-lock" style="margin-right:5px;opacity:.65;"></i>play.google.com/store/apps/developer?id=gabrielhuav</span>';
+        box.insertBefore(bar, box.firstChild);
+    });
+
+    // 5. Full-Screen Frosted-Glass Lightbox (explicitly excludes #student-photos & video stages)
+    var lb = document.createElement('div');
+    lb.className = 'ea-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', isES ? 'Visor de imágenes' : 'Image viewer');
+    lb.innerHTML =
+        '<button type="button" class="ea-lb-close" aria-label="' + (isES ? 'Cerrar' : 'Close') + '"><i class="fas fa-times"></i></button>' +
+        '<button type="button" class="ea-lb-prev" aria-label="' + (isES ? 'Anterior' : 'Previous') + '"><i class="fas fa-chevron-left"></i></button>' +
+        '<div class="ea-lb-stage"><img class="ea-lb-img" src="" alt=""></div>' +
+        '<button type="button" class="ea-lb-next" aria-label="' + (isES ? 'Siguiente' : 'Next') + '"><i class="fas fa-chevron-right"></i></button>' +
+        '<div class="ea-lb-caption"></div>' +
+        '<div class="ea-lb-counter"></div>';
+    document.body.appendChild(lb);
+
+    var lbImg = lb.querySelector('.ea-lb-img');
+    var lbCap = lb.querySelector('.ea-lb-caption');
+    var lbCnt = lb.querySelector('.ea-lb-counter');
+    var lbPrev = lb.querySelector('.ea-lb-prev');
+    var lbNext = lb.querySelector('.ea-lb-next');
+    var lbItems = [];
+    var lbIdx = 0;
+
+    function renderLb() {
+        var cur = lbItems[lbIdx];
+        if (!cur) return;
+        lbImg.src = cur.src;
+        lbImg.alt = cur.alt || '';
+        lbCap.textContent = cur.alt || '';
+        lbCnt.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length) : '';
+        lbPrev.hidden = lbItems.length <= 1;
+        lbNext.hidden = lbItems.length <= 1;
+    }
+
+    function openLb(items, startIdx) {
+        if (!items || !items.length) return;
+        lbItems = items;
+        lbIdx = Math.max(0, Math.min(startIdx || 0, items.length - 1));
+        renderLb();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    lb.querySelector('.ea-lb-close').addEventListener('click', closeLb);
+    lbPrev.addEventListener('click', function () {
+        lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length;
+        renderLb();
+    });
+    lbNext.addEventListener('click', function () {
+        lbIdx = (lbIdx + 1) % lbItems.length;
+        renderLb();
+    });
+    lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft' && lbItems.length > 1) { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLb(); }
+        else if (e.key === 'ArrowRight' && lbItems.length > 1) { lbIdx = (lbIdx + 1) % lbItems.length; renderLb(); }
+    });
+
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('#student-photos')) return;
+        if (e.target.closest('.store-play-btn, .store-iframe, .store-video, .sc-img-arrow, .sc-dots')) return;
+
+        // 1) Store & Web Research previews
+        var preview = e.target.closest('.store-preview');
+        if (preview && !preview.querySelector('iframe, video, .store-play-btn')) {
+            var card = preview.closest('.store-card, .web-paper-card');
+            if (!card) return;
+            var curImg = preview.querySelector('.store-preview-img');
+            var curSrc = curImg ? curImg.getAttribute('src') : '';
+            var items = [];
+            card.querySelectorAll('.store-thumb[data-full]').forEach(function (t) {
+                items.push({ src: t.getAttribute('data-full'), alt: t.getAttribute('data-alt') || '' });
+            });
+            if (!items.length && curSrc) items.push({ src: curSrc, alt: curImg.alt || '' });
+            var idx = items.findIndex(function (x) { return x.src === curSrc; });
+            openLb(items, idx >= 0 ? idx : 0);
+            return;
+        }
+
+        // 2) Student grid & showcase images
+        var mediaImg = e.target.closest('.damn-media img, .showcase-media img');
+        if (mediaImg && mediaImg.getAttribute('src')) {
+            openLb([{ src: mediaImg.getAttribute('src'), alt: mediaImg.alt || '' }], 0);
+        }
     });
 });
