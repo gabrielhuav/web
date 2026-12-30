@@ -1834,13 +1834,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var tiles = isES
             ? [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Apps Android & iOS' },
-                { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Sistemas de investigación' },
+                { href: '#web-research', icon: 'fas fa-flask', num: '6', lbl: 'Sistemas web e investigación' },
                 { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publicaciones y ponencias' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Proyectos en 5 cursos' }
             ]
             : [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Android & iOS Apps' },
-                { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Research Systems' },
+                { href: '#web-research', icon: 'fas fa-flask', num: '6', lbl: 'Web & Research Systems' },
                 { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publications & Talks' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Projects · 5 Courses' }
             ];
@@ -1966,10 +1966,173 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
+        // 3) Paper & thesis figure galleries
+        var pubGalStage = e.target.closest('.pub-gal-stage');
+        if (pubGalStage && !e.target.closest('.pub-gal-arrow')) {
+            var galHost = pubGalStage.closest('[data-pub-gallery], [data-edu-gallery]');
+            var gKey = galHost ? (galHost.getAttribute('data-pub-gallery') || galHost.getAttribute('data-edu-gallery')) : '';
+            var gList = (window.PUB_FIGURES && gKey) ? window.PUB_FIGURES[gKey] : null;
+            if (gList && gList.length) {
+                var curIdx = parseInt(pubGalStage.getAttribute('data-cur-idx') || '0', 10) || 0;
+                var lbList = gList.map(function (f) { return { src: f.src, alt: isES ? f.es : f.en }; });
+                openLb(lbList, curIdx);
+                return;
+            }
+        }
+
         // 2) Student grid & showcase images
         var mediaImg = e.target.closest('.damn-media img, .showcase-media img');
         if (mediaImg && mediaImg.getAttribute('src')) {
             openLb([{ src: mediaImg.getAttribute('src'), alt: mediaImg.alt || '' }], 0);
+        }
+    });
+});
+
+// ===== Lazy interactive figure galleries for Publications & UAM Theses =====
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.PUB_FIGURES) return;
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+    var targets = document.querySelectorAll('[data-pub-gallery], [data-edu-gallery]');
+    if (!targets.length) return;
+
+    function mountGallery(host, key, isEdu) {
+        var figs = window.PUB_FIGURES[key];
+        if (!figs || !figs.length || host.querySelector('.pub-gallery')) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'pub-gallery' + (isEdu ? ' edu-gallery' : '');
+
+        var head = document.createElement('div');
+        head.className = 'pub-gal-head';
+        var label = document.createElement('span');
+        label.className = 'pub-gal-title';
+        label.innerHTML = '<i class="fas fa-images"></i> ' + (isEdu
+            ? (isES ? 'Figuras de la tesis (' + figs.length + ')' : 'Thesis figures (' + figs.length + ')')
+            : (isES ? 'Figuras del paper (' + figs.length + ')' : 'Paper figures (' + figs.length + ')'));
+        var counter = document.createElement('span');
+        counter.className = 'pub-gal-counter';
+        counter.textContent = '1 / ' + figs.length;
+        head.appendChild(label);
+        head.appendChild(counter);
+        wrap.appendChild(head);
+
+        var stage = document.createElement('div');
+        stage.className = 'pub-gal-stage';
+        stage.setAttribute('data-cur-idx', '0');
+
+        var img = document.createElement('img');
+        img.className = 'pub-gal-img';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = isES ? figs[0].es : figs[0].en;
+        stage.appendChild(img);
+
+        var zoomHint = document.createElement('span');
+        zoomHint.className = 'preview-zoom-hint';
+        zoomHint.setAttribute('aria-hidden', 'true');
+        zoomHint.innerHTML = '<i class="fas fa-expand"></i>';
+        stage.appendChild(zoomHint);
+
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'pub-gal-arrow pub-gal-prev';
+        prevBtn.setAttribute('aria-label', isES ? 'Figura anterior' : 'Previous figure');
+        prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'pub-gal-arrow pub-gal-next';
+        nextBtn.setAttribute('aria-label', isES ? 'Siguiente figura' : 'Next figure');
+        nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+
+        if (figs.length > 1) {
+            stage.appendChild(prevBtn);
+            stage.appendChild(nextBtn);
+        }
+        wrap.appendChild(stage);
+
+        var foot = document.createElement('div');
+        foot.className = 'pub-gal-foot';
+        var cap = document.createElement('span');
+        cap.className = 'pub-gal-cap';
+        cap.textContent = isES ? figs[0].es : figs[0].en;
+        foot.appendChild(cap);
+
+        var dots = document.createElement('div');
+        dots.className = 'pub-gal-dots';
+        var idx = 0;
+
+        function showSlide(nextIdx) {
+            idx = (nextIdx + figs.length) % figs.length;
+            var f = figs[idx];
+            img.src = f.src;
+            img.alt = isES ? f.es : f.en;
+            cap.textContent = isES ? f.es : f.en;
+            counter.textContent = (idx + 1) + ' / ' + figs.length;
+            stage.setAttribute('data-cur-idx', String(idx));
+            Array.prototype.forEach.call(dots.children, function (d, k) {
+                d.classList.toggle('active', k === idx);
+            });
+        }
+
+        if (figs.length > 1) {
+            figs.forEach(function (_, k) {
+                var dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'pub-gal-dot' + (k === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', (isES ? 'Figura ' : 'Figure ') + (k + 1));
+                dot.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    showSlide(k);
+                });
+                dots.appendChild(dot);
+            });
+            foot.appendChild(dots);
+            prevBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(idx - 1); });
+            nextBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(idx + 1); });
+        }
+        wrap.appendChild(foot);
+
+        // Insert before .pub-tags in publication cards, or directly inside .edu-gallery-slot
+        var pubTags = isEdu ? null : host.querySelector('.pub-tags');
+        if (pubTags && pubTags.parentNode) {
+            pubTags.parentNode.insertBefore(wrap, pubTags);
+        } else {
+            host.appendChild(wrap);
+        }
+
+        return function loadFirstSlide() {
+            if (!img.getAttribute('src')) {
+                img.src = figs[0].src;
+            }
+        };
+    }
+
+    var galQueue = new WeakMap();
+    var galObs = ('IntersectionObserver' in window)
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var loadFn = galQueue.get(entry.target);
+                if (loadFn) {
+                    loadFn();
+                    galQueue.delete(entry.target);
+                }
+                galObs.unobserve(entry.target);
+            });
+        }, { rootMargin: '250px 0px' })
+        : null;
+
+    targets.forEach(function (host) {
+        var isEdu = host.hasAttribute('data-edu-gallery');
+        var key = isEdu ? host.getAttribute('data-edu-gallery') : host.getAttribute('data-pub-gallery');
+        var loadFirst = mountGallery(host, key, isEdu);
+        if (!loadFirst) return;
+        if (galObs) {
+            galQueue.set(host, loadFirst);
+            galObs.observe(host);
+        } else {
+            loadFirst();
         }
     });
 });

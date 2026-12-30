@@ -4381,6 +4381,171 @@ html[data-theme="dark"] .ea-pt-dot.active {
     }
 }
 
+/* ===== Galerías lazy de figuras en Publicaciones y Tesis ===== */
+.pub-gallery {
+    margin: 0.85rem 0 0.75rem;
+    border: 1px solid var(--ea-line);
+    border-radius: 12px;
+    background: var(--ea-surface-tint);
+    overflow: hidden;
+}
+
+.pub-gallery.edu-gallery {
+    margin-top: 0.8rem;
+    max-width: 520px;
+}
+
+.pub-gal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 11px;
+    background: var(--ea-bg-alt);
+    border-bottom: 1px solid var(--ea-line);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ea-ink-2);
+}
+
+.pub-gal-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pub-gal-title i {
+    color: var(--ea-accent);
+}
+
+.pub-gal-counter {
+    color: var(--ea-accent-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.pub-gal-stage {
+    position: relative;
+    height: 195px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.pub-gallery.edu-gallery .pub-gal-stage {
+    height: 210px;
+}
+
+.pub-gal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
+    transition: transform 0.28s var(--ea-ease);
+}
+
+.pub-gal-stage:hover .pub-gal-img {
+    transform: scale(1.025);
+}
+
+.pub-gal-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 26, 36, 0.14);
+    background: rgba(255, 255, 255, 0.90);
+    color: #0f1a24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 26, 36, 0.14);
+    transition: background 0.18s var(--ea-ease), color 0.18s var(--ea-ease), border-color 0.18s var(--ea-ease);
+    z-index: 2;
+}
+
+.pub-gal-prev { left: 8px; }
+.pub-gal-next { right: 8px; }
+
+.pub-gal-arrow:hover {
+    background: var(--ea-accent);
+    border-color: var(--ea-accent);
+    color: #ffffff;
+}
+
+.pub-gal-foot {
+    padding: 7px 11px 9px;
+    border-top: 1px solid var(--ea-line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pub-gal-cap {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ea-ink-2);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pub-gal-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.pub-gal-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(92, 103, 115, 0.34);
+    cursor: pointer;
+    transition: width 0.2s var(--ea-ease), background 0.2s var(--ea-ease);
+}
+
+.pub-gal-dot.active {
+    width: 18px;
+    background: var(--ea-accent);
+}
+
+html[data-theme="dark"] .pub-gallery {
+    background: #101a24 !important;
+    border-color: #243647 !important;
+}
+
+html[data-theme="dark"] .pub-gal-head,
+html[data-theme="dark"] .pub-gal-foot {
+    background: #15222e !important;
+    border-color: #243647 !important;
+}
+
+html[data-theme="dark"] .pub-gal-title,
+html[data-theme="dark"] .pub-gal-cap {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .pub-gal-counter {
+    color: var(--ea-accent-bright) !important;
+}
+
+/* Keep scientific plots/charts on a crisp light canvas even in Dark Mode */
+html[data-theme="dark"] .pub-gal-stage {
+    background: #f8fafc !important;
+}
+
 /* Offscreen rendering optimization (zero visual change) */
 #course,
 #web,
