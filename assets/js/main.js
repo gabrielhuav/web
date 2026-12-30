@@ -721,6 +721,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }, { rootMargin: '200px 0px' })
         : null;
 
+    var themeUpdaters = [];
+    var isDarkNow = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
+
     document.querySelectorAll('.store-card, .web-paper-card').forEach(function (card) {
         var stage = card.querySelector('.store-preview');
         if (!stage) return;
@@ -729,12 +732,16 @@ document.addEventListener('DOMContentLoaded', function () {
         var posterSrc = stage.getAttribute('data-poster') || '';
         var playLabel = stage.getAttribute('data-play-label') || 'Preview';
         var thumbs = card.querySelectorAll('.store-thumb');
+        var ambientLoaded = false;
+        var currentAmbientSrc = '';
 
         function setAmbient(src) {
             if (!src) return;
+            currentAmbientSrc = src;
             var absUrl = src;
             try { absUrl = new URL(src, window.location.href).href; } catch (e) {}
             stage.style.setProperty('--preview-bg', 'url("' + String(absUrl).replace(/"/g, '\\"') + '")');
+            ambientLoaded = true;
         }
 
         function ensureOverlays() {
@@ -758,24 +765,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var initialImg = stage.querySelector('.store-preview-img');
         if (initialImg && initialImg.getAttribute('src')) {
-            var initSrc = initialImg.getAttribute('src');
+            currentAmbientSrc = initialImg.getAttribute('src');
+            if (isDarkNow() && initialImg.hasAttribute('data-dark')) {
+                currentAmbientSrc = initialImg.getAttribute('data-dark');
+                initialImg.setAttribute('src', currentAmbientSrc);
+            }
             if (ambientObs) {
-                ambientQueue.set(stage, function () { setAmbient(initSrc); });
+                ambientQueue.set(stage, function () { setAmbient(currentAmbientSrc); });
                 ambientObs.observe(stage);
             } else {
-                setAmbient(initSrc);
+                setAmbient(currentAmbientSrc);
             }
         }
         ensureOverlays();
 
-        function renderImage(src, alt, withPlayOverlay) {
+        function renderImage(src, alt, withPlayOverlay, dLight, dDark) {
             stage.innerHTML = '';
             setAmbient(src);
             var img = document.createElement('img');
             img.className = 'store-preview-img';
             img.loading = 'lazy';
+            img.decoding = 'async';
             img.src = src;
             img.alt = alt || '';
+            if (dLight) img.setAttribute('data-light', dLight);
+            if (dDark) img.setAttribute('data-dark', dDark);
             stage.appendChild(img);
             if (withPlayOverlay && (videoSrc || ytId)) {
                 var btn = document.createElement('button');
@@ -833,11 +847,65 @@ document.addEventListener('DOMContentLoaded', function () {
                 } else {
                     var full = btn.getAttribute('data-full');
                     var alt = btn.getAttribute('data-alt') || '';
-                    if (full) renderImage(full, alt, false);
+                    if (full) renderImage(full, alt, false, btn.getAttribute('data-light'), btn.getAttribute('data-dark'));
                 }
             });
         });
+
+        // Register reactive Light/Dark screenshot updater if this card has paired media
+        var hasPaired = card.querySelector('[data-light][data-dark]');
+        if (hasPaired) {
+            themeUpdaters.push(function (dark) {
+                thumbs.forEach(function (btn) {
+                    var lUrl = btn.getAttribute('data-light');
+                    var dUrl = btn.getAttribute('data-dark');
+                    if (!lUrl || !dUrl) return;
+                    var nextUrl = dark ? dUrl : lUrl;
+                    btn.setAttribute('data-full', nextUrl);
+                    var ti = btn.querySelector('img');
+                    if (ti && ti.getAttribute('src') !== nextUrl) {
+                        ti.setAttribute('src', nextUrl);
+                    }
+                });
+                var activeThumb = card.querySelector('.store-thumb.active[data-light][data-dark]');
+                var previewImg = stage.querySelector('.store-preview-img');
+                if (previewImg) {
+                    var pLight = (activeThumb && activeThumb.getAttribute('data-light')) || previewImg.getAttribute('data-light');
+                    var pDark = (activeThumb && activeThumb.getAttribute('data-dark')) || previewImg.getAttribute('data-dark');
+                    if (pLight && pDark) {
+                        var nextPreview = dark ? pDark : pLight;
+                        previewImg.setAttribute('data-light', pLight);
+                        previewImg.setAttribute('data-dark', pDark);
+                        if (previewImg.getAttribute('src') !== nextPreview) {
+                            previewImg.setAttribute('src', nextPreview);
+                        }
+                        if (activeThumb) {
+                            var nextAlt = activeThumb.getAttribute('data-alt');
+                            if (nextAlt) previewImg.setAttribute('alt', nextAlt);
+                        }
+                        currentAmbientSrc = nextPreview;
+                        if (ambientLoaded) {
+                            setAmbient(nextPreview);
+                        } else if (ambientObs) {
+                            ambientQueue.set(stage, function () { setAmbient(currentAmbientSrc); });
+                        }
+                    }
+                }
+            });
+        }
     });
+
+    function syncThemeMedia() {
+        var dark = isDarkNow();
+        themeUpdaters.forEach(function (fn) { fn(dark); });
+    }
+    window.syncThemeMedia = syncThemeMedia;
+    syncThemeMedia();
+
+    if ('MutationObserver' in window) {
+        var themeMo = new MutationObserver(function () { syncThemeMedia(); });
+        themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
 });
 
 // ===== Interactive Student Contributions: tabs, pagination, broken-image fallback =====

@@ -4814,6 +4814,25 @@ html[data-theme="dark"] a.spec-item {
     color: #e2e8f0 !important;
 }
 
+.web-paper-card .store-preview-img {
+    transition: opacity 0.2s var(--ea-ease);
+}
+
+.web-theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background: rgba(var(--ea-accent-rgb), 0.2);
+    color: var(--ea-accent-pale);
+    border: 1px solid rgba(var(--ea-accent-light-rgb), 0.32);
+    vertical-align: middle;
+}
+
 /* Offscreen rendering optimization (zero visual change) */
 #course,
 #web,
