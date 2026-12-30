@@ -4,11 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Hurtado Avilés - Redirecting...</title>
+    <meta name="description" content="Portfolio of Gabriel Hurtado Avilés — M.Sc. in Computer Science, professor at UAM Azcapotzalco &amp; IPN ESCOM, Android &amp; iOS apps, and Full-Stack research.">
+    <meta name="theme-color" content="#006699">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/gabriel-profile.png?v=2">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="canonical" href="https://gabrielhuav.github.io/web/index.html">
+    <link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/index-es.html">
+    <link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/index.html">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Gabriel Hurtado Avilés · Portfolio">
+    <meta property="og:description" content="Mobile apps (Android &amp; iOS), research, Data Warehouses, and university teaching.">
+    <meta property="og:url" content="https://gabrielhuav.github.io/web/index.html">
+    <meta property="og:image" content="https://gabrielhuav.github.io/web/assets/images/gabriel-profile.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Gabriel Hurtado Avilés · Portfolio">
+    <meta name="twitter:image" content="https://gabrielhuav.github.io/web/assets/images/gabriel-profile.png">
     <meta http-equiv="refresh" content="3; url=android.html">
+    <script>(function(){try{var p=localStorage.getItem('ea-palette');if(p&&/^(android|ipn|uam)$/.test(p)){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --acc: #006699;
+            --acc-dark: #004e75;
+            --acc-light: #38bdf8;
+            --acc-rgb: 0, 102, 153;
+        }
+        :root[data-palette="ipn"] { --acc: #6c1d45; --acc-dark: #4f1432; --acc-light: #c96f98; --acc-rgb: 108, 29, 69; }
+        :root[data-palette="uam"] { --acc: #cd032e; --acc-dark: #9c0222; --acc-light: #fb7185; --acc-rgb: 205, 3, 46; }
+        :root[data-palette="android"] { --acc: #16a34a; --acc-dark: #0f7f3b; --acc-light: #4ade80; --acc-rgb: 22, 163, 74; }
         * {
             margin: 0;
             padding: 0;
@@ -34,7 +60,7 @@
             width: 460px;
             height: 460px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(22, 163, 74, 0.30), transparent 70%);
+            background: radial-gradient(circle, rgba(var(--acc-rgb), 0.34), transparent 70%);
             pointer-events: none;
         }
         .container {
@@ -62,7 +88,7 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: center top;
-            border: 4px solid #16a34a;
+            border: 4px solid var(--acc);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
             margin: 0 auto 1rem;
             display: block;
@@ -81,11 +107,11 @@
         }
         h1::after {
             content: ".";
-            color: #16a34a;
+            color: var(--acc-light);
         }
         .subtitle {
             font-size: 1rem;
-            color: #cfe8da;
+            color: #d6e6f2;
             margin-bottom: 1.75rem;
         }
         .redirect-info {
@@ -94,6 +120,17 @@
             border-radius: 14px;
             padding: 1.25rem;
             margin-bottom: 1.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .redirect-info:hover {
+            border-color: rgba(var(--acc-rgb), 0.7);
+            background: rgba(var(--acc-rgb), 0.12);
+        }
+        .redirect-hint {
+            margin-top: 0.65rem;
+            font-size: 0.75rem !important;
+            color: #9fb4c7 !important;
         }
         .redirect-info p {
             color: #aebccb;
@@ -107,7 +144,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1.45rem;
             font-weight: 800;
-            color: #4ade80;
+            color: var(--acc-light);
             font-variant-numeric: tabular-nums;
         }
         .buttons {
@@ -130,13 +167,13 @@
             border: 1.5px solid transparent;
         }
         .btn-primary {
-            background: #16a34a;
+            background: var(--acc);
             color: #ffffff;
         }
         .btn-primary:hover {
-            background: #0f7f3b;
+            background: var(--acc-dark);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
+            box-shadow: 0 10px 24px rgba(var(--acc-rgb), 0.36);
         }
         .btn-secondary {
             background: rgba(255, 255, 255, 0.06);
@@ -144,8 +181,8 @@
             border-color: rgba(255, 255, 255, 0.32);
         }
         .btn-secondary:hover {
-            background: rgba(22, 163, 74, 0.18);
-            border-color: #16a34a;
+            background: rgba(var(--acc-rgb), 0.2);
+            border-color: var(--acc-light);
             transform: translateY(-2px);
         }
         .icon {
@@ -161,7 +198,7 @@
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #16a34a, #4ade80);
+            background: linear-gradient(90deg, var(--acc), var(--acc-light));
             width: 0%;
             animation: progress 3s linear forwards;
         }
@@ -192,17 +229,18 @@
 </head>
 <body>
     <div class="container">
-        <img src="assets/images/gabriel-profile.png?v=2" alt="Gabriel Hurtado Avilés" class="avatar">
+        <picture><source srcset="assets/images/gabriel-profile.webp?v=1" type="image/webp"><img src="assets/images/gabriel-profile.png?v=2" alt="Gabriel Hurtado Avilés" class="avatar" width="108" height="108" decoding="async"></picture>
         <div class="logo">👨‍💻</div>
         <h1>Gabriel Hurtado Avilés</h1>
         <p class="subtitle">M.Sc. in Computer Science · UAM Azcapotzalco &amp; IPN ESCOM Professor · Android &amp; iOS</p>
         
-        <div class="redirect-info">
-            <p>Redirecting to <strong>Mobile Portfolio (Android &amp; iOS)</strong>...</p>
-            <p>in <span id="countdown" class="countdown">3</span> seconds</p>
+        <div class="redirect-info" id="redirectBox" role="button" tabindex="0" title="Click to pause auto-redirect">
+            <p id="redirectMsg">Redirecting to <strong>Mobile Portfolio (Android &amp; iOS)</strong>...</p>
+            <p id="countdownWrap">in <span id="countdown" class="countdown">3</span> seconds</p>
             <div class="progress-bar">
-                <div class="progress-fill"></div>
+                <div class="progress-fill" id="progressFill"></div>
             </div>
+            <p class="redirect-hint" id="redirectHint">Click here to pause auto-redirect</p>
         </div>
         
         <div class="buttons">
@@ -219,8 +257,22 @@
 
     <script>
         let countdown = 3;
+        let paused = false;
         const countdownEl = document.getElementById('countdown');
+        const box = document.getElementById('redirectBox');
+        const msg = document.getElementById('redirectMsg');
+        const wrap = document.getElementById('countdownWrap');
+        const hint = document.getElementById('redirectHint');
+        const fill = document.getElementById('progressFill');
+        const tcMap = { escom: '#006699', ipn: '#6c1d45', uam: '#cd032e', android: '#16a34a' };
+        try {
+            const p = localStorage.getItem('ea-palette') || 'escom';
+            const metaTc = document.querySelector('meta[name="theme-color"]');
+            if (metaTc && tcMap[p]) metaTc.setAttribute('content', tcMap[p]);
+        } catch (e) {}
+
         const interval = setInterval(() => {
+            if (paused) return;
             countdown--;
             if (countdownEl && countdown >= 0) {
                 countdownEl.textContent = countdown;
@@ -230,10 +282,28 @@
             }
         }, 1000);
 
-        // Auto-redirect after 3 seconds
-        setTimeout(() => {
-            window.location.href = 'android.html';
+        const timer = setTimeout(() => {
+            if (!paused) window.location.href = 'android.html';
         }, 3000);
+
+        function pauseRedirect() {
+            if (paused) return;
+            paused = true;
+            clearInterval(interval);
+            clearTimeout(timer);
+            const refresh = document.querySelector('meta[http-equiv="refresh"]');
+            if (refresh) refresh.remove();
+            if (msg) msg.innerHTML = 'Redirect <strong>paused</strong>';
+            if (wrap) wrap.textContent = 'Choose the portfolio you want to explore:';
+            if (hint) hint.textContent = '';
+            if (fill) fill.style.animationPlayState = 'paused';
+        }
+        if (box) {
+            box.addEventListener('click', pauseRedirect);
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pauseRedirect(); }
+            });
+        }
     </script>
 </body>
 </html>

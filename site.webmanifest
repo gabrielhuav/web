@@ -1,0 +1,21 @@
+{
+  "name": "Gabriel Hurtado Avilés · Portfolio",
+  "short_name": "Gabriel Hurtado",
+  "description": "M.Sc. in Computer Science, professor at UAM Azcapotzalco and IPN ESCOM, creator of Android & iOS apps and full-stack research systems.",
+  "start_url": "./android-es.html",
+  "display": "standalone",
+  "background_color": "#0f1a24",
+  "theme_color": "#006699",
+  "icons": [
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/images/gabriel-profile.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

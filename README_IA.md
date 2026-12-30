@@ -201,6 +201,14 @@ python -m http.server 8000
 - ✅ **#5 Versión imprimible ejecutiva (`@media print`):** oculta controles/carruseles/`#student-photos`, fuerza modo claro y desactiva `content-visibility: auto` para generar un CV limpio en PDF.
 - ✅ **#7 Limpieza de `assets/images/opt/`:** eliminados `14` archivos huérfanos (`975.7 KB`), conservando los `14` en uso.
 
+**Completadas (30 de diciembre de 2026 — mejoras extra en rama `multi-idioma`):**
+- ✅ **#4 SEO académico y vistas previas sociales:** etiquetas Open Graph / Twitter Card, `canonical` + `hreflang` (`es`/`en`/`x-default`), datos estructurados JSON-LD (`Person` + `ScholarlyArticle` + `Thesis`), `sitemap.xml` y `robots.txt`.
+- ✅ **Favicon SVG (`assets/images/favicon.svg`), `site.webmanifest` y `<meta name="theme-color">` dinámico** (sincronizado con `data-theme` y la paleta institucional activa).
+- ✅ **Anti-FOUC síncrono en `<head>`** para aplicar `ea-theme` y `ea-palette` antes del primer pintado.
+- ✅ **Exportación BibTeX en 1 clic (`.pub-bib-export-btn`):** descarga `gabriel-hurtado-publications.bib` con todas las entradas de `window.PUB_CITATIONS`.
+- ✅ **Paleta de comandos / buscador global Spotlight (`Ctrl+K` / `/`):** `.ea-cmd-modal` + botón compacto `.ea-cmd-btn`, índice *lazy* sobre secciones, apps, sistemas web, publicaciones, ponencias, habilidades y acciones rápidas, búsqueda sin acentos (NFD) y UI en 5 idiomas.
+- ✅ **Portadas de entrada alineadas a Azul ESCOM (`index.html` / `index-es.html`):** respetan `ea-palette`, usan `<picture>` WebP, favicon/OG y permiten pausar la redirección de 3 s al hacer clic.
+- ✅ **Accesibilidad WCAG:** enlace `.ea-skip-link` (Saltar al contenido, traducido en `i18n-extra.js`) y navegación con flechas `←`/`→` en `.pub-gallery`.
+
 **Pendientes:**
-1. **#4 SEO académico y vistas previas sociales:** incorporar etiquetas Open Graph / Twitter Card, datos estructurados JSON-LD (`Person` y `ScholarlyArticle`) y `sitemap.xml` para mejores vistas en LinkedIn, WhatsApp y buscadores.
-2. **#6 Extender capturas reactivas claro/oscuro (`data-light` / `data-dark`):** reutilizar `syncThemeMedia()` en `#stores` (cuando haya capturas en ambos temas) y en el Atlas AZCATL si se incorpora modo oscuro nativo.
+1. **#6 Extender capturas reactivas claro/oscuro (`data-light` / `data-dark`):** reutilizar `syncThemeMedia()` en `#stores` (cuando haya capturas en ambos temas) y en el Atlas AZCATL si se incorpora modo oscuro nativo.

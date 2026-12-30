@@ -1681,12 +1681,22 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
 
-    // 1. iOS Light / Dark Theme Toggle
+    // 1. iOS Light / Dark Theme Toggle + dynamic <meta name="theme-color">
+    var THEME_COLORS = { escom: '#006699', ipn: '#6c1d45', uam: '#cd032e', android: '#16a34a' };
+    function syncThemeColor() {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var pal = document.documentElement.getAttribute('data-palette') || 'escom';
+        meta.setAttribute('content', isDark ? '#0f1722' : (THEME_COLORS[pal] || THEME_COLORS.escom));
+    }
+
     var savedTheme = null;
     try { savedTheme = localStorage.getItem('ea-theme'); } catch (e) {}
     if (savedTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
     }
+    syncThemeColor();
     var navHost = document.querySelector('.a-nav') || document.querySelector('.language-switch');
     if (navHost && !document.querySelector('.ea-theme-toggle')) {
         var tbtn = document.createElement('button');
@@ -1705,6 +1715,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.documentElement.setAttribute('data-theme', next);
             try { localStorage.setItem('ea-theme', next); } catch (e) {}
             syncThemeIcon();
+            syncThemeColor();
         });
         navHost.appendChild(tbtn);
     }
@@ -1796,6 +1807,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.documentElement.setAttribute('data-palette', key);
         }
         try { localStorage.setItem('ea-palette', key); } catch (e) {}
+        syncThemeColor();
 
         var meta = PALETTES[key];
         var nextKey = PALETTE_ORDER[(PALETTE_ORDER.indexOf(key) + 1) % PALETTE_ORDER.length];
@@ -2081,6 +2093,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var wrap = document.createElement('div');
         wrap.className = 'pub-gallery' + (isEdu ? ' edu-gallery' : '');
+        if (figs.length > 1) {
+            wrap.setAttribute('tabindex', '0');
+            wrap.setAttribute('role', 'region');
+            wrap.setAttribute('aria-label', isEdu
+                ? (isES ? 'Galería de figuras de la tesis' : 'Thesis figures gallery')
+                : (isES ? 'Galería de figuras del paper' : 'Paper figures gallery'));
+        }
 
         var head = document.createElement('div');
         head.className = 'pub-gal-head';
@@ -2172,6 +2191,10 @@ document.addEventListener('DOMContentLoaded', function () {
             foot.appendChild(dots);
             prevBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(idx - 1); });
             nextBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(idx + 1); });
+            wrap.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(idx - 1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); showSlide(idx + 1); }
+            });
         }
         wrap.appendChild(foot);
 
@@ -2617,3 +2640,439 @@ var TRANSLATE_TARGETS = {
     'pub-8': { mode: 'pdf-direct', origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf', pagesHint: '23–35' },
     'pub-9': { mode: 'pdf-modal',  origLang: 'es', pdfUrl: 'https://zaloamati.azc.uam.mx/server/api/core/bitstreams/d683a2ca-841b-4cfb-bbc5-c224c8994100/content' }
 };
+
+// ===== Export All Publications as BibTeX (.bib) + Global Spotlight Search (Ctrl+K) =====
+document.addEventListener('DOMContentLoaded', function () {
+    var baseIsES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+    function getCurLang() {
+        var hl = (document.documentElement.lang || (baseIsES ? 'es' : 'en')).toLowerCase();
+        if (hl.indexOf('fr') === 0) return 'fr';
+        if (hl.indexOf('de') === 0) return 'de';
+        if (hl.indexOf('zh') === 0) return 'zh';
+        if (hl.indexOf('en') === 0) return 'en';
+        return 'es';
+    }
+
+    var BIB_I18N = {
+        es: { label: 'Exportar .bib', done: '.bib descargado', title: 'Descargar todas las citas en formato BibTeX (.bib)' },
+        en: { label: 'Export .bib', done: '.bib downloaded', title: 'Download all citations as BibTeX (.bib)' },
+        fr: { label: 'Exporter .bib', done: '.bib téléchargé', title: 'Télécharger toutes les citations en BibTeX (.bib)' },
+        de: { label: '.bib exportieren', done: '.bib geladen', title: 'Alle Zitate als BibTeX (.bib) herunterladen' },
+        zh: { label: '导出 .bib', done: '已下载 .bib', title: '下载全部 BibTeX (.bib) 引用' }
+    };
+
+    function downloadAllBibtex() {
+        if (!window.PUB_CITATIONS) return false;
+        var entries = Object.keys(window.PUB_CITATIONS)
+            .map(function (k) { return (window.PUB_CITATIONS[k] && window.PUB_CITATIONS[k].bibtex || '').trim(); })
+            .filter(Boolean);
+        if (!entries.length) return false;
+        var blob = new Blob([entries.join('\n\n') + '\n'], { type: 'application/x-bibtex;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'gabriel-hurtado-publications.bib';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        return true;
+    }
+
+    var pubFilters = document.querySelector('#pubs .pub-filters, #publications .pub-filters');
+    if (pubFilters && window.PUB_CITATIONS && !pubFilters.querySelector('.pub-bib-export-btn')) {
+        var bibBtn = document.createElement('button');
+        bibBtn.type = 'button';
+        bibBtn.className = 'pub-bib-export-btn';
+        function syncBibBtn(doneState) {
+            var t = BIB_I18N[getCurLang()] || BIB_I18N.es;
+            bibBtn.title = t.title;
+            bibBtn.setAttribute('aria-label', t.title);
+            bibBtn.innerHTML = doneState
+                ? '<i class="fas fa-check" aria-hidden="true"></i> ' + t.done
+                : '<i class="fas fa-file-arrow-down" aria-hidden="true"></i> ' + t.label;
+        }
+        syncBibBtn(false);
+        var bibTimer = null;
+        bibBtn.addEventListener('click', function () {
+            if (!downloadAllBibtex()) return;
+            bibBtn.classList.add('copied');
+            syncBibBtn(true);
+            if (bibTimer) clearTimeout(bibTimer);
+            bibTimer = setTimeout(function () {
+                bibBtn.classList.remove('copied');
+                syncBibBtn(false);
+            }, 2000);
+        });
+        pubFilters.appendChild(bibBtn);
+        if ('MutationObserver' in window) {
+            new MutationObserver(function () {
+                if (!bibBtn.classList.contains('copied')) syncBibBtn(false);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+    }
+
+    // --- Global Spotlight Command Palette (Ctrl+K / Cmd+K / '/') ---
+    var CMD_I18N = {
+        es: {
+            btnLabel: 'Buscar (Ctrl+K)',
+            placeholder: 'Buscar secciones, apps, papers, habilidades o acciones…',
+            close: 'Cerrar',
+            empty: 'Sin resultados para tu búsqueda.',
+            hint: '↑↓ navegar · Enter abrir · Esc cerrar',
+            cats: { section: 'Sección', app: 'App', web: 'Sistema web', pub: 'Publicación', talk: 'Ponencia', skill: 'Habilidad', action: 'Acción' },
+            actions: {
+                theme: 'Cambiar modo claro / oscuro',
+                palette: 'Cambiar paleta institucional (ESCOM / IPN / UAM / Android)',
+                print: 'Imprimir o guardar CV en PDF',
+                bib: 'Exportar todas las publicaciones (.bib)',
+                email: 'Copiar correo (gabrielhuav@gmail.com)'
+            }
+        },
+        en: {
+            btnLabel: 'Search (Ctrl+K)',
+            placeholder: 'Search sections, apps, papers, skills, or actions…',
+            close: 'Close',
+            empty: 'No matching results found.',
+            hint: '↑↓ navigate · Enter open · Esc close',
+            cats: { section: 'Section', app: 'App', web: 'Web system', pub: 'Publication', talk: 'Talk', skill: 'Skill', action: 'Action' },
+            actions: {
+                theme: 'Toggle light / dark mode',
+                palette: 'Cycle institutional palette (ESCOM / IPN / UAM / Android)',
+                print: 'Print or save CV as PDF',
+                bib: 'Export all publications (.bib)',
+                email: 'Copy email (gabrielhuav@gmail.com)'
+            }
+        },
+        fr: {
+            btnLabel: 'Rechercher (Ctrl+K)',
+            placeholder: 'Rechercher sections, apps, articles, compétences ou actions…',
+            close: 'Fermer',
+            empty: 'Aucun résultat trouvé.',
+            hint: '↑↓ naviguer · Entrée ouvrir · Échap fermer',
+            cats: { section: 'Section', app: 'App', web: 'Système web', pub: 'Publication', talk: 'Conférence', skill: 'Compétence', action: 'Action' },
+            actions: {
+                theme: 'Basculer mode clair / sombre',
+                palette: 'Changer la palette (ESCOM / IPN / UAM / Android)',
+                print: 'Imprimer ou enregistrer le CV en PDF',
+                bib: 'Exporter les publications (.bib)',
+                email: 'Copier l’e-mail (gabrielhuav@gmail.com)'
+            }
+        },
+        de: {
+            btnLabel: 'Suchen (Strg+K)',
+            placeholder: 'Abschnitte, Apps, Papers, Skills oder Aktionen suchen…',
+            close: 'Schließen',
+            empty: 'Keine Ergebnisse gefunden.',
+            hint: '↑↓ navigieren · Enter öffnen · Esc schließen',
+            cats: { section: 'Abschnitt', app: 'App', web: 'Websystem', pub: 'Publikation', talk: 'Vortrag', skill: 'Skill', action: 'Aktion' },
+            actions: {
+                theme: 'Hell- / Dunkelmodus umschalten',
+                palette: 'Farbpalette wechseln (ESCOM / IPN / UAM / Android)',
+                print: 'Lebenslauf als PDF drucken / speichern',
+                bib: 'Alle Publikationen exportieren (.bib)',
+                email: 'E-Mail kopieren (gabrielhuav@gmail.com)'
+            }
+        },
+        zh: {
+            btnLabel: '搜索 (Ctrl+K)',
+            placeholder: '搜索板块、应用、论文、技能或快捷操作…',
+            close: '关闭',
+            empty: '未找到匹配结果。',
+            hint: '↑↓ 切换 · Enter 打开 · Esc 关闭',
+            cats: { section: '板块', app: '应用', web: 'Web 系统', pub: '论文', talk: '报告', skill: '技能', action: '操作' },
+            actions: {
+                theme: '切换浅色 / 深色模式',
+                palette: '切换配色（ESCOM / IPN / UAM / Android）',
+                print: '打印或导出简历 PDF',
+                bib: '导出全部论文引用 (.bib)',
+                email: '复制邮箱 (gabrielhuav@gmail.com)'
+            }
+        }
+    };
+
+    function normSearch(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    var cmdNavHost = document.querySelector('.a-nav') || document.querySelector('.language-switch');
+    if (cmdNavHost && !document.querySelector('.ea-cmd-btn')) {
+        var cmdBtn = document.createElement('button');
+        cmdBtn.type = 'button';
+        cmdBtn.className = 'ea-cmd-btn';
+        cmdBtn.innerHTML = '<i class="fas fa-magnifying-glass" aria-hidden="true"></i>';
+        function syncCmdBtn() {
+            var lbl = (CMD_I18N[getCurLang()] || CMD_I18N.es).btnLabel;
+            cmdBtn.title = lbl;
+            cmdBtn.setAttribute('aria-label', lbl);
+        }
+        syncCmdBtn();
+        cmdBtn.addEventListener('click', function () { openCmdPalette(cmdBtn); });
+        var printRef = cmdNavHost.querySelector('.ea-print-btn');
+        var themeRef = cmdNavHost.querySelector('.ea-theme-toggle');
+        if (themeRef) cmdNavHost.insertBefore(cmdBtn, themeRef);
+        else if (printRef) cmdNavHost.insertBefore(cmdBtn, printRef);
+        else cmdNavHost.appendChild(cmdBtn);
+        if ('MutationObserver' in window) {
+            new MutationObserver(syncCmdBtn).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+    }
+
+    var cmdModal = null;
+    var cmdInput = null;
+    var cmdList = null;
+    var cmdIndexCache = null;
+    var cmdVisible = [];
+    var cmdActiveIdx = 0;
+    var cmdLastTrigger = null;
+
+    function buildCmdIndex() {
+        var items = [];
+        var seen = new Set();
+        function add(cat, title, sub, icon, run) {
+            var t = (title || '').replace(/\s+/g, ' ').trim();
+            if (!t) return;
+            var sig = cat + '|' + t;
+            if (seen.has(sig)) return;
+            seen.add(sig);
+            items.push({ cat: cat, title: t, sub: (sub || '').replace(/\s+/g, ' ').trim(), icon: icon, search: normSearch(t + ' ' + sub), run: run });
+        }
+
+        // Quick actions
+        add('action', '__ACT_THEME__', '', 'fas fa-circle-half-stroke', function () {
+            var b = document.querySelector('.ea-theme-toggle'); if (b) b.click();
+        });
+        add('action', '__ACT_PALETTE__', '', 'fas fa-palette', function () {
+            var b = document.querySelector('.ea-palette-btn, .ea-palette-trigger'); if (b) b.click();
+        });
+        add('action', '__ACT_PRINT__', '', 'fas fa-print', function () { window.print(); });
+        if (window.PUB_CITATIONS) {
+            add('action', '__ACT_BIB__', '', 'fas fa-file-arrow-down', downloadAllBibtex);
+        }
+        add('action', '__ACT_EMAIL__', '', 'fas fa-envelope', function () {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText('gabrielhuav@gmail.com').catch(function () {});
+            }
+            var cBtn = document.querySelector('.copy-email-btn');
+            if (cBtn) cBtn.click();
+        });
+
+        // Sections
+        document.querySelectorAll('section[id]').forEach(function (sec) {
+            var h = sec.querySelector('h2.a-section-title, h2.section-title, h2');
+            if (!h) return;
+            add('section', h.textContent, '#' + sec.id, 'fas fa-hashtag', function () {
+                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Store apps
+        document.querySelectorAll('.store-card').forEach(function (card) {
+            var h = card.querySelector('h4');
+            var p = card.querySelector('p');
+            if (!h) return;
+            add('app', h.textContent, p ? p.textContent.slice(0, 72) : '', 'fas fa-mobile-screen-button', function () {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Live Web research systems
+        document.querySelectorAll('.web-paper-card').forEach(function (card) {
+            var h = card.querySelector('h4');
+            var p = card.querySelector('p');
+            if (!h) return;
+            add('web', h.textContent, p ? p.textContent.slice(0, 72) : '', 'fas fa-globe', function () {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Publications
+        document.querySelectorAll('[data-pub-gallery]').forEach(function (card) {
+            var h = card.querySelector('h5, h4, h3, .pub-title');
+            if (!h) return;
+            add('pub', h.textContent, card.getAttribute('data-pub-gallery') || '', 'fas fa-book-open', function () {
+                var fAll = document.querySelector('.pub-filter');
+                if (fAll && card.hidden) fAll.click();
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Talks
+        document.querySelectorAll('.talk-item, .talks-list li').forEach(function (el) {
+            add('talk', el.textContent.slice(0, 96), '', 'fas fa-microphone', function () {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Skills
+        document.querySelectorAll('#skills a.skill-chip, #skills a.skill-tag').forEach(function (a) {
+            add('skill', a.textContent, a.getAttribute('href') || '', 'fas fa-code', function () {
+                window.open(a.href, '_blank', 'noopener');
+            });
+        });
+
+        return items;
+    }
+
+    function ensureCmdModal() {
+        if (cmdModal) return cmdModal;
+        var modal = document.createElement('div');
+        modal.className = 'ea-cmd-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.innerHTML =
+            '<div class="ea-cmd-backdrop" data-cmd-close="1"></div>' +
+            '<div class="ea-cmd-dialog" role="document">' +
+                '<div class="ea-cmd-search">' +
+                    '<i class="fas fa-magnifying-glass" aria-hidden="true"></i>' +
+                    '<input type="text" class="ea-cmd-input" id="ea-cmd-input" autocomplete="off" spellcheck="false">' +
+                    '<button type="button" class="ea-cmd-close" data-cmd-close="1" aria-label="Close">&times;</button>' +
+                '</div>' +
+                '<div class="ea-cmd-list" id="ea-cmd-list" role="listbox"></div>' +
+                '<div class="ea-cmd-foot"><span class="ea-cmd-hint" id="ea-cmd-hint"></span><span class="ea-cmd-kbd">Ctrl+K</span></div>' +
+            '</div>';
+
+        modal.addEventListener('click', function (e) {
+            if (e.target && e.target.getAttribute('data-cmd-close') === '1') closeCmdPalette();
+        });
+
+        cmdInput = modal.querySelector('#ea-cmd-input');
+        cmdList = modal.querySelector('#ea-cmd-list');
+
+        cmdInput.addEventListener('input', function () { renderCmdList(cmdInput.value); });
+        cmdInput.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (cmdVisible.length) { cmdActiveIdx = (cmdActiveIdx + 1) % cmdVisible.length; updateCmdActive(); }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (cmdVisible.length) { cmdActiveIdx = (cmdActiveIdx - 1 + cmdVisible.length) % cmdVisible.length; updateCmdActive(); }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (cmdVisible[cmdActiveIdx]) {
+                    var fn = cmdVisible[cmdActiveIdx].run;
+                    closeCmdPalette();
+                    fn();
+                }
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closeCmdPalette();
+            }
+        });
+
+        document.body.appendChild(modal);
+        cmdModal = modal;
+        return modal;
+    }
+
+    function resolveItemTitle(item, t) {
+        if (item.title === '__ACT_THEME__') return t.actions.theme;
+        if (item.title === '__ACT_PALETTE__') return t.actions.palette;
+        if (item.title === '__ACT_PRINT__') return t.actions.print;
+        if (item.title === '__ACT_BIB__') return t.actions.bib;
+        if (item.title === '__ACT_EMAIL__') return t.actions.email;
+        return item.title;
+    }
+
+    function updateCmdActive() {
+        if (!cmdList) return;
+        var rows = cmdList.querySelectorAll('.ea-cmd-item');
+        rows.forEach(function (r, idx) {
+            var active = idx === cmdActiveIdx;
+            r.classList.toggle('active', active);
+            r.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function renderCmdList(rawQuery) {
+        var t = CMD_I18N[getCurLang()] || CMD_I18N.es;
+        var q = normSearch(rawQuery);
+        if (!cmdIndexCache) cmdIndexCache = buildCmdIndex();
+
+        var matches = cmdIndexCache.filter(function (it) {
+            if (!q) return it.cat === 'action' || it.cat === 'section' || it.cat === 'app';
+            var resolved = normSearch(resolveItemTitle(it, t) + ' ' + it.sub + ' ' + (t.cats[it.cat] || ''));
+            return resolved.indexOf(q) !== -1;
+        });
+
+        cmdVisible = matches.slice(0, 14);
+        cmdActiveIdx = 0;
+        cmdList.innerHTML = '';
+
+        if (!cmdVisible.length) {
+            var empty = document.createElement('div');
+            empty.className = 'ea-cmd-empty';
+            empty.textContent = t.empty;
+            cmdList.appendChild(empty);
+            return;
+        }
+
+        cmdVisible.forEach(function (it, idx) {
+            var row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'ea-cmd-item' + (idx === 0 ? ' active' : '');
+            row.setAttribute('role', 'option');
+            row.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+            var label = resolveItemTitle(it, t);
+            row.innerHTML =
+                '<span class="ea-cmd-ico" aria-hidden="true"><i class="' + it.icon + '"></i></span>' +
+                '<span class="ea-cmd-txt"><span class="ea-cmd-main"></span>' + (it.sub ? '<span class="ea-cmd-sub"></span>' : '') + '</span>' +
+                '<span class="ea-cmd-cat">' + (t.cats[it.cat] || it.cat) + '</span>';
+            row.querySelector('.ea-cmd-main').textContent = label;
+            if (it.sub) row.querySelector('.ea-cmd-sub').textContent = it.sub;
+            row.addEventListener('mouseenter', function () { cmdActiveIdx = idx; updateCmdActive(); });
+            row.addEventListener('click', function () { closeCmdPalette(); it.run(); });
+            cmdList.appendChild(row);
+        });
+    }
+
+    function openCmdPalette(trigger) {
+        var modal = ensureCmdModal();
+        var t = CMD_I18N[getCurLang()] || CMD_I18N.es;
+        cmdLastTrigger = trigger || document.activeElement;
+        cmdInput.placeholder = t.placeholder;
+        modal.querySelector('.ea-cmd-close').setAttribute('aria-label', t.close);
+        modal.querySelector('#ea-cmd-hint').textContent = t.hint;
+        cmdInput.value = '';
+        renderCmdList('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('ea-cmd-lock');
+        setTimeout(function () { if (cmdInput) cmdInput.focus(); }, 20);
+    }
+
+    function closeCmdPalette() {
+        if (!cmdModal) return;
+        cmdModal.classList.remove('open');
+        cmdModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('ea-cmd-lock');
+        if (cmdLastTrigger && typeof cmdLastTrigger.focus === 'function') {
+            cmdLastTrigger.focus();
+        }
+        cmdLastTrigger = null;
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdModal && cmdModal.classList.contains('open')) closeCmdPalette();
+            else openCmdPalette(document.querySelector('.ea-cmd-btn'));
+            return;
+        }
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            var isEdit = document.activeElement && document.activeElement.isContentEditable;
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || isEdit) return;
+            if (cmdModal && cmdModal.classList.contains('open')) return;
+            e.preventDefault();
+            openCmdPalette(document.querySelector('.ea-cmd-btn'));
+            return;
+        }
+        if (e.key === 'Escape' && cmdModal && cmdModal.classList.contains('open')) {
+            closeCmdPalette();
+        }
+    });
+});

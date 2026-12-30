@@ -2779,32 +2779,48 @@ section {
     overflow-x: clip;
 }
 
-/* ===== Ajustes de navbar desktop ajustado (992px-1220px) y AOS móvil ===== */
-@media (min-width: 992px) and (max-width: 1220px) {
+/* ===== Ajustes de navbar desktop ajustado (992px-1420px) y AOS móvil ===== */
+@media (min-width: 992px) and (max-width: 1420px) {
     .navbar#mainNav .container {
-        max-width: 1180px;
+        max-width: 1260px;
         padding-left: 14px;
         padding-right: 14px;
     }
 
     .navbar#mainNav .navbar-brand {
         font-size: 0.96rem;
-        margin-right: 0.5rem;
+        margin-right: 0.45rem;
+        white-space: nowrap;
     }
 
     .navbar#mainNav .navbar-nav .nav-link {
-        font-size: 0.76rem;
-        padding: 0.36rem 0.40rem;
+        font-size: 0.77rem;
+        padding: 0.34rem 0.38rem;
+        white-space: nowrap;
     }
 
-    .language-switch {
+    .navbar#mainNav .language-switch {
         margin-left: 0.35rem;
         gap: 4px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
     }
 
-    .language-btn {
+    .navbar#mainNav .language-btn,
+    .navbar#mainNav .ea-lang-trigger {
         padding: 0.25rem 0.55rem;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
+        white-space: nowrap;
+    }
+
+    .navbar#mainNav .ea-palette-btn,
+    .navbar#mainNav .ea-cmd-btn,
+    .navbar#mainNav .ea-theme-toggle,
+    .navbar#mainNav .ea-print-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.78rem;
+        margin-left: 2px;
     }
 }
 
@@ -5557,6 +5573,371 @@ html[data-theme="dark"] .ea-tr-note {
     color: #94a3b8;
 }
 
+/* Skip to content link (WCAG) */
+.ea-skip-link {
+    position: fixed;
+    top: -120px;
+    left: 14px;
+    z-index: 2000;
+    padding: 0.6rem 1.05rem;
+    border-radius: 999px;
+    background: var(--ea-accent);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(var(--ea-accent-rgb), 0.35);
+    transition: top 0.16s ease;
+}
+
+.ea-skip-link:focus {
+    top: 12px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    color: #ffffff;
+}
+
+/* Focus outline for keyboard-navigable paper/thesis galleries */
+.pub-gallery:focus-visible {
+    outline: 2px solid var(--ea-accent);
+    outline-offset: 3px;
+}
+
+/* Compact navbar search button (.ea-cmd-btn) */
+.ea-cmd-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--ea-line);
+    background: #ffffff;
+    color: var(--ea-ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin-left: 5px;
+    flex-shrink: 0;
+    transition: all 0.18s var(--ea-ease);
+}
+
+.ea-cmd-btn:hover,
+.ea-cmd-btn:focus-visible {
+    border-color: var(--ea-accent);
+    color: var(--ea-accent-dark);
+    background: var(--ea-accent-soft);
+    outline: none;
+}
+
+html[data-theme="dark"] .ea-cmd-btn {
+    background: #15222e !important;
+    border-color: #283c4e !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ea-cmd-btn:hover {
+    border-color: var(--ea-accent-bright) !important;
+    color: var(--ea-accent-bright) !important;
+}
+
+/* 1-click Export all BibTeX button inside .pub-filters */
+.pub-bib-export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.82rem;
+    border-radius: 999px;
+    border: 1px dashed rgba(var(--ea-accent-rgb), 0.55);
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.18s var(--ea-ease);
+}
+
+@media (min-width: 768px) {
+    .pub-bib-export-btn {
+        margin-left: auto;
+    }
+}
+
+.pub-bib-export-btn:hover,
+.pub-bib-export-btn:focus-visible {
+    background: var(--ea-accent);
+    border-style: solid;
+    border-color: var(--ea-accent);
+    color: #ffffff;
+    outline: none;
+}
+
+.pub-bib-export-btn.copied {
+    background: #15803d !important;
+    border-style: solid !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .pub-bib-export-btn {
+    background: rgba(var(--ea-accent-rgb), 0.18) !important;
+    border-color: rgba(var(--ea-accent-light-rgb), 0.5) !important;
+    color: var(--ea-accent-bright) !important;
+}
+
+html[data-theme="dark"] .pub-bib-export-btn:hover {
+    background: var(--ea-accent) !important;
+    color: #ffffff !important;
+}
+
+/* Global Spotlight Command Palette (.ea-cmd-modal) */
+body.ea-cmd-lock {
+    overflow: hidden;
+}
+
+.ea-cmd-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1250;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 9vh 14px 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s var(--ea-ease), visibility 0.18s var(--ea-ease);
+}
+
+.ea-cmd-modal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ea-cmd-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.54);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ea-cmd-dialog {
+    position: relative;
+    width: calc(100% - 28px);
+    max-width: 560px;
+    max-height: 76vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(var(--ea-accent-rgb), 0.24);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.30);
+    transform: translateY(-8px) scale(0.98);
+    transition: transform 0.2s var(--ea-ease);
+}
+
+.ea-cmd-modal.open .ea-cmd-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.ea-cmd-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--ea-line);
+    color: var(--ea-accent);
+}
+
+.ea-cmd-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--ea-ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+}
+
+.ea-cmd-input::placeholder {
+    color: var(--ea-muted);
+}
+
+.ea-cmd-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--ea-line);
+    background: var(--ea-bg);
+    color: var(--ea-ink-2);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ea-cmd-close:hover {
+    border-color: var(--ea-accent);
+    color: var(--ea-accent-dark);
+}
+
+.ea-cmd-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.ea-cmd-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ea-ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.ea-cmd-item.active,
+.ea-cmd-item:hover {
+    background: var(--ea-accent-soft);
+}
+
+.ea-cmd-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--ea-surface-tint);
+    color: var(--ea-accent-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+
+.ea-cmd-item.active .ea-cmd-ico {
+    background: var(--ea-accent);
+    color: #ffffff;
+}
+
+.ea-cmd-txt {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ea-cmd-main {
+    font-size: 0.87rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ea-cmd-sub {
+    font-size: 0.74rem;
+    color: var(--ea-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ea-cmd-cat {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--ea-surface-tint);
+    color: var(--ea-muted);
+    flex-shrink: 0;
+}
+
+.ea-cmd-empty {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--ea-muted);
+}
+
+.ea-cmd-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    border-top: 1px solid var(--ea-line);
+    background: var(--ea-surface-tint);
+    font-size: 0.72rem;
+    color: var(--ea-muted);
+}
+
+.ea-cmd-kbd {
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--ea-line);
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 0.68rem;
+    color: var(--ea-ink-2);
+}
+
+html[data-theme="dark"] .ea-cmd-dialog {
+    background: rgba(17, 25, 36, 0.97);
+    border-color: rgba(var(--ea-accent-light-rgb), 0.32);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+}
+
+html[data-theme="dark"] .ea-cmd-search,
+html[data-theme="dark"] .ea-cmd-foot {
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+html[data-theme="dark"] .ea-cmd-foot {
+    background: #0f1722;
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .ea-cmd-input,
+html[data-theme="dark"] .ea-cmd-item {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .ea-cmd-item.active,
+html[data-theme="dark"] .ea-cmd-item:hover {
+    background: rgba(var(--ea-accent-rgb), 0.24);
+}
+
+html[data-theme="dark"] .ea-cmd-ico,
+html[data-theme="dark"] .ea-cmd-cat {
+    background: #182332;
+    color: var(--ea-accent-bright);
+}
+
+html[data-theme="dark"] .ea-cmd-close,
+html[data-theme="dark"] .ea-cmd-kbd {
+    background: #182332;
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+}
+
 .edu-cite-actions {
     display: flex;
     flex-wrap: wrap;
@@ -5615,12 +5996,16 @@ html[data-theme="dark"] .pub-cite-btn:hover {
     .ea-scroll-progress,
     .ea-bento-strip,
     .ea-theme-toggle,
+    .ea-cmd-btn,
     .ea-palette-btn,
     .ea-print-btn,
+    .ea-skip-link,
     .ea-lang-picker,
     .ea-palette-toast,
     .ea-lightbox,
     .ea-tr-modal,
+    .ea-cmd-modal,
+    .pub-bib-export-btn,
     .back-to-top,
     #backToTop,
     .a-hero-actions,

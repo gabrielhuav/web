@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gabrielhuav.github.io/web/android-es.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/android-es.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabrielhuav.github.io/web/android-es.html"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://gabrielhuav.github.io/web/android.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/android-es.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabrielhuav.github.io/web/android-es.html"/>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://gabrielhuav.github.io/web/index-es-fullstack.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/index-es-fullstack.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/index-fullstack.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabrielhuav.github.io/web/index-es-fullstack.html"/>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://gabrielhuav.github.io/web/index-fullstack.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/index-es-fullstack.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/index-fullstack.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabrielhuav.github.io/web/index-es-fullstack.html"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gabrielhuav.github.io/web/index-es.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/index-es.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/index.html"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gabrielhuav.github.io/web/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gabrielhuav.github.io/web/index-es.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabrielhuav.github.io/web/index.html"/>
+    <priority>0.7</priority>
+  </url>
+</urlset>
