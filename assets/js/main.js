@@ -2316,7 +2316,7 @@ document.addEventListener('DOMContentLoaded', function () {
             trLink.setAttribute('data-translate-mode', trCfg.mode);
             trLink.target = '_blank';
             trLink.rel = 'noopener';
-            if (trCfg.mode === 'pdf') {
+            if (trCfg.mode === 'pdf-modal') {
                 trLink.setAttribute('aria-haspopup', 'dialog');
                 trLink.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -2342,12 +2342,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function getTargetLang(uiLang, origLang) {
-        if (uiLang === 'fr' || uiLang === 'de') return { code: uiLang, label: uiLang.toUpperCase() };
-        if (uiLang === 'zh') return { code: 'zh-CN', label: 'ZH' };
+        if (uiLang === 'fr' || uiLang === 'de') return { key: uiLang, code: uiLang, label: uiLang.toUpperCase() };
+        if (uiLang === 'zh') return { key: 'zh', code: 'zh-CN', label: 'ZH' };
         if (uiLang === 'es') {
-            return origLang === 'en' ? { code: 'es', label: 'ES' } : { code: 'en', label: 'EN' };
+            return origLang === 'en'
+                ? { key: 'es', code: 'es', label: 'ES' }
+                : { key: 'en', code: 'en', label: 'EN' };
         }
-        return origLang === 'es' ? { code: 'en', label: 'EN' } : { code: 'es', label: 'ES' };
+        return origLang === 'es'
+            ? { key: 'en', code: 'en', label: 'EN' }
+            : { key: 'es', code: 'es', label: 'ES' };
     }
 
     function syncTranslateLink(el, cfg) {
@@ -2358,6 +2362,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (cfg.mode === 'html') {
             el.href = 'https://translate.google.com/translate?sl=' + cfg.origLang + '&tl=' + tlObj.code + '&u=' + encodeURIComponent(cfg.htmlUrl);
             el.title = i18n.htmlTooltip.replace('{lang}', tlObj.label);
+        } else if (cfg.mode === 'pdf-direct') {
+            var baseUrl = PDF2GO_URLS[tlObj.key] || PDF2GO_URLS.en;
+            el.href = baseUrl + '?remote_url=' + encodeURIComponent(cfg.pdfUrl);
+            var tip = i18n.pdfDirectTooltip.replace('{lang}', tlObj.label);
+            if (cfg.pagesHint) {
+                tip += ' (' + i18n.pagesLabel.replace('{pages}', cfg.pagesHint) + ')';
+            }
+            el.title = tip;
         } else {
             el.href = cfg.pdfUrl;
             el.title = i18n.pdfTooltip.replace('{lang}', tlObj.label);
@@ -2411,8 +2423,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         '<div class="ea-tr-step-body">' +
                             '<div class="ea-tr-step-label" id="ea-tr-step2-label"></div>' +
                             '<div class="ea-tr-btn-group">' +
-                                '<a id="ea-tr-ilovepdf-link" class="ea-tr-btn ea-tr-btn-accent" target="_blank" rel="noopener">' +
-                                    '<i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <span id="ea-tr-ilovepdf-text"></span>' +
+                                '<a id="ea-tr-pdf2go-link" class="ea-tr-btn ea-tr-btn-accent" target="_blank" rel="noopener">' +
+                                    '<i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <span id="ea-tr-pdf2go-text"></span>' +
                                 '</a>' +
                                 '<a id="ea-tr-gdocs-link" class="ea-tr-btn ea-tr-btn-secondary" target="_blank" rel="noopener">' +
                                     '<i class="fas fa-globe" aria-hidden="true"></i> <span id="ea-tr-gdocs-text"></span>' +
@@ -2451,7 +2463,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var uiLang = getUiLang();
         var i18n = TR_MODAL_I18N[uiLang] || TR_MODAL_I18N.es;
         var tlObj = getTargetLang(uiLang, cfg.origLang);
-        var iloveUrl = ILOVEPDF_URLS[uiLang] || ILOVEPDF_URLS.en;
+        var pdf2goUrl = PDF2GO_URLS[tlObj.key] || PDF2GO_URLS.en;
         var gDocsUrl = 'https://translate.google.com/?op=docs&sl=' + cfg.origLang + '&tl=' + tlObj.code;
 
         trLastTrigger = triggerEl || null;
@@ -2466,8 +2478,8 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.querySelector('#ea-tr-pdf-text').textContent = i18n.downloadBtn;
 
         modal.querySelector('#ea-tr-step2-label').textContent = i18n.step2;
-        modal.querySelector('#ea-tr-ilovepdf-link').href = iloveUrl;
-        modal.querySelector('#ea-tr-ilovepdf-text').textContent = i18n.ilovepdfBtn;
+        modal.querySelector('#ea-tr-pdf2go-link').href = pdf2goUrl;
+        modal.querySelector('#ea-tr-pdf2go-text').textContent = i18n.pdf2goBtn;
         modal.querySelector('#ea-tr-gdocs-link').href = gDocsUrl;
         modal.querySelector('#ea-tr-gdocs-text').textContent = i18n.gdocsBtn;
 
@@ -2508,12 +2520,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-var ILOVEPDF_URLS = {
-    es: 'https://www.ilovepdf.com/es/traducir-pdf',
-    en: 'https://www.ilovepdf.com/translate-pdf',
-    fr: 'https://www.ilovepdf.com/fr/traduire-pdf',
-    zh: 'https://www.ilovepdf.com/zh-cn/translate-pdf',
-    de: 'https://www.ilovepdf.com/translate-pdf'
+var PDF2GO_URLS = {
+    es: 'https://www.pdf2go.com/es/traducir-pdf',
+    en: 'https://www.pdf2go.com/translate-pdf',
+    fr: 'https://www.pdf2go.com/fr/traduire-pdf',
+    de: 'https://www.pdf2go.com/de/pdf-uebersetzen',
+    zh: 'https://www.pdf2go.com/zh/translate-pdf'
 };
 
 var TR_MODAL_I18N = {
@@ -2523,12 +2535,14 @@ var TR_MODAL_I18N = {
         step1: 'Paso 1: Descarga el PDF oficial sin modificar',
         downloadBtn: '1. Descargar PDF original',
         step2: 'Paso 2: Súbelo de forma privada en el traductor',
-        ilovepdfBtn: 'iLovePDF (Traductor de PDF con IA)',
+        pdf2goBtn: 'PDF2Go (Traductor de PDF con IA)',
         gdocsBtn: 'Google Translate Documentos',
         htmlBonus: 'Leer ficha oficial traducida a {lang} (Google Translate)',
-        note: 'Por restricciones técnicas (iLovePDF no admite parámetro ?url= y CORS impide subir archivos desde otro dominio), la traducción se realiza en 2 pasos. Esto respeta los derechos de autor de cada editorial al no alojar PDFs derivados.',
+        note: 'El repositorio institucional Zaloamati (UAM) limita descargas automáticas de terceros (HTTP 429), por lo que este PDF se traduce en 2 pasos. Así se respetan los derechos del repositorio sin alojar copias modificadas.',
         htmlTooltip: 'Abrir traducción automática de la página oficial en {lang} (Google Translate)',
-        pdfTooltip: 'Abrir asistente de 2 pasos para traducir el PDF original a {lang} (iLovePDF / Google Translate)'
+        pdfDirectTooltip: 'Abrir PDF original cargado automáticamente en PDF2Go IA hacia {lang}',
+        pagesLabel: 'págs. {pages}',
+        pdfTooltip: 'Abrir asistente de 2 pasos para traducir el PDF original a {lang} (PDF2Go / Google Translate)'
     },
     en: {
         modalTitle: 'Translate original PDF',
@@ -2536,12 +2550,14 @@ var TR_MODAL_I18N = {
         step1: 'Step 1: Download the unmodified official PDF',
         downloadBtn: '1. Download original PDF',
         step2: 'Step 2: Upload it privately to your translator',
-        ilovepdfBtn: 'iLovePDF (AI PDF Translator)',
+        pdf2goBtn: 'PDF2Go (AI PDF Translator)',
         gdocsBtn: 'Google Translate Documents',
         htmlBonus: 'Read official landing page translated to {lang} (Google Translate)',
-        note: 'Because iLovePDF does not support a remote ?url= parameter and browser CORS blocks cross-origin uploads, translation runs in 2 steps. This preserves publisher copyright without hosting derivative PDFs.',
+        note: 'The institutional repository Zaloamati (UAM) rate-limits automated third-party fetches (HTTP 429), so this PDF uses a 2-step flow. This respects repository copyright without hosting modified copies.',
         htmlTooltip: 'Open official page auto-translated to {lang} (Google Translate)',
-        pdfTooltip: 'Open 2-step helper to translate the original PDF into {lang} (iLovePDF / Google Translate)'
+        pdfDirectTooltip: 'Open original PDF preloaded in PDF2Go AI translator targeting {lang}',
+        pagesLabel: 'pp. {pages}',
+        pdfTooltip: 'Open 2-step helper to translate the original PDF into {lang} (PDF2Go / Google Translate)'
     },
     fr: {
         modalTitle: 'Traduire le PDF original',
@@ -2549,12 +2565,14 @@ var TR_MODAL_I18N = {
         step1: 'Étape 1 : Téléchargez le PDF officiel non modifié',
         downloadBtn: '1. Télécharger le PDF original',
         step2: 'Étape 2 : Importez-le dans votre traducteur',
-        ilovepdfBtn: 'iLovePDF (Traducteur PDF IA)',
+        pdf2goBtn: 'PDF2Go (Traducteur PDF IA)',
         gdocsBtn: 'Google Traduction Documents',
         htmlBonus: 'Lire la fiche officielle traduite en {lang} (Google Traduction)',
-        note: 'iLovePDF ne prend pas en charge de paramètre ?url= distant et CORS empêche l’envoi automatique inter-domaines. Ce flux en 2 étapes respecte les droits d’auteur sans héberger de PDF dérivé.',
+        note: 'Le dépôt institutionnel Zaloamati (UAM) limite les téléchargements automatiques tiers (HTTP 429) : ce PDF passe donc par un flux en 2 étapes qui respecte les droits sans héberger de copie modifiée.',
         htmlTooltip: 'Ouvrir la page officielle traduite automatiquement en {lang} (Google Traduction)',
-        pdfTooltip: 'Ouvrir l’assistant en 2 étapes pour traduire le PDF original en {lang} (iLovePDF / Google Traduction)'
+        pdfDirectTooltip: 'Ouvrir le PDF original préchargé dans PDF2Go IA vers {lang}',
+        pagesLabel: 'pp. {pages}',
+        pdfTooltip: 'Ouvrir l’assistant en 2 étapes pour traduire le PDF original en {lang} (PDF2Go / Google Traduction)'
     },
     de: {
         modalTitle: 'Original-PDF übersetzen',
@@ -2562,12 +2580,14 @@ var TR_MODAL_I18N = {
         step1: 'Schritt 1: Unverändertes Original-PDF herunterladen',
         downloadBtn: '1. Original-PDF herunterladen',
         step2: 'Schritt 2: Privat im Übersetzer hochladen',
-        ilovepdfBtn: 'iLovePDF (KI-PDF-Übersetzer)',
+        pdf2goBtn: 'PDF2Go (KI-PDF-Übersetzer)',
         gdocsBtn: 'Google Übersetzer Dokumente',
         htmlBonus: 'Offizielle Seite übersetzt in {lang} lesen (Google Übersetzer)',
-        note: 'Da iLovePDF keinen ?url=-Parameter unterstützt und Browser-CORS automatische Uploads blockiert, erfolgt die Übersetzung in 2 Schritten. So bleiben Verlagsrechte gewahrt.',
+        note: 'Das institutionelle Repositorium Zaloamati (UAM) begrenzt automatische Abrufe durch Drittanbieter (HTTP 429). Dieser 2-Schritte-Ablauf respektiert die Rechte ohne modifizierte Kopien.',
         htmlTooltip: 'Offizielle Seite automatisch in {lang} übersetzt öffnen (Google Übersetzer)',
-        pdfTooltip: '2-Schritte-Assistent öffnen, um das Original-PDF in {lang} zu übersetzen (iLovePDF / Google Übersetzer)'
+        pdfDirectTooltip: 'Original-PDF automatisch in PDF2Go KI auf {lang} geladen öffnen',
+        pagesLabel: 'S. {pages}',
+        pdfTooltip: '2-Schritte-Assistent öffnen, um das Original-PDF in {lang} zu übersetzen (PDF2Go / Google Übersetzer)'
     },
     zh: {
         modalTitle: '翻译原始 PDF',
@@ -2575,23 +2595,25 @@ var TR_MODAL_I18N = {
         step1: '第 1 步：下载未修改的官方原始 PDF',
         downloadBtn: '1. 下载原始 PDF',
         step2: '第 2 步：在翻译工具中手动上传文件',
-        ilovepdfBtn: 'iLovePDF（AI PDF 翻译）',
+        pdf2goBtn: 'PDF2Go（AI PDF 翻译）',
         gdocsBtn: 'Google 翻译（文档）',
         htmlBonus: '阅读翻译为 {lang} 的官方简介页（Google 翻译）',
-        note: '由于 iLovePDF 不支持 ?url= 远程参数且浏览器 CORS 策略阻止跨域自动上传，需分 2 步操作；本网站不托管修改后的衍生 PDF，以尊重出版方版权。',
+        note: '由于机构知识库 Zaloamati（UAM）限制第三方自动抓取（HTTP 429），此 PDF 采用 2 步翻译流程，以尊重版权且不托管修改后的副本。',
         htmlTooltip: '打开自动翻译为 {lang} 的官方页面（Google 翻译）',
-        pdfTooltip: '打开 2 步翻译助手将原始 PDF 翻译为 {lang}（iLovePDF / Google 翻译）'
+        pdfDirectTooltip: '在 PDF2Go AI 中自动加载原始 PDF 并预选 {lang}',
+        pagesLabel: '第 {pages} 页',
+        pdfTooltip: '打开 2 步翻译助手将原始 PDF 翻译为 {lang}（PDF2Go / Google 翻译）'
     }
 };
 
 var TRANSLATE_TARGETS = {
-    'pub-1': { mode: 'html', origLang: 'en', htmlUrl: 'https://www.mdpi.com/2227-9709/13/6/83', pdfUrl: 'https://www.mdpi.com/2227-9709/13/6/83' },
-    'pub-2': { mode: 'pdf',  origLang: 'es', htmlUrl: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/view/75', pdfUrl: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/download/75/110/2461' },
-    'pub-3': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/PublicMunicipalWorks_DWH/blob/main/paper/Paper_37_1.pdf' },
-    'pub-4': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/Data_Warehouse_static/blob/main/paper/dw_agua_icokg2026_FINAL.pdf' },
-    'pub-5': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/PublicMunicipalWorks_IJCOPI/blob/main/paper/ijcopi/envios/2026-11-27_v12/Paper37_IJCOPI_v12_revision_editorial_APA7.pdf' },
-    'pub-6': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/paper/ijcopi/38_IJCOPI_agua_revision_editorial_r9.pdf' },
-    'pub-7': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=100' },
-    'pub-8': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=23' },
-    'pub-9': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://zaloamati.azc.uam.mx/server/api/core/bitstreams/d683a2ca-841b-4cfb-bbc5-c224c8994100/content' }
+    'pub-1': { mode: 'html', origLang: 'en', htmlUrl: 'https://www.mdpi.com/2227-9709/13/6/83' },
+    'pub-2': { mode: 'pdf-direct', origLang: 'es', pdfUrl: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/download/75/110/2461' },
+    'pub-3': { mode: 'pdf-direct', origLang: 'en', pdfUrl: 'https://raw.githubusercontent.com/gabrielhuav/PublicMunicipalWorks_DWH/main/paper/Paper_37_1.pdf' },
+    'pub-4': { mode: 'pdf-direct', origLang: 'en', pdfUrl: 'https://raw.githubusercontent.com/gabrielhuav/Data_Warehouse_static/main/paper/dw_agua_icokg2026_FINAL.pdf' },
+    'pub-5': { mode: 'pdf-direct', origLang: 'en', pdfUrl: 'https://raw.githubusercontent.com/gabrielhuav/PublicMunicipalWorks_IJCOPI/main/paper/ijcopi/envios/2026-11-27_v12/Paper37_IJCOPI_v12_revision_editorial_APA7.pdf' },
+    'pub-6': { mode: 'pdf-direct', origLang: 'en', pdfUrl: 'https://raw.githubusercontent.com/gabrielhuav/Data_Warehouse_IJCOPI/main/paper/ijcopi/38_IJCOPI_agua_revision_editorial_r9.pdf' },
+    'pub-7': { mode: 'pdf-direct', origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf', pagesHint: '100–112' },
+    'pub-8': { mode: 'pdf-direct', origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf', pagesHint: '23–35' },
+    'pub-9': { mode: 'pdf-modal',  origLang: 'es', pdfUrl: 'https://zaloamati.azc.uam.mx/server/api/core/bitstreams/d683a2ca-841b-4cfb-bbc5-c224c8994100/content' }
 };
