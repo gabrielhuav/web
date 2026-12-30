@@ -27,7 +27,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=22`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=23`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
 | `assets/js/main.js` (`?v=23`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
@@ -121,6 +121,16 @@ Capturas reales en vivo (`assets/images/web/*.webp`, separadas de las figuras de
 - **Flagship Polish v2:** portada aurora-esmeralda con tarjeta de perfil **Bento Glass** (`.ea-profile-card`), franja flotante de **4 métricas Bento** (`.ea-bento-strip`), encuadre **Ambient Blur** estilo Apple en `.store-preview`, badges automáticos **`iOS & Android` / `Android`**, banda oscura para **`#web-research`**, **línea de tiempo vertical** en `.cv-list`, marco tipo navegador en `PLAYDEVELOPER.png`, **visor Lightbox fullscreen** (excluye `#student-photos`) y selector compacto de **modo claro / oscuro** (`.ea-theme-toggle`).
 - **Selector de paleta institucional (clic en el ícono de Android):** cicla todo el acento del sitio en orden **Azul ESCOM** (`#006699`, default) → **Guinda IPN** (`#6c1d45`) → **Rojo UAM AZC** (`#cd032e`) → **Verde Android** (`#16a34a`), guardado en `localStorage` (`ea-palette`), con toast interactivo de 4 puntos de color y compatible con modo claro y oscuro.
 - **Buscador en vivo** en los 5 paneles de cursos (sincronizado con filtros y paginación), **detección de miniaturas muertas 120×90 de YouTube**, **navegación por teclado** (`←`/`→`) en carruseles `.project-showcase` y botón **Copiar correo** junto al CTA de email.
+
+## 5.8. Habilidades enlazadas y Becas/Distinciones verificadas
+
+- **`#skills` en las 4 páginas:** cada habilidad (`43` chips en Android en 5 categorías; `42` tags + `14` iconos + `6` especialidades en Full-Stack) enlaza directamente a un repositorio público de GitHub (o tienda oficial). Borde **sólido** = repositorio propio de `gabrielhuav`; borde **punteado** (`.student-ref`) = proyecto de curso de alumnos (`SQLite / Room`, `React`, `Node.js / Express`, `Supabase`, `Laravel`).
+- **`Becas y distinciones` y `Certificaciones` en las 4 páginas** (en `#extra` en Android y `#education` en Full-Stack, manteniendo `9` `<section>`):
+  - Diploma al Mérito Universitario / segundo mejor promedio UAM Azcapotzalco (`Acta_Sesion_500.pdf#page=34`).
+  - Portales oficiales de Becas UAM (`exc/convocatoria/`, `ce/convocatoria/`, `ss/`, `ti/`).
+  - Beca nacional de posgrado Conacyt–Secihti (`secihti.mx/becas-nacionales/` + `ICR.pdf`).
+  - Concurso de Evaluación Curricular DCBI UAM Azcapotzalco (`Resultados_Convocatorias_15062026.pdf`, `EC.A.CBI.e.021.26`).
+  - Samsung Innovation Campus / Código IoT (Factor.mx, `codigoiot.com`, `ProyectoCapstone`) e Inglés C1 (`becas.uam.mx`).
 
 ## 6. Migración a otra PC y comandos de verificación
 

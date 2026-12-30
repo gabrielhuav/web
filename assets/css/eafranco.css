@@ -4546,6 +4546,274 @@ html[data-theme="dark"] .pub-gal-stage {
     background: #f8fafc !important;
 }
 
+/* ===== Hyperlinked Skills, Student Ref Legend & Scholarships/Honors Links ===== */
+.skills-legend {
+    font-size: 0.85rem;
+    color: var(--ea-muted);
+    margin: 4px 0 18px;
+    line-height: 1.55;
+}
+
+#skills .section-title,
+#skills .section-subtitle,
+#skills .skills-legend.text-center {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#skills .section-subtitle {
+    margin-bottom: 10px !important;
+}
+
+body #skills .cv-skills {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+}
+
+.skills-legend i {
+    color: var(--ea-accent-dark);
+    margin-right: 4px;
+}
+
+.legend-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    border: 1px solid rgba(var(--ea-accent-rgb), 0.35);
+    margin: 0 2px;
+}
+
+.legend-pill.dashed {
+    border-style: dashed;
+}
+
+body #skills .cv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body #skills .cv-chips a.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    border: 1px solid rgba(var(--ea-accent-rgb), 0.24);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.25;
+    transition: transform 0.16s var(--ea-ease), background-color 0.16s var(--ea-ease), color 0.16s var(--ea-ease), border-color 0.16s var(--ea-ease);
+}
+
+body #skills .cv-chips a.skill-chip.student-ref,
+a.skill-tag.student-ref {
+    border-style: dashed;
+    border-color: rgba(var(--ea-accent-rgb), 0.45);
+}
+
+.skill-ext {
+    font-size: 0.66em;
+    opacity: 0.58;
+    transition: opacity 0.16s var(--ea-ease), transform 0.16s var(--ea-ease);
+}
+
+body #skills .cv-chips a.skill-chip:hover,
+body #skills .cv-chips a.skill-chip:focus-visible,
+a.skill-tag:hover,
+a.skill-tag:focus-visible {
+    background: var(--ea-accent) !important;
+    color: #ffffff !important;
+    border-color: var(--ea-accent) !important;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+body #skills .cv-chips a.skill-chip:hover .skill-ext,
+a.skill-tag:hover .skill-ext {
+    opacity: 0.95;
+    transform: translate(1px, -1px);
+}
+
+a.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: transform 0.16s var(--ea-ease), background-color 0.16s var(--ea-ease), color 0.16s var(--ea-ease), border-color 0.16s var(--ea-ease);
+}
+
+.tech-icons {
+    flex-wrap: wrap;
+}
+
+.tech-icons a.tech-icon-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: transform 0.18s var(--ea-ease), color 0.18s var(--ea-ease);
+}
+
+.tech-icons a.tech-icon-link:hover,
+.tech-icons a.tech-icon-link:focus-visible {
+    color: var(--ea-accent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+a.spec-item {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.awards-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.awards-list li {
+    line-height: 1.55;
+}
+
+.awards-list code {
+    font-size: 0.82em;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+.award-link {
+    color: var(--ea-accent-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+    transition: color 0.16s var(--ea-ease);
+}
+
+.award-link:hover {
+    color: var(--ea-accent);
+}
+
+.award-badge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 3px 10px;
+    margin: 4px 4px 0 0;
+    border-radius: 999px;
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+    border: 1px solid rgba(var(--ea-accent-rgb), 0.28);
+    text-decoration: none;
+    vertical-align: middle;
+    transition: background-color 0.16s var(--ea-ease), color 0.16s var(--ea-ease), border-color 0.16s var(--ea-ease), transform 0.16s var(--ea-ease);
+}
+
+.award-badge-link:hover,
+.award-badge-link:focus-visible {
+    background: var(--ea-accent);
+    color: #ffffff;
+    border-color: var(--ea-accent);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.awards-card-fs {
+    background: #ffffff;
+    border: 1px solid var(--ea-line);
+    border-left: 4px solid var(--ea-accent);
+    border-radius: var(--ea-radius);
+    padding: 22px 24px;
+    color: var(--ea-muted);
+    transition: box-shadow 0.22s var(--ea-ease), border-color 0.22s var(--ea-ease);
+}
+
+.awards-card-fs:hover {
+    box-shadow: var(--ea-shadow-hover);
+}
+
+.awards-card-fs strong {
+    color: var(--ea-ink);
+}
+
+.cert-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+html[data-theme="dark"] .skills-legend {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] body #extra .cv-item ul,
+html[data-theme="dark"] body #extra .cv-item li {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body #extra .cv-item strong {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .legend-pill,
+html[data-theme="dark"] body #skills .cv-chips a.skill-chip,
+html[data-theme="dark"] .award-badge-link,
+html[data-theme="dark"] .awards-list code {
+    background: rgba(var(--ea-accent-rgb), 0.18) !important;
+    color: var(--ea-accent-bright) !important;
+    border-color: rgba(var(--ea-accent-light-rgb), 0.35) !important;
+}
+
+html[data-theme="dark"] body #skills .cv-chips a.skill-chip:hover,
+html[data-theme="dark"] .award-badge-link:hover,
+html[data-theme="dark"] a.skill-tag:hover {
+    background: var(--ea-accent) !important;
+    color: #ffffff !important;
+    border-color: var(--ea-accent) !important;
+}
+
+html[data-theme="dark"] .award-link {
+    color: var(--ea-accent-bright) !important;
+}
+
+html[data-theme="dark"] .awards-card-fs {
+    background: #101a24 !important;
+    border-color: #243647 !important;
+    border-left-color: var(--ea-accent) !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .awards-card-fs strong {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] a.spec-item {
+    color: #e2e8f0 !important;
+}
+
 /* Offscreen rendering optimization (zero visual change) */
 #course,
 #web,
