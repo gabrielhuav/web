@@ -221,6 +221,7 @@
 
         // Contact / misc
         [['Copiar correo', 'Copy email'], { fr: 'Copier l’e-mail', de: 'E-Mail kopieren', zh: '复制邮箱' }],
+        [['Traducir', 'Translate'], { fr: 'Traduire', de: 'Übersetzen', zh: '翻译' }],
         [['Todos los derechos reservados.', 'All rights reserved.'], { fr: 'Tous droits réservés.', de: 'Alle Rechte vorbehalten.', zh: '保留所有权利。' }]
     ];
 
@@ -262,7 +263,7 @@
         '.stores-title', '.web-theme-pill', '.web-paper-card h4', '.web-paper-link',
         '.cv-skill h4', '.legend-pill', '.category-header h4', '.tech-icons-title', '.spec-title', '.spec-item span',
         '#extra .cv-item h4', '#scholarships-honors .certifications-title', '.certifications-title',
-        '.pub-filter', '.pub-doi', '.pub-cite-btn', '.talks-title',
+        '.pub-filter', '.pub-doi', '.pub-cite-btn', '.pub-translate-btn', '.talks-title',
         '.contrib-tab', '.copy-email-btn', 'footer p'
     ].join(',');
 

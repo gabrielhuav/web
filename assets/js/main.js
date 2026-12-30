@@ -1984,6 +1984,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!cur) return;
         lbImg.src = cur.src;
         lbImg.alt = cur.alt || '';
+        lbImg.classList.toggle('pub-gal-diagram', cur.kind === 'pub' && !cur.noInvert);
+        lbImg.classList.toggle('pub-gal-natural', cur.kind === 'pub' && Boolean(cur.noInvert));
         lbCap.textContent = cur.alt || '';
         lbCnt.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length) : '';
         lbPrev.hidden = lbItems.length <= 1;
@@ -2052,7 +2054,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var gList = (window.PUB_FIGURES && gKey) ? window.PUB_FIGURES[gKey] : null;
             if (gList && gList.length) {
                 var curIdx = parseInt(pubGalStage.getAttribute('data-cur-idx') || '0', 10) || 0;
-                var lbList = gList.map(function (f) { return { src: f.src, alt: isES ? f.es : f.en }; });
+                var lbList = gList.map(function (f) { return { src: f.src, alt: isES ? f.es : f.en, kind: 'pub', noInvert: Boolean(f.noInvert) }; });
                 openLb(lbList, curIdx);
                 return;
             }
@@ -2099,7 +2101,7 @@ document.addEventListener('DOMContentLoaded', function () {
         stage.setAttribute('data-cur-idx', '0');
 
         var img = document.createElement('img');
-        img.className = 'pub-gal-img';
+        img.className = 'pub-gal-img ' + (figs[0].noInvert ? 'pub-gal-natural' : 'pub-gal-diagram');
         img.loading = 'lazy';
         img.decoding = 'async';
         img.alt = isES ? figs[0].es : figs[0].en;
@@ -2145,6 +2147,8 @@ document.addEventListener('DOMContentLoaded', function () {
             var f = figs[idx];
             img.src = f.src;
             img.alt = isES ? f.es : f.en;
+            img.classList.toggle('pub-gal-natural', Boolean(f.noInvert));
+            img.classList.toggle('pub-gal-diagram', !f.noInvert);
             cap.textContent = isES ? f.es : f.en;
             counter.textContent = (idx + 1) + ' / ' + figs.length;
             stage.setAttribute('data-cur-idx', String(idx));
@@ -2302,5 +2306,63 @@ document.addEventListener('DOMContentLoaded', function () {
 
         actions.appendChild(makeCiteBtn('APA', 'fas fa-quote-right', cite.apa, isES ? 'APA copiado' : 'APA copied'));
         actions.appendChild(makeCiteBtn('BibTeX', 'fas fa-code', cite.bibtex, isES ? 'BibTeX copiado' : 'BibTeX copied'));
+
+        // Lawful reader-side translation link (no modified derivative PDFs hosted)
+        if (!isEdu && TRANSLATE_TARGETS[key] && !actions.querySelector('.pub-translate-btn')) {
+            var trCfg = TRANSLATE_TARGETS[key];
+            var trLink = document.createElement('a');
+            trLink.className = 'pub-translate-btn';
+            trLink.setAttribute('data-translate-key', key);
+            trLink.target = '_blank';
+            trLink.rel = 'noopener';
+            trLink.innerHTML = '<i class="fas fa-language" aria-hidden="true"></i> ' + (isES ? 'Traducir' : 'Translate');
+            actions.appendChild(trLink);
+            syncTranslateLink(trLink, trCfg);
+        }
     });
+
+    function syncTranslateLink(el, cfg) {
+        var hl = (document.documentElement.lang || 'es').toLowerCase();
+        var tl;
+        if (hl === 'fr' || hl === 'de') tl = hl;
+        else if (hl.indexOf('zh') === 0) tl = 'zh-CN';
+        else if (hl.indexOf('es') === 0) tl = (cfg.origLang === 'en') ? 'es' : 'en';
+        else tl = (cfg.origLang === 'es') ? 'en' : 'es';
+
+        if (cfg.mode === 'url') {
+            el.href = 'https://translate.google.com/translate?sl=' + cfg.origLang + '&tl=' + tl + '&u=' + encodeURIComponent(cfg.url);
+            el.title = isES
+                ? ('Abrir traducción automática de la página oficial en ' + tl.toUpperCase() + ' (Google Translate)')
+                : ('Open official page auto-translated to ' + tl.toUpperCase() + ' (Google Translate)');
+        } else {
+            el.href = 'https://translate.google.com/?op=docs&sl=' + cfg.origLang + '&tl=' + tl;
+            el.title = isES
+                ? ('Abrir Google Translate Documentos para traducir el PDF original a ' + tl.toUpperCase())
+                : ('Open Google Translate Documents to translate the original PDF into ' + tl.toUpperCase());
+        }
+    }
+
+    function syncAllTranslateLinks() {
+        document.querySelectorAll('.pub-translate-btn[data-translate-key]').forEach(function (el) {
+            var k = el.getAttribute('data-translate-key');
+            if (TRANSLATE_TARGETS[k]) syncTranslateLink(el, TRANSLATE_TARGETS[k]);
+        });
+    }
+
+    if ('MutationObserver' in window) {
+        var langMo = new MutationObserver(syncAllTranslateLinks);
+        langMo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
 });
+
+var TRANSLATE_TARGETS = {
+    'pub-1': { mode: 'url',  origLang: 'en', url: 'https://www.mdpi.com/2227-9709/13/6/83' },
+    'pub-2': { mode: 'url',  origLang: 'es', url: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/view/75' },
+    'pub-3': { mode: 'docs', origLang: 'en' },
+    'pub-4': { mode: 'docs', origLang: 'en' },
+    'pub-5': { mode: 'docs', origLang: 'en' },
+    'pub-6': { mode: 'docs', origLang: 'en' },
+    'pub-7': { mode: 'docs', origLang: 'es' },
+    'pub-8': { mode: 'docs', origLang: 'es' },
+    'pub-9': { mode: 'docs', origLang: 'es' }
+};

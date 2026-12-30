@@ -4541,9 +4541,26 @@ html[data-theme="dark"] .pub-gal-counter {
     color: var(--ea-accent-bright) !important;
 }
 
-/* Keep scientific plots/charts on a crisp light canvas even in Dark Mode */
+/* Programmatic Dark Mode for scientific paper & thesis figures (pure CSS/JS, 0 KB extra assets) */
+.pub-gal-img,
+.ea-lb-img {
+    transition: filter 0.25s var(--ea-ease);
+}
+
 html[data-theme="dark"] .pub-gal-stage {
-    background: #f8fafc !important;
+    background: #0f1722 !important;
+    border-bottom: 1px solid #1e2e3f !important;
+}
+
+html[data-theme="dark"] .pub-gal-img.pub-gal-diagram,
+html[data-theme="dark"] .ea-lb-img.pub-gal-diagram {
+    filter: invert(0.91) hue-rotate(180deg) contrast(1.06) brightness(0.97);
+    border-radius: 6px;
+}
+
+html[data-theme="dark"] .pub-gal-img.pub-gal-natural,
+html[data-theme="dark"] .ea-lb-img.pub-gal-natural {
+    filter: brightness(0.93) contrast(1.03);
 }
 
 /* ===== Hyperlinked Skills, Student Ref Legend & Scholarships/Honors Links ===== */
@@ -5143,6 +5160,43 @@ html[data-theme="dark"] .ea-lang-opt.active .ea-lang-opt-code {
     color: #ffffff !important;
 }
 
+.pub-translate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--ea-accent-rgb), 0.32);
+    background: var(--ea-bg);
+    color: var(--ea-accent-dark);
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s var(--ea-ease);
+}
+
+.pub-translate-btn:hover,
+.pub-translate-btn:focus-visible {
+    background: var(--ea-accent);
+    border-color: var(--ea-accent);
+    color: #ffffff;
+    outline: none;
+}
+
+html[data-theme="dark"] .pub-translate-btn {
+    background: #13202c !important;
+    border-color: rgba(var(--ea-accent-light-rgb), 0.42) !important;
+    color: var(--ea-accent-bright) !important;
+}
+
+html[data-theme="dark"] .pub-translate-btn:hover {
+    background: var(--ea-accent) !important;
+    color: #ffffff !important;
+}
+
 .edu-cite-actions {
     display: flex;
     flex-wrap: wrap;
@@ -5228,6 +5282,7 @@ html[data-theme="dark"] .pub-cite-btn:hover {
     .edu-gallery-slot,
     .pub-filters,
     .pub-cite-btn,
+    .pub-translate-btn,
     .pub-video-grid,
     .skills-legend,
     .skill-ext,
