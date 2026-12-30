@@ -26,9 +26,10 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=25`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css` (incl. `@media print` ejecutivo, `.a-lang`, `.ea-print-btn` y `.pub-cite-btn`). |
+| `assets/css/eafranco.css` (`?v=26`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css` (incl. `@media print` ejecutivo, `.ea-lang-picker`, `.ea-print-btn` y `.pub-cite-btn`). |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
 | `assets/js/main.js` (`?v=25`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`), sincronización reactiva de capturas claro/oscuro (`syncThemeMedia()` con `data-light`/`data-dark`), botones **APA / BibTeX** en 1 clic, botón imprimir CV y atajos `[data-open-tab]`. |
+| `assets/js/i18n-extra.js` (`?v=1`) | Selector desplegable de **5 idiomas**: **ES / EN / FR** principales + **Más idiomas → DE / ZH** (con persistencia en `?lang=` y `localStorage['ea-lang']`, sin tocar los HTML estáticos ni `PROJECT_DATA`). |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -142,7 +143,12 @@ Capturas reales en vivo (`assets/images/web/*.webp`, **30 archivos únicos**: **
 - Los dos `.docx` originales proporcionados por Gabriel están archivados de forma **inmutable** en `papers/icokg2024/v1-originales/`:
   - `cap02-fraude-digital-icokg2024-v1.docx` — **97.8%** similar al libro BUAP (`PDF pp. 23–35` / libro `pp. 14–26`); copia de revisión doble ciego (sin bloque de autores en p. 1).
   - `cap08-robot-scara-icokg2024-v1.docx` — **99.7%** similar al libro BUAP (`PDF pp. 100–112` / libro `pp. 91–103`); versión camera-ready completa con los 5 autores.
-- **Regla de trabajo para V2:** no modificar `v1-originales/`. Las versiones corregidas y traducidas por el autor (V2) se crearán en `papers/icokg2024/v2-es/` y `papers/icokg2024/v2-en/`. El checklist detallado de erratas detectadas está en `papers/icokg2024/README.md`.
+- **Regla de trabajo para V2 (fuente única → XeLaTeX):** no modificar `v1-originales/`. Se usará una sola fuente corregida (`v2-src/`) compilada con **XeLaTeX** (MiKTeX ya está instalado en esta PC) para generar PDFs con formato editorial uniforme en **ES**, **EN**, **FR** y futuro **ZH** (`xeCJK`).
+- **Matriz de licencias verificada (orientativa, no asesoría legal):**
+  - **MDPI (`Informatics`, 13(6), 83):** **`CC BY 4.0`** — traducir, corregir y redistribuir es legal con atribución completa, enlace al DOI y aviso de cambios (no sugerir aval de MDPI).
+  - **AZCATL (UAM):** **`CC BY-NC-ND 4.0`** — permite compartir el PDF original sin fines comerciales; **no** publicar traducciones/obras derivadas sin permiso de la revista (usar solo preprints propios con derechos retenidos o pedir autorización).
+  - **ICOKG 2024 (BUAP, ISBN `978-607-5914-56-5`):** **`DR © BUAP`** — verificar contrato/carta de cesión antes de redistribuir públicamente la V2 traducida; seguro como borrador o *Author's Corrected / Translated Version* con cita al libro si se cuenta con permiso o licencia de autor.
+  - **Springer (ACSAR, ICOKG 2026) / IJCOPI:** revisar acuerdo de transferencia/licencia antes de subir versiones derivadas; mientras tanto, usar únicamente preprints permitidos por el editor.
 
 ## 6. Migración a otra PC y comandos de verificación
 

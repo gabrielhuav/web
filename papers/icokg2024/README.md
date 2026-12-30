@@ -16,11 +16,16 @@ Este directorio conserva como **base inmutable (`v1-originales/`)** los dos manu
 
 ---
 
-## Estructura y convención de versiones
+## Estructura y convención de versiones (Fuente única → XeLaTeX)
 
 - `v1-originales/` — **INMUTABLE.** No sobrescribir ni editar estos archivos; sirven como línea base histórica.
-- `v2-es/` *(próxima)* — Edición V2 corregida y mejorada en español (con erratas resueltas y control de cambios).
-- `v2-en/` *(próxima)* — Traducción técnica al inglés de la edición V2 corregida.
+- `v2-src/` *(próxima)* — **Única fuente LaTeX/XeLaTeX corregida** (plantilla editorial estilo libro con metadatos parametrizados por idioma). Permite compilar PDFs idénticos en diseño con **MiKTeX `xelatex`** (ya instalado localmente):
+  - `v2-es/` — Edición V2 corregida en español.
+  - `v2-en/` — Traducción técnica al inglés.
+  - `v2-fr/` — Traducción técnica al francés.
+  - `v2-zh/` *(futuro)* — Traducción al chino simplificado usando `xeCJK`.
+- Cada PDF V2 debe indicar claramente en portada/pie: *"Author's Corrected / Translated Version (v2) — Original published in Tovar Vidal et al. (Eds.), BUAP, 2024, ISBN 978-607-5914-56-5"*.
+- **Nota de derechos (`DR © BUAP`):** el libro está registrado a favor de la BUAP; confirmar el contrato/permiso de publicación antes de redistribuir públicamente copias derivadas o traducidas.
 
 ---
 
