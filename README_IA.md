@@ -3,8 +3,7 @@
 Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus reglas estrictas, arquitectura, inventario de apps y cursos, y los pasos para migrar a otra PC o continuar trabajando con cualquier asistente de IA.
 
 > **Fecha de actualización:** 30 de diciembre de 2026  
-> **Rama de trabajo:** `fotos-estudiantes` (fusionada en `version2`)  
-> **Rama de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — incluye rediseño `eafranco`, selector de 4 paletas, modo claro/oscuro, 36 fotos protegidas con alumnos, 6 sistemas web con capturas claro/oscuro reactivas, 9 publicaciones + 2 tesis UAM con 67 figuras *lazy*, `#skills` enlazadas y enlaces verificados en *Becas y distinciones*).
+> **Rama activa y de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — incluye rediseño `eafranco`, selector de 4 paletas, modo claro/oscuro, 36 fotos protegidas con alumnos, 6 sistemas web con capturas claro/oscuro reactivas, 9 publicaciones + 2 tesis UAM con 67 figuras *lazy*, `#skills` enlazadas, *Becas y distinciones*, mejoras `#1/#2/#3/#5/#7` y base V1 de papers ICOKG 2024). Ramas auxiliares ya fusionadas y eliminadas: `rediseno-eafranco`, `optimizacion-rendimiento`, `fotos-estudiantes`.
 
 ---
 
@@ -37,6 +36,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `assets/js/student-photos-data.js` (`?v=2`) | Catálogo de **36 fotos reales WebP** en `assets/images/students/` (EXIF eliminado y marca de agua incrustada), renderizadas exclusivamente en `<canvas>` protegido. |
 | `assets/images/web/` | **30 capturas WebP reales** de `#web-research`: **13 pares nativos claro/oscuro** (`*-dark.webp`) para los 5 sistemas con doble tema + `4` capturas editoriales de AZCATL. |
 | `assets/images/opt/` | **`14` imágenes WebP optimizadas en uso** (tiendas + `agua-mapa1/2.webp` referenciadas por `courses-archive.js`). `14` archivos huérfanos (`975.7 KB`) eliminados. |
+| `papers/icokg2024/` | Base **V1 inmutable** (`.docx` originales) de los 2 capítulos publicados en ICOKG 2024 (`v1-originales/`) + `README.md` con verificación contra `libroICOKG2024.pdf` y checklist de erratas para V2 (ES corregido + traducción EN). |
 | `assets/images/gabriel-profile.png` + `.webp` | Foto de perfil actual (`768×768`, `object-position: center top`, servida con `<picture>`). |
 | `assets/images/PLAYDEVELOPER.png` + `.webp` | Vista previa del perfil de desarrollador en Google Play (servida con `<picture>` y `height: auto`). |
 
@@ -137,6 +137,13 @@ Capturas reales en vivo (`assets/images/web/*.webp`, **30 archivos únicos**: **
   - Concurso de Evaluación Curricular DCBI UAM Azcapotzalco (`Resultados_Convocatorias_15062026.pdf`, `EC.A.CBI.e.021.26`).
   - Samsung Innovation Campus / Código IoT (Factor.mx, `codigoiot.com`, `ProyectoCapstone`) e Inglés C1 (`becas.uam.mx`).
 
+## 5.9. Papers ICOKG 2024 — Base V1 original y plan V2
+
+- Los dos `.docx` originales proporcionados por Gabriel están archivados de forma **inmutable** en `papers/icokg2024/v1-originales/`:
+  - `cap02-fraude-digital-icokg2024-v1.docx` — **97.8%** similar al libro BUAP (`PDF pp. 23–35` / libro `pp. 14–26`); copia de revisión doble ciego (sin bloque de autores en p. 1).
+  - `cap08-robot-scara-icokg2024-v1.docx` — **99.7%** similar al libro BUAP (`PDF pp. 100–112` / libro `pp. 91–103`); versión camera-ready completa con los 5 autores.
+- **Regla de trabajo para V2:** no modificar `v1-originales/`. Las versiones corregidas y traducidas por el autor (V2) se crearán en `papers/icokg2024/v2-es/` y `papers/icokg2024/v2-en/`. El checklist detallado de erratas detectadas está en `papers/icokg2024/README.md`.
+
 ## 6. Migración a otra PC y comandos de verificación
 
 ```bash
@@ -168,7 +175,7 @@ python -m http.server 8000
 - **Miniatura externa rota en `damn-2027-1.js` (resuelto visualmente):** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` porque el video fue puesto en privado o eliminado; `guardImages()` en `main.js` la reemplaza automáticamente por una portada `.damn-cover` (igual que las URLs muertas en `damn261`).
 - **Desbordamiento horizontal (`~44 px`) y AOS móvil (resuelto):** corregido en `eafranco.css` (`0px` overflow en escritorio y `390×844`).
 - **Enlaces entre vistas e idioma corregidos:** `Sitio clásico` / `Classic site` enlazan directo a `index-es-fullstack.html` / `index-fullstack.html`, y el botón de idioma en las páginas Full-Stack enlaza directo a su contraparte (`index-fullstack.html` ↔ `index-es-fullstack.html`) sin pasar por la pantalla de redirección de `3 s`.
-- **Publicación:** `rediseno-eafranco` y `fotos-estudiantes` están integradas (fast-forward) en `version2` para GitHub Pages y `gabriel.html` fue eliminado.
+- **Publicación y limpieza de ramas:** `rediseno-eafranco`, `optimizacion-rendimiento` y `fotos-estudiantes` ya fueron fusionadas en `version2` y eliminadas (local y remoto). Ramas conservadas: `version2` (producción / GitHub Pages), `main` (rama default de GitHub), `version1` (archivo histórico previo) y `origin/improve-android-2027-1` (pendiente de confirmar si se elimina porque tiene commits no descendientes directos de `version2`).
 
 ---
 
