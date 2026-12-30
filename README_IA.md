@@ -2,9 +2,9 @@
 
 Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus reglas estrictas, arquitectura, inventario de apps y cursos, y los pasos para migrar a otra PC o continuar trabajando con cualquier asistente de IA.
 
-> **Fecha de actualización:** 29 de diciembre de 2026  
-> **Rama de trabajo:** `rediseno-eafranco` (unida a `version2`)  
-> **Rama de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — ya incluye todo el rediseño `eafranco` + selector de 4 paletas).
+> **Fecha de actualización:** 30 de diciembre de 2026  
+> **Rama de trabajo:** `fotos-estudiantes` (fusionada en `version2`)  
+> **Rama de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — incluye rediseño `eafranco`, selector de 4 paletas, modo claro/oscuro, 36 fotos protegidas con alumnos, 6 sistemas web con capturas claro/oscuro reactivas, 9 publicaciones + 2 tesis UAM con 67 figuras *lazy*, `#skills` enlazadas y enlaces verificados en *Becas y distinciones*).
 
 ---
 
@@ -33,15 +33,20 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
-| `assets/images/gabriel-profile.png` (`?v=2`) | Foto de perfil actual (`768×768`, `object-position: center top`). |
-| `assets/images/PLAYDEVELOPER.png` | Vista previa del perfil de desarrollador en Google Play. |
+| `assets/js/publications-figures.js` (`?v=1`) | Catálogo de **67 figuras reales WebP** (`70` referencias) en `assets/images/papers/` para las 9 publicaciones (`pub-1`..`pub-9`) y las 2 tesis UAM (`edu-msc`, `edu-bsc`), montadas 100% *lazy* vía `IntersectionObserver`. |
+| `assets/js/student-photos-data.js` (`?v=2`) | Catálogo de **36 fotos reales WebP** en `assets/images/students/` (EXIF eliminado y marca de agua incrustada), renderizadas exclusivamente en `<canvas>` protegido. |
+| `assets/images/web/` | **30 capturas WebP reales** de `#web-research`: **13 pares nativos claro/oscuro** (`*-dark.webp`) para los 5 sistemas con doble tema + `4` capturas editoriales de AZCATL. |
+| `assets/images/opt/` | `28` imágenes WebP optimizadas de tiendas y cursos (conservar `agua-mapa1/2.webp`, referenciadas por `courses-archive.js`). |
+| `assets/images/gabriel-profile.png` + `.webp` | Foto de perfil actual (`768×768`, `object-position: center top`, servida con `<picture>`). |
+| `assets/images/PLAYDEVELOPER.png` + `.webp` | Vista previa del perfil de desarrollador en Google Play (servida con `<picture>` y `height: auto`). |
 
 ---
 
 ## 3. Estilo visual (inspirado en eafranco.com + pulido iOS)
 
 - **Fondos alternados:** `#ffffff` y `#f3f7f5`, padding vertical ~`76 px`, contenedor máximo `1100 px`.
-- **Paleta:** acento verde `#16a34a`, texto/enlaces sobre blanco `#0f7f3b`, fondo suave `#e7f6ee`, texto principal `#16202b`, secundario `#5c6773`, bordes `#e4eae7`.
+- **Paleta institucional (4 temas, clic en el ícono de Android):** por defecto **Azul ESCOM (`#006699`)** → **Guinda IPN (`#6c1d45`)** → **Rojo UAM AZC (`#cd032e`)** → **Verde Android (`#16a34a`)**, persistida en `localStorage` (`ea-palette`).
+- **Modo claro / oscuro:** botón `.ea-theme-toggle` (`data-theme="dark"` guardado en `localStorage` `ea-theme`). En `#web-research`, `syncThemeMedia()` alterna automáticamente entre capturas claras y `*-dark.webp`.
 - **Portada oscura:** degradado `#0f1a24` → `#16202b`, resplandor verde, foto circular con borde verde de `4 px`.
 - **Tipografía:** `Poppins` 700–800 para títulos (punto verde `::after`) e `Inter` para cuerpo; cifras tabulares en contadores.
 - **Toques iOS:** navbar fija/sticky con efecto frosted-glass, iconos Android + Apple emparejados, pestañas segmentadas `.contrib-tabs`, esquinas de `14 px` y `prefers-reduced-motion` respetado.
@@ -150,8 +155,9 @@ python -m http.server 8000
 
 **Verificación rápida de caché e integridad:**
 - Si cambias `assets/css/eafranco.css` o `assets/js/*.js`, incrementa `?v=N` en los `<link>` / `<script>` de las 4 páginas principales para evitar caché del navegador.
-- Valida sintaxis JS con `node --check assets/js/main.js` y `node --check assets/js/courses-archive.js`.
-- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `4` `.web-paper-card`, `8` publicaciones, `8` ponencias, `4` experiencia, `3` educación y `157` proyectos entre las 5 pestañas (`32+31+26+37+31`).
+- Valida sintaxis JS con `node --check assets/js/main.js`, `node --check assets/js/courses-archive.js`, `node --check assets/js/publications-figures.js` y `node --check assets/js/student-photos-data.js`.
+- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `6` `.web-paper-card` (`30` WebP: `13` pares claro/oscuro + `4` AZCATL), `9` publicaciones (`+ 2` galerías de tesis UAM en `#education`, `67` figuras *lazy*), `8` ponencias, `4` experiencia, `3` educación, `157` proyectos entre las 5 pestañas (`32+31+26+37+31`) y `36` fotos protegidas en `<canvas>` (`0` `<img>` dentro de `#student-photos`).
+- Verifica en carga inicial (`scrollY = 0`, sin caché): **`0` peticiones** a `assets/images/papers/` y **`0` peticiones** a `assets/images/web/`.
 
 ---
 
@@ -162,5 +168,16 @@ python -m http.server 8000
 - **Miniatura externa rota en `damn-2027-1.js` (resuelto visualmente):** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` porque el video fue puesto en privado o eliminado; `guardImages()` en `main.js` la reemplaza automáticamente por una portada `.damn-cover` (igual que las URLs muertas en `damn261`).
 - **Desbordamiento horizontal (`~44 px`) y AOS móvil (resuelto):** corregido en `eafranco.css` (`0px` overflow en escritorio y `390×844`).
 - **Enlaces entre vistas e idioma corregidos:** `Sitio clásico` / `Classic site` enlazan directo a `index-es-fullstack.html` / `index-fullstack.html`, y el botón de idioma en las páginas Full-Stack enlaza directo a su contraparte (`index-fullstack.html` ↔ `index-es-fullstack.html`) sin pasar por la pantalla de redirección de `3 s`.
-- **Papers pendientes:** integrar **ICOKG 2024** cuando Gabriel los comparta y confirmar si enlazar `ProyectoCapstone.pdf` para la tesis de licenciatura.
-- **Publicación:** `rediseno-eafranco` ya fue unido (fast-forward) a `version2` para GitHub Pages y `gabriel.html` fue eliminado.
+- **Publicación:** `rediseno-eafranco` y `fotos-estudiantes` están integradas (fast-forward) en `version2` para GitHub Pages y `gabriel.html` fue eliminado.
+
+---
+
+## 8. Mejoras propuestas (Roadmap)
+
+1. **Ajustar espaciado del selector de idioma (`us` / `EN`) en el navbar móvil/Android a `1280px`:** evitar que las letras `us` queden parcialmente pegadas a `← Sitio clásico` (retoque CSS mínimo en `.a-nav`).
+2. **Botón «Copiar cita (BibTeX / APA)» en 1 clic:** añadir un botón ligero junto a cada una de las 9 publicaciones y 2 tesis UAM para facilitar citaciones académicas.
+3. **Completar coautores verificados en los 2 capítulos de ICOKG 2024:** reflejar exactamente la autoría publicada en `libroICOKG2024.pdf` (Cap. 2 *Fraude Digital* y Cap. 8 *Robot SCARA*).
+4. **SEO académico y vistas previas sociales:** incorporar etiquetas Open Graph / Twitter Card, datos estructurados JSON-LD (`Person` y `ScholarlyArticle`) y `sitemap.xml` para mejores vistas en LinkedIn, WhatsApp y buscadores.
+5. **Versión imprimible ejecutiva (`@media print`):** ocultar controles interactivos/carruseles y ajustar saltos de página para exportar un CV limpio en PDF para convocatorias IPN, UAM o SECIHTI.
+6. **Extender capturas reactivas claro/oscuro (`data-light` / `data-dark`):** reutilizar `syncThemeMedia()` en `#stores` (cuando haya capturas en ambos temas) y en el Atlas AZCATL si se incorpora modo oscuro nativo.
+7. **Limpieza de assets huérfanos en `assets/images/opt/`:** auditar archivos que ya no se referencian tras migrar a `assets/images/web/` y `assets/images/papers/` (conservando `agua-mapa1/2.webp` que usa `courses-archive.js`).
