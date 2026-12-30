@@ -27,16 +27,16 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=24`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
+| `assets/css/eafranco.css` (`?v=25`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css` (incl. `@media print` ejecutivo, `.a-lang`, `.ea-print-btn` y `.pub-cite-btn`). |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=24`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`), sincronización reactiva de capturas claro/oscuro (`syncThemeMedia()` con `data-light`/`data-dark`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=25`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`), sincronización reactiva de capturas claro/oscuro (`syncThemeMedia()` con `data-light`/`data-dark`), botones **APA / BibTeX** en 1 clic, botón imprimir CV y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
-| `assets/js/publications-figures.js` (`?v=1`) | Catálogo de **67 figuras reales WebP** (`70` referencias) en `assets/images/papers/` para las 9 publicaciones (`pub-1`..`pub-9`) y las 2 tesis UAM (`edu-msc`, `edu-bsc`), montadas 100% *lazy* vía `IntersectionObserver`. |
+| `assets/js/publications-figures.js` (`?v=2`) | Catálogo de **67 figuras reales WebP** (`70` referencias) en `assets/images/papers/` **y citas verificadas `window.PUB_CITATIONS` (`APA` / `BibTeX`)** para las 9 publicaciones (`pub-1`..`pub-9`) y las 2 tesis UAM (`edu-msc`, `edu-bsc`). |
 | `assets/js/student-photos-data.js` (`?v=2`) | Catálogo de **36 fotos reales WebP** en `assets/images/students/` (EXIF eliminado y marca de agua incrustada), renderizadas exclusivamente en `<canvas>` protegido. |
 | `assets/images/web/` | **30 capturas WebP reales** de `#web-research`: **13 pares nativos claro/oscuro** (`*-dark.webp`) para los 5 sistemas con doble tema + `4` capturas editoriales de AZCATL. |
-| `assets/images/opt/` | `28` imágenes WebP optimizadas de tiendas y cursos (conservar `agua-mapa1/2.webp`, referenciadas por `courses-archive.js`). |
+| `assets/images/opt/` | **`14` imágenes WebP optimizadas en uso** (tiendas + `agua-mapa1/2.webp` referenciadas por `courses-archive.js`). `14` archivos huérfanos (`975.7 KB`) eliminados. |
 | `assets/images/gabriel-profile.png` + `.webp` | Foto de perfil actual (`768×768`, `object-position: center top`, servida con `<picture>`). |
 | `assets/images/PLAYDEVELOPER.png` + `.webp` | Vista previa del perfil de desarrollador en Google Play (servida con `<picture>` y `height: auto`). |
 
@@ -174,10 +174,13 @@ python -m http.server 8000
 
 ## 8. Mejoras propuestas (Roadmap)
 
-1. **Ajustar espaciado del selector de idioma (`us` / `EN`) en el navbar móvil/Android a `1280px`:** evitar que las letras `us` queden parcialmente pegadas a `← Sitio clásico` (retoque CSS mínimo en `.a-nav`).
-2. **Botón «Copiar cita (BibTeX / APA)» en 1 clic:** añadir un botón ligero junto a cada una de las 9 publicaciones y 2 tesis UAM para facilitar citaciones académicas.
-3. **Completar coautores verificados en los 2 capítulos de ICOKG 2024:** reflejar exactamente la autoría publicada en `libroICOKG2024.pdf` (Cap. 2 *Fraude Digital* y Cap. 8 *Robot SCARA*).
-4. **SEO académico y vistas previas sociales:** incorporar etiquetas Open Graph / Twitter Card, datos estructurados JSON-LD (`Person` y `ScholarlyArticle`) y `sitemap.xml` para mejores vistas en LinkedIn, WhatsApp y buscadores.
-5. **Versión imprimible ejecutiva (`@media print`):** ocultar controles interactivos/carruseles y ajustar saltos de página para exportar un CV limpio en PDF para convocatorias IPN, UAM o SECIHTI.
-6. **Extender capturas reactivas claro/oscuro (`data-light` / `data-dark`):** reutilizar `syncThemeMedia()` en `#stores` (cuando haya capturas en ambos temas) y en el Atlas AZCATL si se incorpora modo oscuro nativo.
-7. **Limpieza de assets huérfanos en `assets/images/opt/`:** auditar archivos que ya no se referencian tras migrar a `assets/images/web/` y `assets/images/papers/` (conservando `agua-mapa1/2.webp` que usa `courses-archive.js`).
+**Completadas (30 de diciembre de 2026):**
+- ✅ **#1 Navbar Android (`1280px`):** selector de idioma convertido en pill limpio `.a-lang` (`EN` / `ES`) con ícono de globo y botón de impresión `.ea-print-btn`, sin texto `us` pegado a `← Sitio clásico`.
+- ✅ **#2 Copiar cita (`APA` / `BibTeX`) en 1 clic:** botones `.pub-cite-btn` generados desde `window.PUB_CITATIONS` en las 9 publicaciones y 2 tesis UAM.
+- ✅ **#3 Coautores verificados en ICOKG 2024:** completados según `libroICOKG2024.pdf` en Cap. 8 (*Robot SCARA*) y Cap. 2 (*Fraude Digital*) en las 4 páginas.
+- ✅ **#5 Versión imprimible ejecutiva (`@media print`):** oculta controles/carruseles/`#student-photos`, fuerza modo claro y desactiva `content-visibility: auto` para generar un CV limpio en PDF.
+- ✅ **#7 Limpieza de `assets/images/opt/`:** eliminados `14` archivos huérfanos (`975.7 KB`), conservando los `14` en uso.
+
+**Pendientes:**
+1. **#4 SEO académico y vistas previas sociales:** incorporar etiquetas Open Graph / Twitter Card, datos estructurados JSON-LD (`Person` y `ScholarlyArticle`) y `sitemap.xml` para mejores vistas en LinkedIn, WhatsApp y buscadores.
+2. **#6 Extender capturas reactivas claro/oscuro (`data-light` / `data-dark`):** reutilizar `syncThemeMedia()` en `#stores` (cuando haya capturas en ambos temas) y en el Atlas AZCATL si se incorpora modo oscuro nativo.

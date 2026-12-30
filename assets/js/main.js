@@ -1708,6 +1708,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         navHost.appendChild(tbtn);
     }
+    if (navHost && !document.querySelector('.ea-print-btn')) {
+        var prBtn = document.createElement('button');
+        prBtn.type = 'button';
+        prBtn.className = 'ea-print-btn';
+        prBtn.innerHTML = '<i class="fas fa-print" aria-hidden="true"></i>';
+        prBtn.setAttribute('aria-label', isES ? 'Imprimir o guardar CV en PDF' : 'Print or save CV as PDF');
+        prBtn.title = prBtn.getAttribute('aria-label');
+        prBtn.addEventListener('click', function () { window.print(); });
+        navHost.appendChild(prBtn);
+    }
 
     // 1b. Institutional 4-Palette Switcher (Azul ESCOM → Guinda IPN → Rojo UAM AZC → Verde Android)
     var PALETTE_ORDER = ['escom', 'ipn', 'uam', 'android'];
@@ -2202,5 +2212,95 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             loadFirst();
         }
+    });
+});
+
+// ===== 1-click Copy Citation (APA / BibTeX) on Publications & UAM Theses =====
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.PUB_CITATIONS) return;
+    var isES = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+        }
+        return fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+        return new Promise(function (resolve) {
+            try {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                ta.setAttribute('readonly', '');
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+            resolve();
+        });
+    }
+
+    function makeCiteBtn(label, iconCls, text, copiedLabel) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pub-cite-btn';
+        btn.setAttribute('data-cite-format', label.toLowerCase());
+        btn.title = (isES ? 'Copiar cita ' : 'Copy ') + label + (isES ? '' : ' citation');
+        btn.innerHTML = '<i class="' + iconCls + '" aria-hidden="true"></i> ' + label;
+        var timer = null;
+        btn.addEventListener('click', function () {
+            copyText(text).then(function () {
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> ' + copiedLabel;
+                if (timer) clearTimeout(timer);
+                timer = setTimeout(function () {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<i class="' + iconCls + '" aria-hidden="true"></i> ' + label;
+                }, 1800);
+            });
+        });
+        return btn;
+    }
+
+    document.querySelectorAll('[data-pub-gallery], [data-edu-gallery]').forEach(function (host) {
+        var isEdu = host.hasAttribute('data-edu-gallery');
+        var key = isEdu ? host.getAttribute('data-edu-gallery') : host.getAttribute('data-pub-gallery');
+        var cite = window.PUB_CITATIONS[key];
+        if (!cite) return;
+
+        var actions = null;
+        if (isEdu) {
+            var parent = host.parentElement;
+            if (!parent) return;
+            actions = parent.querySelector('.pub-actions');
+            if (!actions) {
+                var pdfLink = parent.querySelector('.pub-edu-pdf');
+                actions = document.createElement('div');
+                actions.className = 'pub-actions edu-cite-actions';
+                if (pdfLink) {
+                    parent.insertBefore(actions, pdfLink);
+                    actions.appendChild(pdfLink);
+                } else {
+                    parent.insertBefore(actions, host);
+                }
+            }
+        } else {
+            actions = host.querySelector('.pub-actions');
+            if (!actions) {
+                actions = document.createElement('div');
+                actions.className = 'pub-actions';
+                var content = host.querySelector('.pub-content') || host;
+                var tags = content.querySelector('.pub-tags');
+                if (tags) content.insertBefore(actions, tags);
+                else content.appendChild(actions);
+            }
+        }
+        if (actions.querySelector('.pub-cite-btn')) return;
+
+        actions.appendChild(makeCiteBtn('APA', 'fas fa-quote-right', cite.apa, isES ? 'APA copiado' : 'APA copied'));
+        actions.appendChild(makeCiteBtn('BibTeX', 'fas fa-code', cite.bibtex, isES ? 'BibTeX copiado' : 'BibTeX copied'));
     });
 });

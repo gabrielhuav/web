@@ -94,3 +94,51 @@ window.PUB_FIGURES = {
     { src: "assets/images/papers/tesis-licenciatura-iot/iot-p14-14.webp", es: "Resultados finales del prototipo (p. 14)", en: "Final prototype results (p. 14)" }
   ]
 };
+
+/* Verified APA & BibTeX citations for 1-click copy buttons on Publications & UAM Theses. */
+window.PUB_CITATIONS = {
+  "pub-1": {
+    apa: "Hurtado Avilés, G., Reyes-Ortiz, J. A., Mora-Gutiérrez, R. A., Padilla Cuevas, J., & Herrera Alcántara, Ó. (2026). Systematic Fine-Tuning of Transformer Models for Domain-Specific Misinformation Detection in Spanish Social Media Text. Informatics, 13(6), 83. https://doi.org/10.3390/informatics13060083",
+    bibtex: "@article{hurtado2026misinformation,\n  author = {Hurtado Avil{\\'e}s, Gabriel and Reyes-Ortiz, Jos{\\'e} Alejandro and Mora-Guti{\\'e}rrez, Rom{\\'a}n Anselmo and Padilla Cuevas, Jos{\\'e} and Herrera Alc{\\'a}ntara, {\\'O}scar},\n  title = {Systematic Fine-Tuning of Transformer Models for Domain-Specific Misinformation Detection in Spanish Social Media Text},\n  journal = {Informatics},\n  year = {2026},\n  volume = {13},\n  number = {6},\n  pages = {83},\n  doi = {10.3390/informatics13060083},\n  url = {https://www.mdpi.com/2227-9709/13/6/83}\n}"
+  },
+  "pub-2": {
+    apa: "Villa Vargas, J. M., Hurtado Avilés, G., & Climent Hernández, J. A. (2026). Cuando México tiembla: la historia contada por los datos. AZCATL, 4(6), 28–33. https://doi.org/10.24275/AZC2026E1004",
+    bibtex: "@article{villa2026mexico,\n  author = {Villa Vargas, Jos{\\'e} Manuel and Hurtado Avil{\\'e}s, Gabriel and Climent Hern{\\'a}ndez, Jos{\\'e} Antonio},\n  title = {Cuando M{\\'e}xico tiembla: la historia contada por los datos},\n  journal = {AZCATL},\n  year = {2026},\n  volume = {4},\n  number = {6},\n  pages = {28--33},\n  doi = {10.24275/AZC2026E1004}\n}"
+  },
+  "pub-3": {
+    apa: "González Casiano, U., Maldonado Mejía, M. T., & Hurtado Avilés, G. (2026). A Dimensional Data Warehouse for Geospatial Monitoring of Municipal Public Works, with an Evolution Path Toward a Lakehouse Architecture. In Proceedings of ICOKG 2026 (ACSAR, accepted/in press). Springer.",
+    bibtex: "@inproceedings{gonzalez2026municipal,\n  author = {Gonz{\\'a}lez Casiano, Uriel and Maldonado Mej{\\'i}a, Mar{\\'i}a Teresa and Hurtado Avil{\\'e}s, Gabriel},\n  title = {A Dimensional Data Warehouse for Geospatial Monitoring of Municipal Public Works, with an Evolution Path Toward a Lakehouse Architecture},\n  booktitle = {Proceedings of ICOKG 2026},\n  series = {ACSAR},\n  publisher = {Springer},\n  year = {2026},\n  note = {Accepted, in press}\n}"
+  },
+  "pub-4": {
+    apa: "Velázquez Arrieta, E. U., Pulido Morales, O. F., García López, E., Hernández Martínez, C. A., & Hurtado Avilés, G. (2026). Territorial Information Retrieval from Heterogeneous Open Data through the Construction of a Data Warehouse for Water Management in Mexico City. In Proceedings of ICOKG 2026 (ACSAR, accepted/in press). Springer.",
+    bibtex: "@inproceedings{velazquez2026water,\n  author = {Vel{\\'a}zquez Arrieta, E. U. and Pulido Morales, Omar Fernando and Garc{\\'i}a L{\\'o}pez, E. and Hern{\\'a}ndez Mart{\\'i}nez, C. A. and Hurtado Avil{\\'e}s, Gabriel},\n  title = {Territorial Information Retrieval from Heterogeneous Open Data through the Construction of a Data Warehouse for Water Management in Mexico City},\n  booktitle = {Proceedings of ICOKG 2026},\n  series = {ACSAR},\n  publisher = {Springer},\n  year = {2026},\n  note = {Accepted, in press}\n}"
+  },
+  "pub-5": {
+    apa: "Hurtado Avilés, G., et al. (2026). From Synthetic Seeds to Federal Records: An Extended Dimensional Data Warehouse for Municipal Public Works with a Measured Lakehouse Layer. International Journal of Combinatorial Optimization Problems and Informatics (IJCOPI) (under review).",
+    bibtex: "@article{hurtado2026publicworks_ijcopi,\n  author = {Hurtado Avil{\\'e}s, Gabriel and others},\n  title = {From Synthetic Seeds to Federal Records: An Extended Dimensional Data Warehouse for Municipal Public Works with a Measured Lakehouse Layer},\n  journal = {International Journal of Combinatorial Optimization Problems and Informatics},\n  year = {2026},\n  note = {Under review, ICOKG 2026 special issue}\n}"
+  },
+  "pub-6": {
+    apa: "Hurtado Avilés, G., et al. (2026). Territorial Information Retrieval from Heterogeneous Open Data: Extending a Water Data Warehouse from Mexico City to its Metropolitan Area. International Journal of Combinatorial Optimization Problems and Informatics (IJCOPI) (under review).",
+    bibtex: "@article{hurtado2026water_ijcopi,\n  author = {Hurtado Avil{\\'e}s, Gabriel and others},\n  title = {Territorial Information Retrieval from Heterogeneous Open Data: Extending a Water Data Warehouse from Mexico City to its Metropolitan Area},\n  journal = {International Journal of Combinatorial Optimization Problems and Informatics},\n  year = {2026},\n  note = {Under review, ICOKG 2026 special issue}\n}"
+  },
+  "pub-7": {
+    apa: "Hurtado Avilés, G., Villa Vargas, J. M., Tapia Hernández, S., Rivera Sanabria, A. Á., & Jaimes Ponce, J. M. (2024). Representación ontológica de la arquitectura de control de un robot SCARA utilizando IoT y MATLAB. In M. Tovar Vidal, A. L. Lezama Sánchez, & M. Contreras González (Eds.), Avances recientes en procesamiento de lenguaje natural y otras áreas afines (pp. 91–102). Benemérita Universidad Autónoma de Puebla (BUAP). ISBN 978-607-5914-56-5.",
+    bibtex: "@incollection{hurtado2024scara,\n  author = {Hurtado Avil{\\'e}s, Gabriel and Villa Vargas, Jos{\\'e} Manuel and Tapia Hern{\\'a}ndez, Samyllerick and Rivera Sanabria, Aldair {\\'A}ngel and Jaimes Ponce, Jorge Miguel},\n  title = {Representaci{\\'o}n ontol{\\'o}gica de la arquitectura de control de un robot SCARA utilizando IoT y MATLAB},\n  booktitle = {Avances recientes en procesamiento de lenguaje natural y otras {\\'a}reas afines},\n  editor = {Tovar Vidal, Mireya and Lezama S{\\'a}nchez, Ana Laura and Contreras Gonz{\\'a}lez, Meliza},\n  publisher = {Benem{\\'e}rita Universidad Aut{\\'o}noma de Puebla},\n  year = {2024},\n  pages = {91--102},\n  isbn = {978-607-5914-56-5},\n  url = {https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=100}\n}"
+  },
+  "pub-8": {
+    apa: "Hurtado Avilés, G., Mora Gutiérrez, R. A., & Reyes Ortiz, J. A. (2024). Calibración de hiper-parámetros en algoritmos metaheurísticos para la detección de fraude digital. In M. Tovar Vidal, A. L. Lezama Sánchez, & M. Contreras González (Eds.), Avances recientes en procesamiento de lenguaje natural y otras áreas afines (pp. 14–25). Benemérita Universidad Autónoma de Puebla (BUAP). ISBN 978-607-5914-56-5.",
+    bibtex: "@incollection{hurtado2024fraude,\n  author = {Hurtado Avil{\\'e}s, Gabriel and Mora Guti{\\'e}rrez, Rom{\\'a}n Anselmo and Reyes Ortiz, Jos{\\'e} Alejandro},\n  title = {Calibraci{\\'o}n de hiper-par{\\'a}metros en algoritmos metaheur{\\'i}sticos para la detecci{\\'o}n de fraude digital},\n  booktitle = {Avances recientes en procesamiento de lenguaje natural y otras {\\'a}reas afines},\n  editor = {Tovar Vidal, Mireya and Lezama S{\\'a}nchez, Ana Laura and Contreras Gonz{\\'a}lez, Meliza},\n  publisher = {Benem{\\'e}rita Universidad Aut{\\'o}noma de Puebla},\n  year = {2024},\n  pages = {14--25},\n  isbn = {978-607-5914-56-5},\n  url = {https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=23}\n}"
+  },
+  "pub-9": {
+    apa: "Hurtado Avilés, G., & Olmo Salmones, G. (2022). Sistema de control de aforos en instituciones educativas basada en el internet de las cosas [Proyecto Terminal, Ingeniería en Computación]. Universidad Autónoma Metropolitana, Unidad Azcapotzalco. https://zaloamati.azc.uam.mx/items/c8cf797d-5b07-4ec7-8b21-65ffa02fce84",
+    bibtex: "@misc{hurtado2022aforos,\n  author = {Hurtado Avil{\\'e}s, Gabriel and Olmo Salmones, Gabriel},\n  title = {Sistema de control de aforos en instituciones educativas basada en el internet de las cosas},\n  howpublished = {Proyecto Terminal, Ingenier{\\'i}a en Computaci{\\'o}n, Universidad Aut{\\'o}noma Metropolitana, Unidad Azcapotzalco},\n  year = {2022},\n  url = {https://zaloamati.azc.uam.mx/items/c8cf797d-5b07-4ec7-8b21-65ffa02fce84}\n}"
+  },
+  "edu-msc": {
+    apa: "Hurtado Avilés, G. (2025). Calibración de hiper-parámetros para la detección de noticias falsas [Idónea Comunicación de Resultados, Maestría en Ciencias de la Computación]. Universidad Autónoma Metropolitana, Unidad Azcapotzalco. https://github.com/gabrielhuav/ICRMCCUAMA",
+    bibtex: "@mastersthesis{hurtado2025fakenews,\n  author = {Hurtado Avil{\\'e}s, Gabriel},\n  title = {Calibraci{\\'o}n de hiper-par{\\'a}metros para la detecci{\\'o}n de noticias falsas},\n  school = {Universidad Aut{\\'o}noma Metropolitana, Unidad Azcapotzalco},\n  year = {2025},\n  url = {https://github.com/gabrielhuav/ICRMCCUAMA}\n}"
+  },
+  "edu-bsc": {
+    apa: "Hurtado Avilés, G., & Olmo Salmones, G. (2022). Sistema de control de aforos en instituciones educativas basada en el internet de las cosas [Proyecto Terminal, Ingeniería en Computación]. Universidad Autónoma Metropolitana, Unidad Azcapotzalco. https://zaloamati.azc.uam.mx/items/c8cf797d-5b07-4ec7-8b21-65ffa02fce84",
+    bibtex: "@misc{hurtado2022aforos,\n  author = {Hurtado Avil{\\'e}s, Gabriel and Olmo Salmones, Gabriel},\n  title = {Sistema de control de aforos en instituciones educativas basada en el internet de las cosas},\n  howpublished = {Proyecto Terminal, Ingenier{\\'i}a en Computaci{\\'o}n, Universidad Aut{\\'o}noma Metropolitana, Unidad Azcapotzalco},\n  year = {2022},\n  url = {https://zaloamati.azc.uam.mx/items/c8cf797d-5b07-4ec7-8b21-65ffa02fce84}\n}"
+  }
+};

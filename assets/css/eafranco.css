@@ -4833,6 +4833,309 @@ html[data-theme="dark"] a.spec-item {
     vertical-align: middle;
 }
 
+.a-nav a.a-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--ea-line);
+    background: var(--ea-bg-alt);
+    color: var(--ea-ink-2);
+    border-radius: 999px;
+    padding: 0.28rem 0.56rem;
+    margin-left: 5px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+    transition: all 0.18s var(--ea-ease);
+}
+
+.a-nav a.a-lang:hover {
+    border-color: var(--ea-accent);
+    background: var(--ea-accent-soft);
+    color: var(--ea-accent-dark);
+}
+
+.ea-print-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--ea-line);
+    background: #ffffff;
+    color: var(--ea-ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-left: 5px;
+    flex-shrink: 0;
+    transition: all 0.18s var(--ea-ease);
+}
+
+.ea-print-btn:hover {
+    border-color: var(--ea-accent);
+    color: var(--ea-accent-dark);
+    background: var(--ea-accent-soft);
+}
+
+html[data-theme="dark"] .a-nav a.a-lang,
+html[data-theme="dark"] .ea-print-btn {
+    background: #15222e !important;
+    border-color: #283c4e !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .a-nav a.a-lang:hover,
+html[data-theme="dark"] .ea-print-btn:hover {
+    border-color: var(--ea-accent-bright) !important;
+    color: var(--ea-accent-bright) !important;
+}
+
+/* 1-click APA / BibTeX citation buttons */
+.pub-cite-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    border: 1px dashed rgba(var(--ea-accent-rgb), 0.42);
+    background: var(--ea-bg-alt);
+    color: var(--ea-accent-dark);
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.18s var(--ea-ease);
+}
+
+.pub-cite-btn:hover,
+.pub-cite-btn:focus-visible {
+    background: var(--ea-accent);
+    border-style: solid;
+    border-color: var(--ea-accent);
+    color: #ffffff;
+    outline: none;
+}
+
+.pub-cite-btn.copied {
+    background: #15803d !important;
+    border-style: solid !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+}
+
+.edu-cite-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.55rem;
+}
+
+.edu-cite-actions .pub-edu-pdf {
+    margin-top: 0 !important;
+}
+
+html[data-theme="dark"] .pub-cite-btn {
+    background: rgba(var(--ea-accent-rgb), 0.16) !important;
+    border-color: rgba(var(--ea-accent-light-rgb), 0.45) !important;
+    color: var(--ea-accent-bright) !important;
+}
+
+html[data-theme="dark"] .pub-cite-btn:hover {
+    background: var(--ea-accent) !important;
+    color: #ffffff !important;
+}
+
+/* Executive Printable Academic CV (@media print) */
+@page {
+    size: letter;
+    margin: 12mm 13mm;
+}
+
+@media print {
+    html,
+    body,
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt !important;
+        line-height: 1.38 !important;
+    }
+
+    /* Disable offscreen skipping & AOS hiding so every CV section prints */
+    #course, #web, #experience, #education, #pubs, #contact,
+    #about, #projects, #skills, #publications, #teaching {
+        content-visibility: visible !important;
+        contain-intrinsic-size: none !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Hide non-print chrome, interactive galleries, games & student photos */
+    .a-navbar,
+    .navbar,
+    .ea-scroll-progress,
+    .ea-bento-strip,
+    .ea-theme-toggle,
+    .ea-palette-btn,
+    .ea-print-btn,
+    .ea-palette-toast,
+    .ea-lightbox,
+    .back-to-top,
+    #backToTop,
+    .a-hero-actions,
+    .a-hero-btns,
+    .a-chip,
+    .hero-buttons,
+    .a-stats,
+    .ea-pc-links,
+    .a-nav-toggle,
+    #apps,
+    #stores,
+    #course,
+    #web,
+    #projects,
+    #teaching,
+    #student-photos,
+    .student-photos-block,
+    .pub-gallery,
+    .edu-gallery,
+    .edu-gallery-slot,
+    .pub-filters,
+    .pub-cite-btn,
+    .pub-video-grid,
+    .skills-legend,
+    .skill-ext,
+    .contact-form,
+    .tech-icons,
+    footer,
+    .a-footer {
+        display: none !important;
+    }
+
+    header.a-hero,
+    section#home {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 0 12px 0 !important;
+        min-height: auto !important;
+        border-bottom: 2px solid #006699 !important;
+        margin-bottom: 12px !important;
+    }
+
+    header.a-hero::before,
+    header.a-hero::after,
+    section#home::before,
+    section#home::after {
+        display: none !important;
+        background: none !important;
+    }
+
+    header.a-hero h1,
+    header.a-hero p,
+    header.a-hero .ea-pc-name,
+    header.a-hero .ea-pc-loc,
+    #home h1,
+    #home p {
+        color: #111827 !important;
+    }
+
+    header.a-hero .hl,
+    #home .hl {
+        color: #006699 !important;
+        -webkit-text-fill-color: #006699 !important;
+        background: none !important;
+    }
+
+    .ea-pc-chips span {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+
+    .ea-profile-card {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .ea-pc-avatar {
+        width: 82px !important;
+        height: 82px !important;
+        border: 2px solid #006699 !important;
+    }
+
+    .a-section,
+    section {
+        background: #ffffff !important;
+        padding: 10px 0 !important;
+        margin: 0 !important;
+    }
+
+    .a-section-title,
+    .section-title {
+        font-size: 13pt !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .cv-item,
+    .publication-card,
+    .education-card,
+    .timeline-item,
+    .certification-card,
+    .awards-card-fs {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+        box-shadow: none !important;
+        border-color: #d1d5db !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 8px !important;
+        padding: 8px 10px !important;
+    }
+
+    .publication-card[hidden] {
+        display: block !important;
+    }
+
+    body #skills .cv-skills {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    body #skills .cv-skill,
+    .skill-category {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        padding: 8px 10px !important;
+        break-inside: avoid !important;
+    }
+
+    body #skills .cv-chips a.skill-chip,
+    a.skill-tag {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 2px 7px !important;
+        font-size: 8pt !important;
+    }
+
+    a {
+        color: #0f172a !important;
+        text-decoration: none !important;
+    }
+}
+
 /* Offscreen rendering optimization (zero visual change) */
 #course,
 #web,
