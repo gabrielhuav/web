@@ -188,7 +188,7 @@ python -m http.server 8000
 - **Miniatura externa rota en `damn-2027-1.js` (resuelto visualmente):** `https://img.youtube.com/vi/FkVBnXNqU3s/hqdefault.jpg` (*Ritmo Descontrolado*) devuelve `404` porque el video fue puesto en privado o eliminado; `guardImages()` en `main.js` la reemplaza automáticamente por una portada `.damn-cover` (igual que las URLs muertas en `damn261`).
 - **Desbordamiento horizontal (`~44 px`) y AOS móvil (resuelto):** corregido en `eafranco.css` (`0px` overflow en escritorio y `390×844`).
 - **Enlaces entre vistas e idioma corregidos:** `Sitio clásico` / `Classic site` enlazan directo a `index-es-fullstack.html` / `index-fullstack.html`, y el botón de idioma en las páginas Full-Stack enlaza directo a su contraparte (`index-fullstack.html` ↔ `index-es-fullstack.html`) sin pasar por la pantalla de redirección de `3 s`.
-- **Publicación y limpieza de ramas:** `rediseno-eafranco`, `optimizacion-rendimiento` y `fotos-estudiantes` ya fueron fusionadas en `version2` y eliminadas (local y remoto). Ramas conservadas: `version2` (producción / GitHub Pages), `main` (rama default de GitHub), `version1` (archivo histórico previo) y `origin/improve-android-2027-1` (pendiente de confirmar si se elimina porque tiene commits no descendientes directos de `version2`).
+- **Publicación y limpieza de ramas:** `rediseno-eafranco`, `optimizacion-rendimiento`, `fotos-estudiantes`, `multi-idioma` y `origin/improve-android-2027-1` ya fueron integradas/superadas y eliminadas. En local solo se conserva `version2` (producción / GitHub Pages). En remoto solo quedan `version2` (GitHub Pages), `main` (rama default de GitHub) y `version1` (archivo histórico previo).
 
 ---
 
