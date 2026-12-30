@@ -10,7 +10,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 ## 1. Reglas críticas (no romper)
 
-1. **No borrar, resumir ni reescribir** proyectos, publicaciones (`8`), ponencias (`8`), experiencia (`4`), educación (`3`), enlaces ni `window.PROJECT_DATA` (`34` Android y `29` web).
+1. **No borrar, resumir ni reescribir** proyectos, publicaciones (`9`, incl. tesis de licenciatura Zaloamati UAM), ponencias (`8`), experiencia (`4`), educación (`3`), enlaces ni `window.PROJECT_DATA` (`34` Android y `29` web).
 2. **Paridad ES / EN:** todo cambio visual o estructural en español debe replicarse en su espejo en inglés (`android-es.html` ↔ `android.html`, `index-es-fullstack.html` ↔ `index-fullstack.html`, `index-es.html` ↔ `index.html`).
 3. **Respetar los hooks de JavaScript y los `id` de secciones:** `.sc-*`, `.showcase-media`, `.navbar`, `.navbar-nav .nav-link`, `.project-card`, `.filter-btn`, `.course-repo-toggle`, `.counter`, `.progress-bar`, `#showcase-android`, `#showcase-web`, `#damn-grid`, `#damn-filters`, `#db-grid`, `#db-filters`, `#db262-grid`, `#db261-grid`, `#damn261-grid`, `[data-open-tab]`.
 4. **No modificar `assets/js/damn-2027-1.js` ni `window.PROJECT_DATA`** (la línea JSON con todos los proyectos).
@@ -29,7 +29,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
 | `assets/css/eafranco.css` (`?v=21`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css`. |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=21`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
+| `assets/js/main.js` (`?v=22`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`) y atajos `[data-open-tab]`. |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -111,7 +111,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 - **Barra de progreso de lectura** (`.ea-scroll-progress`) en el borde superior.
 - **Hero pulido:** textura sutil de puntos, punto verde pulsante en el chip/badge, anillo doble en foto de perfil y tarjetas de cifras con brillo superior y elevación suave.
-- **Publicaciones filtrables** (`.pub-filters`: Todas / Revistas / Congresos / Capítulos) con enlaces verificados de descarga PDF y código (`.pub-actions` / `.pub-doi.pub-pdf`), más **tesis/ICR de Maestría en `#education`**.
+- **Publicaciones filtrables** (`.pub-filters`: Todas / Revistas / Congresos / Capítulos / Tesis) con enlaces verificados de descarga PDF y código (`.pub-actions` / `.pub-doi.pub-pdf`), más **tesis/ICR de Maestría** y **tesis de Licenciatura en Zaloamati UAM** (`c8cf797d-5b07-4ec7-8b21-65ffa02fce84`) en `#education`.
 - **Videos *lazy* de robótica en el capítulo SCARA:** `ZHOoTL_wMwc` (*Robot SCARA UAM AZC*) y `YDwFMn0UsAs` (*Robot Antropomórfico UAM AZC*).
 - **Flagship Polish v2:** portada aurora-esmeralda con tarjeta de perfil **Bento Glass** (`.ea-profile-card`), franja flotante de **4 métricas Bento** (`.ea-bento-strip`), encuadre **Ambient Blur** estilo Apple en `.store-preview`, badges automáticos **`iOS & Android` / `Android`**, banda oscura para **`#web-research`**, **línea de tiempo vertical** en `.cv-list`, marco tipo navegador en `PLAYDEVELOPER.png`, **visor Lightbox fullscreen** (excluye `#student-photos`) y selector compacto de **modo claro / oscuro** (`.ea-theme-toggle`).
 - **Selector de paleta institucional (clic en el ícono de Android):** cicla todo el acento del sitio en orden **Azul ESCOM** (`#006699`, default) → **Guinda IPN** (`#6c1d45`) → **Rojo UAM AZC** (`#cd032e`) → **Verde Android** (`#16a34a`), guardado en `localStorage` (`ea-palette`), con toast interactivo de 4 puntos de color y compatible con modo claro y oscuro.

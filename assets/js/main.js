@@ -1500,14 +1500,16 @@ document.addEventListener('DOMContentLoaded', function () {
                     cat = 'proceedings';
                 } else if (typeTxt.indexOf('capítulo de libro') !== -1 || typeTxt.indexOf('book chapter') !== -1) {
                     cat = 'chapter';
+                } else if (typeTxt.indexOf('tesis') !== -1 || typeTxt.indexOf('thesis') !== -1) {
+                    cat = 'thesis';
                 }
                 return { card: card, wrap: isRow ? card.parentElement : card, cat: cat };
             });
 
             var labels = isES
-                ? { all: 'Todas', journal: 'Revistas', proceedings: 'Congresos', chapter: 'Capítulos' }
-                : { all: 'All', journal: 'Journals', proceedings: 'Proceedings', chapter: 'Book Chapters' };
-            var order = ['all', 'journal', 'proceedings', 'chapter'];
+                ? { all: 'Todas', journal: 'Revistas', proceedings: 'Congresos', chapter: 'Capítulos', thesis: 'Tesis' }
+                : { all: 'All', journal: 'Journals', proceedings: 'Proceedings', chapter: 'Book Chapters', thesis: 'Theses' };
+            var order = ['all', 'journal', 'proceedings', 'chapter', 'thesis'];
             var fbar = document.createElement('div');
             fbar.className = 'pub-filters';
             fbar.setAttribute('role', 'group');
@@ -1833,13 +1835,13 @@ document.addEventListener('DOMContentLoaded', function () {
             ? [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Apps Android & iOS' },
                 { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Sistemas de investigación' },
-                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '8 + 8', lbl: 'Artículos y ponencias' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publicaciones y ponencias' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Proyectos en 5 cursos' }
             ]
             : [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Android & iOS Apps' },
                 { href: '#web-research', icon: 'fas fa-flask', num: '4', lbl: 'Research Systems' },
-                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '8 + 8', lbl: 'Papers & Talks' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publications & Talks' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Projects · 5 Courses' }
             ];
         var bg = document.createElement('div');
