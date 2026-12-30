@@ -2307,38 +2307,60 @@ document.addEventListener('DOMContentLoaded', function () {
         actions.appendChild(makeCiteBtn('APA', 'fas fa-quote-right', cite.apa, isES ? 'APA copiado' : 'APA copied'));
         actions.appendChild(makeCiteBtn('BibTeX', 'fas fa-code', cite.bibtex, isES ? 'BibTeX copiado' : 'BibTeX copied'));
 
-        // Lawful reader-side translation link (no modified derivative PDFs hosted)
+        // Lawful reader-side translation helper (no modified derivative PDFs hosted)
         if (!isEdu && TRANSLATE_TARGETS[key] && !actions.querySelector('.pub-translate-btn')) {
             var trCfg = TRANSLATE_TARGETS[key];
             var trLink = document.createElement('a');
             trLink.className = 'pub-translate-btn';
             trLink.setAttribute('data-translate-key', key);
+            trLink.setAttribute('data-translate-mode', trCfg.mode);
             trLink.target = '_blank';
             trLink.rel = 'noopener';
+            if (trCfg.mode === 'pdf') {
+                trLink.setAttribute('aria-haspopup', 'dialog');
+                trLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var cardEl = trLink.closest('.publication-card, .pub-item, .pub-card, [data-pub-gallery]') || host;
+                    var titleEl = cardEl.querySelector('h5, h4, h3, .pub-title');
+                    var paperTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : key;
+                    openTranslateModal(trCfg, paperTitle, trLink);
+                });
+            }
             trLink.innerHTML = '<i class="fas fa-language" aria-hidden="true"></i> ' + (isES ? 'Traducir' : 'Translate');
             actions.appendChild(trLink);
             syncTranslateLink(trLink, trCfg);
         }
     });
 
-    function syncTranslateLink(el, cfg) {
-        var hl = (document.documentElement.lang || 'es').toLowerCase();
-        var tl;
-        if (hl === 'fr' || hl === 'de') tl = hl;
-        else if (hl.indexOf('zh') === 0) tl = 'zh-CN';
-        else if (hl.indexOf('es') === 0) tl = (cfg.origLang === 'en') ? 'es' : 'en';
-        else tl = (cfg.origLang === 'es') ? 'en' : 'es';
+    function getUiLang() {
+        var hl = (document.documentElement.lang || (isES ? 'es' : 'en')).toLowerCase();
+        if (hl.indexOf('fr') === 0) return 'fr';
+        if (hl.indexOf('de') === 0) return 'de';
+        if (hl.indexOf('zh') === 0) return 'zh';
+        if (hl.indexOf('en') === 0) return 'en';
+        return 'es';
+    }
 
-        if (cfg.mode === 'url') {
-            el.href = 'https://translate.google.com/translate?sl=' + cfg.origLang + '&tl=' + tl + '&u=' + encodeURIComponent(cfg.url);
-            el.title = isES
-                ? ('Abrir traducción automática de la página oficial en ' + tl.toUpperCase() + ' (Google Translate)')
-                : ('Open official page auto-translated to ' + tl.toUpperCase() + ' (Google Translate)');
+    function getTargetLang(uiLang, origLang) {
+        if (uiLang === 'fr' || uiLang === 'de') return { code: uiLang, label: uiLang.toUpperCase() };
+        if (uiLang === 'zh') return { code: 'zh-CN', label: 'ZH' };
+        if (uiLang === 'es') {
+            return origLang === 'en' ? { code: 'es', label: 'ES' } : { code: 'en', label: 'EN' };
+        }
+        return origLang === 'es' ? { code: 'en', label: 'EN' } : { code: 'es', label: 'ES' };
+    }
+
+    function syncTranslateLink(el, cfg) {
+        var uiLang = getUiLang();
+        var tlObj = getTargetLang(uiLang, cfg.origLang);
+        var i18n = TR_MODAL_I18N[uiLang] || TR_MODAL_I18N.es;
+
+        if (cfg.mode === 'html') {
+            el.href = 'https://translate.google.com/translate?sl=' + cfg.origLang + '&tl=' + tlObj.code + '&u=' + encodeURIComponent(cfg.htmlUrl);
+            el.title = i18n.htmlTooltip.replace('{lang}', tlObj.label);
         } else {
-            el.href = 'https://translate.google.com/?op=docs&sl=' + cfg.origLang + '&tl=' + tl;
-            el.title = isES
-                ? ('Abrir Google Translate Documentos para traducir el PDF original a ' + tl.toUpperCase())
-                : ('Open Google Translate Documents to translate the original PDF into ' + tl.toUpperCase());
+            el.href = cfg.pdfUrl;
+            el.title = i18n.pdfTooltip.replace('{lang}', tlObj.label);
         }
     }
 
@@ -2349,20 +2371,227 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    var trModalEl = null;
+    var trLastTrigger = null;
+
+    function ensureTranslateModal() {
+        if (trModalEl) return trModalEl;
+        var modal = document.createElement('div');
+        modal.className = 'ea-tr-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'ea-tr-modal-title');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.innerHTML =
+            '<div class="ea-tr-backdrop" data-tr-close="1"></div>' +
+            '<div class="ea-tr-dialog" role="document">' +
+                '<div class="ea-tr-head">' +
+                    '<div class="ea-tr-head-main">' +
+                        '<span class="ea-tr-icon" aria-hidden="true"><i class="fas fa-language"></i></span>' +
+                        '<div>' +
+                            '<h3 id="ea-tr-modal-title" class="ea-tr-title"></h3>' +
+                            '<span class="ea-tr-badge" id="ea-tr-lang-badge"></span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<button type="button" class="ea-tr-close" data-tr-close="1" aria-label="Close">&times;</button>' +
+                '</div>' +
+                '<p class="ea-tr-paper" id="ea-tr-paper-title"></p>' +
+                '<div class="ea-tr-steps">' +
+                    '<div class="ea-tr-step">' +
+                        '<span class="ea-tr-step-num" aria-hidden="true">1</span>' +
+                        '<div class="ea-tr-step-body">' +
+                            '<div class="ea-tr-step-label" id="ea-tr-step1-label"></div>' +
+                            '<a id="ea-tr-pdf-link" class="ea-tr-btn ea-tr-btn-primary" target="_blank" rel="noopener">' +
+                                '<i class="fas fa-file-pdf" aria-hidden="true"></i> <span id="ea-tr-pdf-text"></span>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="ea-tr-step">' +
+                        '<span class="ea-tr-step-num" aria-hidden="true">2</span>' +
+                        '<div class="ea-tr-step-body">' +
+                            '<div class="ea-tr-step-label" id="ea-tr-step2-label"></div>' +
+                            '<div class="ea-tr-btn-group">' +
+                                '<a id="ea-tr-ilovepdf-link" class="ea-tr-btn ea-tr-btn-accent" target="_blank" rel="noopener">' +
+                                    '<i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <span id="ea-tr-ilovepdf-text"></span>' +
+                                '</a>' +
+                                '<a id="ea-tr-gdocs-link" class="ea-tr-btn ea-tr-btn-secondary" target="_blank" rel="noopener">' +
+                                    '<i class="fas fa-globe" aria-hidden="true"></i> <span id="ea-tr-gdocs-text"></span>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="ea-tr-bonus" id="ea-tr-bonus" hidden>' +
+                    '<a id="ea-tr-html-link" class="ea-tr-bonus-link" target="_blank" rel="noopener">' +
+                        '<i class="fas fa-external-link-alt" aria-hidden="true"></i> <span id="ea-tr-html-text"></span>' +
+                    '</a>' +
+                '</div>' +
+                '<p class="ea-tr-note" id="ea-tr-note"></p>' +
+            '</div>';
+
+        modal.addEventListener('click', function (e) {
+            if (e.target && e.target.getAttribute('data-tr-close') === '1') {
+                closeTranslateModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeTranslateModal();
+            }
+        });
+
+        document.body.appendChild(modal);
+        trModalEl = modal;
+        return modal;
+    }
+
+    function openTranslateModal(cfg, paperTitle, triggerEl) {
+        var modal = ensureTranslateModal();
+        var uiLang = getUiLang();
+        var i18n = TR_MODAL_I18N[uiLang] || TR_MODAL_I18N.es;
+        var tlObj = getTargetLang(uiLang, cfg.origLang);
+        var iloveUrl = ILOVEPDF_URLS[uiLang] || ILOVEPDF_URLS.en;
+        var gDocsUrl = 'https://translate.google.com/?op=docs&sl=' + cfg.origLang + '&tl=' + tlObj.code;
+
+        trLastTrigger = triggerEl || null;
+
+        modal.querySelector('#ea-tr-modal-title').textContent = i18n.modalTitle;
+        modal.querySelector('#ea-tr-lang-badge').textContent = cfg.origLang.toUpperCase() + ' \u2192 ' + tlObj.label;
+        modal.querySelector('#ea-tr-paper-title').textContent = paperTitle;
+        modal.querySelector('.ea-tr-close').setAttribute('aria-label', i18n.closeLabel);
+
+        modal.querySelector('#ea-tr-step1-label').textContent = i18n.step1;
+        modal.querySelector('#ea-tr-pdf-link').href = cfg.pdfUrl;
+        modal.querySelector('#ea-tr-pdf-text').textContent = i18n.downloadBtn;
+
+        modal.querySelector('#ea-tr-step2-label').textContent = i18n.step2;
+        modal.querySelector('#ea-tr-ilovepdf-link').href = iloveUrl;
+        modal.querySelector('#ea-tr-ilovepdf-text').textContent = i18n.ilovepdfBtn;
+        modal.querySelector('#ea-tr-gdocs-link').href = gDocsUrl;
+        modal.querySelector('#ea-tr-gdocs-text').textContent = i18n.gdocsBtn;
+
+        var bonusWrap = modal.querySelector('#ea-tr-bonus');
+        if (cfg.htmlUrl) {
+            var htmlLink = modal.querySelector('#ea-tr-html-link');
+            htmlLink.href = 'https://translate.google.com/translate?sl=' + cfg.origLang + '&tl=' + tlObj.code + '&u=' + encodeURIComponent(cfg.htmlUrl);
+            modal.querySelector('#ea-tr-html-text').textContent = i18n.htmlBonus.replace('{lang}', tlObj.label);
+            bonusWrap.hidden = false;
+        } else {
+            bonusWrap.hidden = true;
+        }
+
+        modal.querySelector('#ea-tr-note').textContent = i18n.note;
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('ea-tr-lock');
+
+        var closeBtn = modal.querySelector('.ea-tr-close');
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeTranslateModal() {
+        if (!trModalEl) return;
+        trModalEl.classList.remove('open');
+        trModalEl.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('ea-tr-lock');
+        if (trLastTrigger && typeof trLastTrigger.focus === 'function') {
+            trLastTrigger.focus();
+        }
+        trLastTrigger = null;
+    }
+
     if ('MutationObserver' in window) {
         var langMo = new MutationObserver(syncAllTranslateLinks);
         langMo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     }
 });
 
+var ILOVEPDF_URLS = {
+    es: 'https://www.ilovepdf.com/es/traducir-pdf',
+    en: 'https://www.ilovepdf.com/translate-pdf',
+    fr: 'https://www.ilovepdf.com/fr/traduire-pdf',
+    zh: 'https://www.ilovepdf.com/zh-cn/translate-pdf',
+    de: 'https://www.ilovepdf.com/translate-pdf'
+};
+
+var TR_MODAL_I18N = {
+    es: {
+        modalTitle: 'Traducir PDF original',
+        closeLabel: 'Cerrar',
+        step1: 'Paso 1: Descarga el PDF oficial sin modificar',
+        downloadBtn: '1. Descargar PDF original',
+        step2: 'Paso 2: Súbelo de forma privada en el traductor',
+        ilovepdfBtn: 'iLovePDF (Traductor de PDF con IA)',
+        gdocsBtn: 'Google Translate Documentos',
+        htmlBonus: 'Leer ficha oficial traducida a {lang} (Google Translate)',
+        note: 'Por restricciones técnicas (iLovePDF no admite parámetro ?url= y CORS impide subir archivos desde otro dominio), la traducción se realiza en 2 pasos. Esto respeta los derechos de autor de cada editorial al no alojar PDFs derivados.',
+        htmlTooltip: 'Abrir traducción automática de la página oficial en {lang} (Google Translate)',
+        pdfTooltip: 'Abrir asistente de 2 pasos para traducir el PDF original a {lang} (iLovePDF / Google Translate)'
+    },
+    en: {
+        modalTitle: 'Translate original PDF',
+        closeLabel: 'Close',
+        step1: 'Step 1: Download the unmodified official PDF',
+        downloadBtn: '1. Download original PDF',
+        step2: 'Step 2: Upload it privately to your translator',
+        ilovepdfBtn: 'iLovePDF (AI PDF Translator)',
+        gdocsBtn: 'Google Translate Documents',
+        htmlBonus: 'Read official landing page translated to {lang} (Google Translate)',
+        note: 'Because iLovePDF does not support a remote ?url= parameter and browser CORS blocks cross-origin uploads, translation runs in 2 steps. This preserves publisher copyright without hosting derivative PDFs.',
+        htmlTooltip: 'Open official page auto-translated to {lang} (Google Translate)',
+        pdfTooltip: 'Open 2-step helper to translate the original PDF into {lang} (iLovePDF / Google Translate)'
+    },
+    fr: {
+        modalTitle: 'Traduire le PDF original',
+        closeLabel: 'Fermer',
+        step1: 'Étape 1 : Téléchargez le PDF officiel non modifié',
+        downloadBtn: '1. Télécharger le PDF original',
+        step2: 'Étape 2 : Importez-le dans votre traducteur',
+        ilovepdfBtn: 'iLovePDF (Traducteur PDF IA)',
+        gdocsBtn: 'Google Traduction Documents',
+        htmlBonus: 'Lire la fiche officielle traduite en {lang} (Google Traduction)',
+        note: 'iLovePDF ne prend pas en charge de paramètre ?url= distant et CORS empêche l’envoi automatique inter-domaines. Ce flux en 2 étapes respecte les droits d’auteur sans héberger de PDF dérivé.',
+        htmlTooltip: 'Ouvrir la page officielle traduite automatiquement en {lang} (Google Traduction)',
+        pdfTooltip: 'Ouvrir l’assistant en 2 étapes pour traduire le PDF original en {lang} (iLovePDF / Google Traduction)'
+    },
+    de: {
+        modalTitle: 'Original-PDF übersetzen',
+        closeLabel: 'Schließen',
+        step1: 'Schritt 1: Unverändertes Original-PDF herunterladen',
+        downloadBtn: '1. Original-PDF herunterladen',
+        step2: 'Schritt 2: Privat im Übersetzer hochladen',
+        ilovepdfBtn: 'iLovePDF (KI-PDF-Übersetzer)',
+        gdocsBtn: 'Google Übersetzer Dokumente',
+        htmlBonus: 'Offizielle Seite übersetzt in {lang} lesen (Google Übersetzer)',
+        note: 'Da iLovePDF keinen ?url=-Parameter unterstützt und Browser-CORS automatische Uploads blockiert, erfolgt die Übersetzung in 2 Schritten. So bleiben Verlagsrechte gewahrt.',
+        htmlTooltip: 'Offizielle Seite automatisch in {lang} übersetzt öffnen (Google Übersetzer)',
+        pdfTooltip: '2-Schritte-Assistent öffnen, um das Original-PDF in {lang} zu übersetzen (iLovePDF / Google Übersetzer)'
+    },
+    zh: {
+        modalTitle: '翻译原始 PDF',
+        closeLabel: '关闭',
+        step1: '第 1 步：下载未修改的官方原始 PDF',
+        downloadBtn: '1. 下载原始 PDF',
+        step2: '第 2 步：在翻译工具中手动上传文件',
+        ilovepdfBtn: 'iLovePDF（AI PDF 翻译）',
+        gdocsBtn: 'Google 翻译（文档）',
+        htmlBonus: '阅读翻译为 {lang} 的官方简介页（Google 翻译）',
+        note: '由于 iLovePDF 不支持 ?url= 远程参数且浏览器 CORS 策略阻止跨域自动上传，需分 2 步操作；本网站不托管修改后的衍生 PDF，以尊重出版方版权。',
+        htmlTooltip: '打开自动翻译为 {lang} 的官方页面（Google 翻译）',
+        pdfTooltip: '打开 2 步翻译助手将原始 PDF 翻译为 {lang}（iLovePDF / Google 翻译）'
+    }
+};
+
 var TRANSLATE_TARGETS = {
-    'pub-1': { mode: 'url',  origLang: 'en', url: 'https://www.mdpi.com/2227-9709/13/6/83' },
-    'pub-2': { mode: 'url',  origLang: 'es', url: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/view/75' },
-    'pub-3': { mode: 'docs', origLang: 'en' },
-    'pub-4': { mode: 'docs', origLang: 'en' },
-    'pub-5': { mode: 'docs', origLang: 'en' },
-    'pub-6': { mode: 'docs', origLang: 'en' },
-    'pub-7': { mode: 'docs', origLang: 'es' },
-    'pub-8': { mode: 'docs', origLang: 'es' },
-    'pub-9': { mode: 'docs', origLang: 'es' }
+    'pub-1': { mode: 'html', origLang: 'en', htmlUrl: 'https://www.mdpi.com/2227-9709/13/6/83', pdfUrl: 'https://www.mdpi.com/2227-9709/13/6/83' },
+    'pub-2': { mode: 'pdf',  origLang: 'es', htmlUrl: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/view/75', pdfUrl: 'https://azcatl.azc.uam.mx/index.php/azcatl/article/download/75/110/2461' },
+    'pub-3': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/PublicMunicipalWorks_DWH/blob/main/paper/Paper_37_1.pdf' },
+    'pub-4': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/Data_Warehouse_static/blob/main/paper/dw_agua_icokg2026_FINAL.pdf' },
+    'pub-5': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/PublicMunicipalWorks_IJCOPI/blob/main/paper/ijcopi/envios/2026-11-27_v12/Paper37_IJCOPI_v12_revision_editorial_APA7.pdf' },
+    'pub-6': { mode: 'pdf',  origLang: 'en', pdfUrl: 'https://github.com/gabrielhuav/Data_Warehouse_IJCOPI/blob/main/paper/ijcopi/38_IJCOPI_agua_revision_editorial_r9.pdf' },
+    'pub-7': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=100' },
+    'pub-8': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://ontologica.cs.buap.mx/icokg2024/libroICOKG2024.pdf#page=23' },
+    'pub-9': { mode: 'pdf',  origLang: 'es', pdfUrl: 'https://zaloamati.azc.uam.mx/server/api/core/bitstreams/d683a2ca-841b-4cfb-bbc5-c224c8994100/content' }
 };
