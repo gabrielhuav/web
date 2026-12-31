@@ -219,6 +219,30 @@
         [['Metodologías Ágiles', 'Agile Methodologies'], { fr: 'Méthodologies agiles', de: 'Agile Methoden', zh: '敏捷开发' }],
         [['Grandes Modelos de Lenguaje', 'Large Language Models'], { fr: 'Grands modèles de langage', de: 'Große Sprachmodelle', zh: '大语言模型' }],
 
+        // Academic supervision, committee service, teaching materials & open packages
+        [['Dirección de Trabajos Terminales (ESCOM, IPN)', 'Undergraduate Thesis Supervision (ESCOM, IPN)'],
+         { fr: 'Direction de mémoires de fin d’études (ESCOM, IPN)', de: 'Betreuung von Abschlussarbeiten (ESCOM, IPN)', zh: '本科毕业设计指导（ESCOM, IPN）' }],
+        [['Sinodalías, Jurado y Gestión Académica (ESCOM, IPN · 2025–2026)', 'Thesis Committee Service & Academic Coordination (ESCOM, IPN · 2025–2026)'],
+         { fr: 'Jury de mémoires et coordination académique (ESCOM, IPN · 2025–2026)', de: 'Prüfungsausschuss & akademische Koordination (ESCOM, IPN · 2025–2026)', zh: '答辩评审与教学协调（ESCOM, IPN · 2025–2026）' }],
+        [['Materiales Didácticos y Recursos Abiertos (UAM Azcapotzalco · IPN ESCOM)', 'Teaching Materials & Open Resources (UAM Azcapotzalco · IPN ESCOM)'],
+         { fr: 'Supports pédagogiques et ressources libres (UAM Azcapotzalco · IPN ESCOM)', de: 'Lehrmaterialien & offene Ressourcen (UAM Azcapotzalco · IPN ESCOM)', zh: '教学资料与开源资源（UAM Azcapotzalco · IPN ESCOM）' }],
+        [['Paquetes computacionales y prototipos abiertos', 'Open Computational Packages & Prototypes'],
+         { fr: 'Paquets logiciels et prototypes ouverts', de: 'Offene Softwarepakete & Prototypen', zh: '开源计算包与原型项目' }],
+        [['Ver trabajos representativos evaluados como sinodal', 'View representative committee-evaluated theses'],
+         { fr: 'Voir des mémoires représentatifs évalués en jury', de: 'Repräsentative begutachtete Abschlussarbeiten anzeigen', zh: '查看代表性评审毕业设计' }],
+        [['TT2 concluidos y aprobados (9 · mayo–noviembre 2026)', 'TT2 completed & approved (9 · May–Nov 2026)'],
+         { fr: 'TT2 achevés et approuvés (9 · mai–nov. 2026)', de: 'TT2 abgeschlossen & genehmigt (9 · Mai–Nov. 2026)', zh: 'TT2 已完成并通过（9 · 2026年5–11月）' }],
+        [['En curso · TT1 aprobado (2 · nov.–dic. 2026)', 'In progress · TT1 approved (2 · Nov–Dec 2026)'],
+         { fr: 'En cours · TT1 approuvé (2 · nov.–déc. 2026)', de: 'Laufend · TT1 genehmigt (2 · Nov.–Dez. 2026)', zh: '进行中 · TT1 已通过（2 · 2026年11–12月）' }],
+        [['Corpus (Hugging Face)', 'Dataset (Hugging Face)'],
+         { fr: 'Jeu de données (Hugging Face)', de: 'Datensatz (Hugging Face)', zh: '数据集 (Hugging Face)' }],
+        [['Referencias Ford / Weldmation (LinkedIn)', 'Ford / Weldmation posts (LinkedIn)'],
+         { fr: 'Publications Ford / Weldmation (LinkedIn)', de: 'Ford / Weldmation Beiträge (LinkedIn)', zh: 'Ford / Weldmation 动态（LinkedIn）' }],
+        [['Weldmation de México (Prezi)', 'Weldmation de México (Prezi)'],
+         { fr: 'Weldmation de México (Prezi)', de: 'Weldmation de México (Prezi)', zh: 'Weldmation de México（Prezi）' }],
+        [['Caso de estudio TTEC (equipo en México)', 'TTEC Client Story (Mexico team)'],
+         { fr: 'Étude de cas TTEC (équipe au Mexique)', de: 'TTEC-Fallstudie (Team in Mexiko)', zh: 'TTEC 客户案例（墨西哥团队）' }],
+
         // Contact / misc
         [['Copiar correo', 'Copy email'], { fr: 'Copier l’e-mail', de: 'E-Mail kopieren', zh: '复制邮箱' }],
         [['Traducir', 'Translate'], { fr: 'Traduire', de: 'Übersetzen', zh: '翻译' }],
@@ -265,6 +289,7 @@
         '.cv-skill h4', '.legend-pill', '.category-header h4', '.tech-icons-title', '.spec-title', '.spec-item span',
         '#extra .cv-item h4', '#scholarships-honors .certifications-title', '.certifications-title',
         '.pub-filter', '.pub-doi', '.pub-cite-btn', '.pub-translate-btn', '.talks-title',
+        '.academic-cv-head h3', '.academic-cv-head h4', '.academic-tt-sub', '.academic-details summary', '.open-packages-title', '.academic-link-pill',
         '.contrib-tab', '.copy-email-btn', '.ea-skip-link', 'footer p'
     ].join(',');
 

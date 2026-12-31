@@ -1925,13 +1925,13 @@ document.addEventListener('DOMContentLoaded', function () {
             ? [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Apps Android & iOS' },
                 { href: '#web-research', icon: 'fas fa-flask', num: '6', lbl: 'Sistemas web e investigación' },
-                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publicaciones y ponencias' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '10 + 10', lbl: 'Publicaciones y ponencias' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Proyectos en 5 cursos' }
             ]
             : [
                 { href: '#stores', icon: 'fas fa-mobile-screen-button', num: '7', lbl: 'Android & iOS Apps' },
                 { href: '#web-research', icon: 'fas fa-flask', num: '6', lbl: 'Web & Research Systems' },
-                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '9 + 8', lbl: 'Publications & Talks' },
+                { href: isAndroidPage ? '#pubs' : '#publications', icon: 'fas fa-book-open', num: '10 + 10', lbl: 'Publications & Talks' },
                 { href: isAndroidPage ? '#course' : '#teaching', icon: 'fas fa-graduation-cap', num: '157', lbl: 'Projects · 5 Courses' }
             ];
         var bg = document.createElement('div');
@@ -2891,9 +2891,43 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-pub-gallery]').forEach(function (card) {
             var h = card.querySelector('h5, h4, h3, .pub-title');
             if (!h) return;
-            add('pub', h.textContent, card.getAttribute('data-pub-gallery') || '', 'fas fa-book-open', function () {
+            var bookEl = card.querySelector('.pub-book');
+            var authEl = card.querySelector('.pub-authors');
+            var tagsEl = card.querySelector('.pub-tags');
+            var key = card.getAttribute('data-pub-gallery') || '';
+            var subText = bookEl ? bookEl.textContent : key;
+            var extraSearch = [key, subText, authEl ? authEl.textContent : '', tagsEl ? tagsEl.textContent : ''].join(' ');
+            var prevLen = items.length;
+            add('pub', h.textContent, subText.replace(/\s+/g, ' ').trim().slice(0, 96), 'fas fa-book-open', function () {
                 var fAll = document.querySelector('.pub-filter');
                 if (fAll && card.hidden) fAll.click();
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            if (items.length > prevLen) {
+                items[items.length - 1].search = normSearch(h.textContent + ' ' + extraSearch);
+            }
+        });
+
+        // Academic supervision, committee service & teaching materials cards
+        document.querySelectorAll('.academic-cv-card').forEach(function (card) {
+            var h = card.querySelector('.academic-cv-head h3, .academic-cv-head h4');
+            if (!h) return;
+            var detailTxt = (card.textContent || '').replace(/\s+/g, ' ').trim();
+            var prevLen = items.length;
+            add('section', h.textContent, detailTxt.slice(0, 100), 'fas fa-user-graduate', function () {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            if (items.length > prevLen) {
+                items[items.length - 1].search = normSearch(h.textContent + ' ' + detailTxt);
+            }
+        });
+
+        // Open computational packages & prototypes
+        document.querySelectorAll('.open-pkg-card').forEach(function (card) {
+            var h = card.querySelector('h4');
+            var p = card.querySelector('p');
+            if (!h) return;
+            add('web', h.textContent, p ? p.textContent.slice(0, 96) : '', 'fas fa-cubes', function () {
                 card.scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
         });
@@ -3076,3 +3110,21 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+// ===== Expand academic <details> panels automatically while printing CV =====
+(function () {
+    var restoreList = [];
+    window.addEventListener('beforeprint', function () {
+        restoreList = [];
+        document.querySelectorAll('details.academic-details').forEach(function (d) {
+            if (!d.open) {
+                d.open = true;
+                restoreList.push(d);
+            }
+        });
+    });
+    window.addEventListener('afterprint', function () {
+        restoreList.forEach(function (d) { d.open = false; });
+        restoreList = [];
+    });
+})();
