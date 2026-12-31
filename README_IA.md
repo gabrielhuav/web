@@ -3,7 +3,7 @@
 Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus reglas estrictas, arquitectura, inventario de apps y cursos, y los pasos para migrar a otra PC o continuar trabajando con cualquier asistente de IA.
 
 > **Fecha de actualización:** 30 de diciembre de 2026  
-> **Rama activa y de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — incluye rediseño `eafranco`, selector de 4 paletas, modo claro/oscuro, 36 fotos protegidas con alumnos, 6 sistemas web con capturas claro/oscuro reactivas, 9 publicaciones + 2 tesis UAM con 67 figuras *lazy*, `#skills` enlazadas, *Becas y distinciones*, mejoras `#1/#2/#3/#5/#7` y base V1 de papers ICOKG 2024). Ramas auxiliares ya fusionadas y eliminadas: `rediseno-eafranco`, `optimizacion-rendimiento`, `fotos-estudiantes`.
+> **Rama activa y de producción (GitHub Pages):** `version2` (**publicada en GitHub Pages** — incluye rediseño `eafranco`, selector de 4 paletas, modo claro/oscuro, Anti-FOUC en `<head>`, selector de 5 idiomas `ES/EN/FR + DE/ZH`, 36 fotos protegidas con alumnos, 6 sistemas web con capturas claro/oscuro reactivas, 9 publicaciones + 2 tesis UAM con 67 figuras *lazy* y modo oscuro programático, traducción PDF2Go en 1 clic `?remote_url=` + respaldo Zaloamati, exportación BibTeX `.bib`, buscador global `Ctrl+K`, `#skills` enlazadas, *Becas y distinciones*, SEO/OG/JSON-LD/`sitemap.xml`/`robots.txt`, favicon SVG + manifest, mejoras `#1–#5/#7`, accesibilidad WCAG y base V1 de papers ICOKG 2024). Ramas auxiliares ya integradas/eliminadas: `rediseno-eafranco`, `optimizacion-rendimiento`, `fotos-estudiantes`, `multi-idioma` y `origin/improve-android-2027-1`. Ramas restantes: local solo `version2`; remoto `version2`, `main` (default GitHub) y `version1` (archivo histórico).
 
 ---
 
@@ -25,11 +25,11 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 |---|---|
 | `android-es.html` / `android.html` | Portafolio principal móvil (Android & iOS) y docencia en ES/EN. Default tab en `#course`: **Apps Móviles · 2027-1**. |
 | `index-es-fullstack.html` / `index-fullstack.html` | Versión Full-Stack y académica en ES/EN. Default tab en `#teaching`: **Bases de Datos · 2027-1**. |
-| `index-es.html` / `index.html` | Pantallas de entrada con tarjeta glass oscura, contador y redirección automática de `3 s` a la versión móvil, más 2 botones. |
-| `assets/css/eafranco.css` (`?v=27`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css` (incl. `@media print` ejecutivo, `.ea-lang-picker`, `.ea-print-btn`, `.pub-cite-btn`, `.pub-translate-btn` y modo oscuro programático de figuras). |
+| `index-es.html` / `index.html` | Pantallas de entrada en **Azul ESCOM** por defecto (respetan `ea-palette`), avatar `<picture>` WebP, favicon/OG/`canonical`, redirección automática de `3 s` a la versión móvil (pausable al hacer clic en la tarjeta del contador) y 2 botones. |
+| `assets/css/eafranco.css` (`?v=30`) | Hoja de estilo principal cargada **al final** después de `android.css` / `style.css` y `stores-research.css` (incl. `@media print` ejecutivo, `.ea-lang-picker`, `.ea-print-btn`, `.ea-cmd-btn`, `.ea-cmd-modal`, `.ea-tr-modal`, `.ea-skip-link`, `.pub-cite-btn`, `.pub-translate-btn`, `.pub-bib-export-btn`, ajuste de navbar Full-Stack `992px–1420px` y modo oscuro programático de figuras). |
 | `assets/css/android.css`, `style.css`, `stores-research.css` | Estilos base heredados (no eliminar; `eafranco.css` los sobreescribe limpiamente). |
-| `assets/js/main.js` (`?v=26`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`), sincronización reactiva de capturas claro/oscuro (`syncThemeMedia()`), modo oscuro programático en figuras (`pub-gal-diagram`/`pub-gal-natural`), botones **APA / BibTeX / Traducir** y atajos `[data-open-tab]`. |
-| `assets/js/i18n-extra.js` (`?v=2`) | Selector desplegable de **5 idiomas**: **ES / EN / FR** principales + **Más idiomas → DE / ZH** (con persistencia en `?lang=` y `localStorage['ea-lang']`, sin tocar los HTML estáticos ni `PROJECT_DATA`). |
+| `assets/js/main.js` (`?v=29`) | Menú móvil `.a-nav-toggle`, carruseles `.sc-*`, preview *lazy* de video/YouTube (`data-yt-id`), pestañas `.contrib-tabs`, paginación de 6 tarjetas (`Ver todos / Mostrar menos`), fallback de imágenes rotas (`#damn-grid`), `syncThemeMedia()`, `syncThemeColor()` (`<meta name="theme-color">`), modo oscuro programático en figuras (`pub-gal-diagram`/`pub-gal-natural`), navegación con flechas `←`/`→` en `.pub-gallery`, botones **APA / BibTeX / Exportar `.bib`**, **`PDF2GO_URLS`** en 1 clic (`?remote_url=`) + modal **`.ea-tr-modal`** (respaldo Zaloamati `pub-9`), paleta de comandos **`Ctrl+K` (`.ea-cmd-modal`)** y atajos `[data-open-tab]`. |
+| `assets/js/i18n-extra.js` (`?v=3`) | Selector desplegable de **5 idiomas**: **ES / EN / FR** principales + **Más idiomas → DE / ZH** (con persistencia en `?lang=` y `localStorage['ea-lang']`, incl. traducción de `.ea-skip-link`, sin tocar los HTML estáticos ni `PROJECT_DATA`). |
 | `assets/js/damn-2027-1.js` | Catálogo interactivo de **32** proyectos de Apps Móviles Nativas 2027-1 (NO modificar). |
 | `assets/js/db-2027-1.js` (`?v=2`) | Catálogo interactivo de **31** equipos de Bases de Datos 2027-1 (`Grupo 3BV1`, `3CV2`, `3CV4`). |
 | `assets/js/courses-archive.js` (`?v=5`) | Catálogo interactivo de los 3 repos 2026: **DB 2026-2** (`26`), **DB 2026-1** (`37`) y **DAMN 2026-1** (`31`), con filtros por stack/categoría, demos en vivo, carrusel de capturas y fallback de imagen. |
@@ -40,6 +40,10 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 | `papers/icokg2024/` | Base **V1 inmutable** (`.docx` originales) de los 2 capítulos publicados en ICOKG 2024 (`v1-originales/`) + `README.md` con verificación contra `libroICOKG2024.pdf` y checklist de erratas para V2 (ES corregido + traducción EN). |
 | `assets/images/gabriel-profile.png` + `.webp` | Foto de perfil actual (`768×768`, `object-position: center top`, servida con `<picture>`). |
 | `assets/images/PLAYDEVELOPER.png` + `.webp` | Vista previa del perfil de desarrollador en Google Play (servida con `<picture>` y `height: auto`). |
+| `assets/images/favicon.svg` | Favicon vectorial `GH.` en Azul ESCOM (`#006699`) con punto cian (`#38bdf8`). |
+| `site.webmanifest` | Manifiesto web básico para acceso directo / PWA (`name`, `theme_color`, `icons`). |
+| `sitemap.xml` | Mapa del sitio con las 6 URLs de GitHub Pages y relaciones `xhtml:link hreflang` (`es`/`en`/`x-default`). |
+| `robots.txt` | Regla `Allow: /` y enlace al `sitemap.xml` público. |
 
 ---
 
@@ -47,9 +51,9 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 - **Fondos alternados:** `#ffffff` y `#f3f7f5`, padding vertical ~`76 px`, contenedor máximo `1100 px`.
 - **Paleta institucional (4 temas, clic en el ícono de Android):** por defecto **Azul ESCOM (`#006699`)** → **Guinda IPN (`#6c1d45`)** → **Rojo UAM AZC (`#cd032e`)** → **Verde Android (`#16a34a`)**, persistida en `localStorage` (`ea-palette`).
-- **Modo claro / oscuro:** botón `.ea-theme-toggle` (`data-theme="dark"` guardado en `localStorage` `ea-theme`). En `#web-research`, `syncThemeMedia()` alterna automáticamente entre capturas claras y `*-dark.webp`.
-- **Portada oscura:** degradado `#0f1a24` → `#16202b`, resplandor verde, foto circular con borde verde de `4 px`.
-- **Tipografía:** `Poppins` 700–800 para títulos (punto verde `::after`) e `Inter` para cuerpo; cifras tabulares en contadores.
+- **Modo claro / oscuro y Anti-FOUC:** botón `.ea-theme-toggle` (`data-theme="dark"` guardado en `localStorage` `ea-theme`). Un script síncrono mínimo en `<head>` aplica `ea-theme` y `ea-palette` antes del primer pintado para evitar parpadeo (respetando modo claro por defecto si el usuario no eligió oscuro). `<meta name="theme-color">` se sincroniza dinámicamente (`#0f1722` en oscuro; `#006699` / `#6c1d45` / `#cd032e` / `#16a34a` en claro). En `#web-research`, `syncThemeMedia()` alterna automáticamente entre capturas claras y `*-dark.webp`.
+- **Portada oscura:** degradado `#0f1a24` → `#16202b`, resplandor del color de acento activo y foto circular con borde de `4 px` (por defecto **Azul ESCOM `#006699`**).
+- **Tipografía:** `Poppins` 700–800 para títulos (punto `::after` en color de acento activo) e `Inter` para cuerpo; cifras tabulares en contadores.
 - **Toques iOS:** navbar fija/sticky con efecto frosted-glass, iconos Android + Apple emparejados, pestañas segmentadas `.contrib-tabs`, esquinas de `14 px` y `prefers-reduced-motion` respetado.
 - **Nota técnica:** se usa `overflow-x: clip` en `body` para no romper `position: sticky` de `.a-navbar`.
 
@@ -97,7 +101,7 @@ Este documento resume el estado actual del repositorio `gabrielhuav/web`, sus re
 
 ## 5.5. Sistemas web e investigación (`#web-research`, 6 tarjetas en grid 2×3)
 
-Capturas reales en vivo (`assets/images/web/*.webp`, **30 archivos únicos**: **13 pares nativos claro + oscuro** `*-dark.webp` para los 5 sistemas con doble tema y `4` capturas editoriales para AZCATL; separadas de las figuras de los papers). `syncThemeMedia()` en `main.js` (`?v=24`) reacciona al instante al selector `data-theme` actualizando preview, miniaturas, *ambient blur* y Lightbox sin perder la miniatura seleccionada ni romper la carga *lazy* inicial.
+Capturas reales en vivo (`assets/images/web/*.webp`, **30 archivos únicos**: **13 pares nativos claro + oscuro** `*-dark.webp` para los 5 sistemas con doble tema y `4` capturas editoriales para AZCATL; separadas de las figuras de los papers). `syncThemeMedia()` en `main.js` (`?v=29`) reacciona al instante al selector `data-theme` actualizando preview, miniaturas, *ambient blur* y Lightbox sin perder la miniatura seleccionada ni romper la carga *lazy* inicial.
 1. **Agua en la ZMVM — Data Warehouse Extendido (IJCOPI)** (`Data_Warehouse_IJCOPI/ijcopi/mapa-zm.html` + espejo `Data_Warehouse_ZMVM`).
 2. **Consumo de Agua en CDMX — Data Warehouse (Springer / ICOKG 2026)** (`Data_Warehouse_static/mapa.html`).
 3. **Obras Públicas Federales — Lakehouse (IJCOPI)** (`PublicMunicipalWorks_IJCOPI/`).
@@ -105,7 +109,7 @@ Capturas reales en vivo (`assets/images/web/*.webp`, **30 archivos únicos**: **
 5. **Observatorio Sísmico — Seismic Data Geosciences** (`Seismic_Data_Geosciences/`).
 6. **Cuando México tiembla — Atlas Sísmico (AZCATL)** (`Seismic-Data-Visualization-System/`).
 
-### Galerías *lazy* de figuras en Publicaciones y Tesis (`assets/js/publications-figures.js?v=1`)
+### Galerías *lazy* de figuras en Publicaciones y Tesis (`assets/js/publications-figures.js?v=3`)
 - Las **9 publicaciones** (`pub-1`..`pub-9`) y **ambas tesis UAM** (`edu-msc` en Maestría, `edu-bsc` en Licenciatura) muestran un carrusel `.pub-gallery` con **67 figuras reales** en `assets/images/papers/`.
 - `IntersectionObserver` (`rootMargin: 250px`) garantiza **0 descargas** en la carga inicial; las diapositivas `2..N` solo se descargan al pulsar flecha/punto o al abrir el Lightbox.
 
@@ -166,6 +170,13 @@ git checkout version2
 python -m http.server 8000
 ```
 
+**URLs en producción (GitHub Pages):**
+- https://gabrielhuav.github.io/web/android-es.html
+- https://gabrielhuav.github.io/web/android.html
+- https://gabrielhuav.github.io/web/index-es-fullstack.html
+- https://gabrielhuav.github.io/web/index-fullstack.html
+- https://gabrielhuav.github.io/web/index-es.html
+
 **URLs locales de prueba:**
 - http://localhost:8000/android-es.html
 - http://localhost:8000/android.html
@@ -175,8 +186,8 @@ python -m http.server 8000
 
 **Verificación rápida de caché e integridad:**
 - Si cambias `assets/css/eafranco.css` o `assets/js/*.js`, incrementa `?v=N` en los `<link>` / `<script>` de las 4 páginas principales para evitar caché del navegador.
-- Valida sintaxis JS con `node --check assets/js/main.js`, `node --check assets/js/courses-archive.js`, `node --check assets/js/publications-figures.js` y `node --check assets/js/student-photos-data.js`.
-- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `6` `.web-paper-card` (`30` WebP: `13` pares claro/oscuro + `4` AZCATL), `9` publicaciones (`+ 2` galerías de tesis UAM en `#education`, `67` figuras *lazy*), `8` ponencias, `4` experiencia, `3` educación, `157` proyectos entre las 5 pestañas (`32+31+26+37+31`) y `36` fotos protegidas en `<canvas>` (`0` `<img>` dentro de `#student-photos`).
+- Valida sintaxis JS con `node --check assets/js/main.js`, `node --check assets/js/i18n-extra.js`, `node --check assets/js/courses-archive.js`, `node --check assets/js/publications-figures.js` y `node --check assets/js/student-photos-data.js`.
+- Comprueba en las 4 páginas principales: `9` `<section>`, `34` Android / `29` web en `PROJECT_DATA`, `7` `.store-card`, `6` `.web-paper-card` (`30` WebP: `13` pares claro/oscuro + `4` AZCATL), `9` publicaciones (`+ 2` galerías de tesis UAM en `#education`, `67` figuras *lazy*), `8` ponencias, `4` experiencia, `3` educación, `157` proyectos entre las 5 pestañas (`32+31+26+37+31`), `36` fotos protegidas (`0` `<img>` dentro de `#student-photos`), JSON-LD válido (`6` nodos), `favicon.svg`, `site.webmanifest`, `sitemap.xml`, `robots.txt`, paleta `Ctrl+K` (`.ea-cmd-modal`), botón `.pub-bib-export-btn`, enlaces `PDF2Go` en `pub-2`..`pub-8` (respaldo modal en `pub-9`), `.ea-skip-link` y navbar en una sola línea en `1280px` (`navRightClip = 0`).
 - Verifica en carga inicial (`scrollY = 0`, sin caché): **`0` peticiones** a `assets/images/papers/` y **`0` peticiones** a `assets/images/web/`.
 
 ---
@@ -201,7 +212,7 @@ python -m http.server 8000
 - ✅ **#5 Versión imprimible ejecutiva (`@media print`):** oculta controles/carruseles/`#student-photos`, fuerza modo claro y desactiva `content-visibility: auto` para generar un CV limpio en PDF.
 - ✅ **#7 Limpieza de `assets/images/opt/`:** eliminados `14` archivos huérfanos (`975.7 KB`), conservando los `14` en uso.
 
-**Completadas (30 de diciembre de 2026 — mejoras extra en rama `multi-idioma`):**
+**Completadas (30 de diciembre de 2026 — publicadas en `version2`):**
 - ✅ **#4 SEO académico y vistas previas sociales:** etiquetas Open Graph / Twitter Card, `canonical` + `hreflang` (`es`/`en`/`x-default`), datos estructurados JSON-LD (`Person` + `ScholarlyArticle` + `Thesis`), `sitemap.xml` y `robots.txt`.
 - ✅ **Favicon SVG (`assets/images/favicon.svg`), `site.webmanifest` y `<meta name="theme-color">` dinámico** (sincronizado con `data-theme` y la paleta institucional activa).
 - ✅ **Anti-FOUC síncrono en `<head>`** para aplicar `ea-theme` y `ea-palette` antes del primer pintado.
